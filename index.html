@@ -1,44 +1,116 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MilVisuals — твой мир, твои правила</title>
-<meta name="description" content="Визуальные эффекты, настраиваемый HUD и лаунчер для Minecraft Java.">
-<link rel="icon" href="assets/emblem.png">
-<link rel="stylesheet" href="style.css">
-<script src="site.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101312">
+  <meta name="description" content="MilVisuals для Minecraft Java. Бета-тест 7 декабря, релиз 12 декабря 2026 года.">
+  <title>MilVisuals — визуальный клиент для Minecraft</title>
+  <link rel="icon" href="assets/emblem.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+  <script src="gallery-3d.js" defer></script>
 </head>
 <body>
-<header class="header"><div class="wrap nav">
-<a href="#top" class="brand"><img src="assets/emblem.png" alt="" width="47" height="39">Mil<span>Visuals</span></a>
-<nav aria-label="Разделы сайта"><a href="#features">Возможности</a><a href="#trailer">Трейлер</a></nav>
-<a class="button compact" href="#download">Скачать</a>
-</div></header>
-<main id="top">
-<section class="hero"><div class="wrap hero-grid">
-<div class="hero-copy"><p class="eyebrow">MINECRAFT JAVA <span></span> FABRIC</p>
-<h1>Твой мир.<br><em>Твои правила.</em></h1>
-<p class="intro">Меняй небо, настраивай HUD и собирай свой Minecraft в MilLauncher.</p>
-<div class="actions"><a class="button primary" href="#download">Скачать для Windows</a><a class="button" href="#trailer">Смотреть трейлер</a></div></div>
-<div class="hero-mark" aria-hidden="true"><img src="assets/emblem.png" alt="" width="512" height="512"></div>
-</div></section>
-<section class="wrap versions" aria-label="Версии Minecraft"><span>Версии Minecraft</span><strong>1.21.4</strong><strong>1.21.11</strong><strong>26.3</strong><small>Fabric</small></section>
-<section class="wrap section" id="features">
-<h2>Настрой игру под себя</h2>
-<div class="cards">
-<article><div class="icon">✦</div><h3>Visuals</h3><p>Планеты и туманности в Custom World, частицы шагов и приземления, свой прицел и цветовые эффекты.</p></article>
-<article><div class="icon">▣</div><h3>HUD</h3><p>Статус с ником и FPS, Target HUD, эффекты и таймеры предметов. Разложи виджеты свободно или по сетке.</p></article>
-<article><div class="icon">⌘</div><h3>Utilities</h3><p>Zoom, защита слотов, черновик чата и подсказки по регионам. Меню MilVisuals открывается на правый Shift.</p></article>
-</div></section>
-<section class="section showcase" aria-labelledby="launcher-title"><div class="wrap">
-<h2 id="launcher-title">Твой MilLauncher</h2>
-<div class="screens"><figure><img src="assets/launcher.webp" alt="Главный экран MilLauncher с выбором версии" loading="lazy" width="1136" height="689"><figcaption><strong>Игровые профили</strong><span>Выбор версии, настройки и скины.</span></figcaption></figure>
-<figure><img src="assets/mods.webp" alt="Библиотека модов Modrinth в лаунчере" loading="lazy" width="1136" height="689"><figcaption><strong>Библиотека Modrinth</strong><span>Поиск и установка модов для нужной версии.</span></figcaption></figure>
-<figure><img src="assets/milai.webp" alt="Экран чата MilAi" loading="lazy" width="1136" height="689"><figcaption><strong>MilAi</strong><span>Помощник по Minecraft, лаунчеру и FPS-сборкам.</span></figcaption></figure></div>
-</div></section>
-<section class="wrap section" id="trailer"><h2>Трейлер</h2><video controls playsinline preload="none" poster="assets/poster.webp" aria-label="Трейлер MilVisuals"><source src="assets/trailer.mp4" type="video/mp4"><a href="assets/trailer.mp4">Открыть трейлер MP4</a></video></section>
-<section class="wrap section" id="download"><div class="download"><div><h2>Скачать MilLauncher</h2><p>Windows · Minecraft Java · Открывай меню на правый Shift</p><p class="release" id="release-note" aria-live="polite">Опубликованная версия 0.5.45</p></div><a class="button primary" id="release-link" href="https://baystep07-blip.github.io/mil-updates./MilLauncher-0.5.45-336fe42ea3ddf0b1.exe">Скачать EXE</a></div></section>
-</main>
-<footer class="wrap foot"><a class="brand" href="#top">Mil<span>Visuals</span></a><a href="https://t.me/MilVisuals">Telegram · @milvisuals</a></footer>
-</body></html>
+  <a class="skip" href="#main">К содержимому</a>
+  <header class="header wrap">
+    <a class="brand" href="#main" aria-label="MilVisuals, на главную"><img src="assets/emblem.png" alt="" width="40" height="37"><span>Mil<span>Visuals</span></span></a>
+    <nav aria-label="Разделы сайта">
+      <a href="#visuals">Возможности</a>
+      <a href="#launcher">Лаунчер</a>
+      <a href="news.html">Новости</a>
+      <a href="#trailer">Трейлер</a>
+    </nav>
+    <a class="button small" href="profile.html">Профиль</a>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="platform">Minecraft Java <span></span> Fabric</p>
+        <h1 id="hero-title">Твой мир.<br><em>Твои правила.</em></h1>
+        <p>Настрой небо, HUD и внешний вид персонажа. Запускай свои сборки Minecraft через MilLauncher.</p>
+        <div class="actions">
+          <a class="button primary" href="#trailer">Смотреть трейлер</a>
+          <button class="button download-locked" id="download-launcher" type="button" aria-controls="download-notice" aria-describedby="download-help" aria-expanded="false">Скачать</button>
+        </div>
+        <p class="download-help" id="download-help">Скачивание пока закрыто.</p>
+        <div class="download-notice" id="download-notice" hidden>
+          <p id="download-message" role="status" aria-live="polite"></p>
+          <a href="profile.html" id="download-login" hidden>Войти в профиль</a>
+        </div>
+      </div>
+      <div class="launch-dates" aria-label="Даты запуска MilVisuals">
+        <div class="launch-date">
+          <p>Релиз MilVisuals</p>
+          <time datetime="2026-12-12"><strong>12</strong><span>декабря</span></time>
+        </div>
+        <div class="beta-date"><span>Бета-тест</span><time datetime="2026-12-07">7 декабря</time></div>
+      </div>
+    </section>
+
+    <section class="versions wrap" aria-label="Поддерживаемые версии">
+      <span>Поддерживаемые версии Minecraft</span>
+      <ul><li>1.21.4</li><li>1.21.11</li><li>26.3</li></ul>
+      <span class="fabric">Fabric</span>
+    </section>
+
+    <section class="wrap section" id="visuals">
+      <div class="section-head"><h2>Как будет выглядеть<br>твой Minecraft</h2><p>Меню MilVisuals открывается в игре на <kbd>Right Shift</kbd>.</p></div>
+      <div class="feature-layout">
+        <article class="world"><img src="assets/world.webp" alt="Ночной пейзаж Minecraft с горами и отражением луны" width="1672" height="941" loading="lazy"><div><h3>Visuals</h3><p>Меняй атмосферу в Custom World, рисуй свой прицел и включай эффекты шагов и приземления.</p></div></article>
+        <div class="side-features">
+          <article><h3>HUD</h3><p>Разложи FPS, эффекты, таймеры предметов и Target HUD по экрану. Можно двигать виджеты свободно или по сетке.</p></article>
+          <article><h3>Utilities</h3><p>Приближение, защита слотов и восстановление черновика чата. Управляй функциями из одного меню.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="gallery-3d" aria-labelledby="gallery-title">
+      <div class="section-head">
+        <h2 id="gallery-title">MilVisuals в 3D</h2>
+        <p id="gallery-controls">Потяни за модель или поверни её клавишами со стрелками.</p>
+      </div>
+      <div class="model-grid">
+        <figure class="model-card" data-model="crown">
+          <canvas width="320" height="230" aria-label="3D-модель неоновой короны" aria-describedby="gallery-controls">Неоновая корона</canvas>
+          <figcaption>Неоновая корона</figcaption>
+        </figure>
+        <figure class="model-card" data-model="planet">
+          <canvas width="320" height="230" aria-label="3D-модель планеты с кольцами" aria-describedby="gallery-controls">Custom World</canvas>
+          <figcaption>Custom World</figcaption>
+        </figure>
+        <figure class="model-card" data-model="target">
+          <canvas width="320" height="230" aria-label="3D-модель цели с пересекающимися кольцами" aria-describedby="gallery-controls">Target ESP</canvas>
+          <figcaption>Target ESP</figcaption>
+        </figure>
+        <figure class="model-card" data-model="launcher">
+          <canvas width="320" height="230" aria-label="3D-модель окна MilLauncher" aria-describedby="gallery-controls">MilLauncher</canvas>
+          <figcaption>MilLauncher</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap section" id="launcher">
+      <div class="section-head"><h2>MilLauncher</h2><p>Профили, моды и помощник по настройке игры.</p></div>
+      <div class="showcase" data-showcase>
+        <div class="screens">
+          <figure id="panel-profiles" aria-labelledby="tab-profiles"><img src="assets/launcher.webp" alt="Главный экран MilLauncher с выбором версии Minecraft" width="1136" height="689" loading="lazy"></figure>
+          <figure id="panel-mods" aria-labelledby="tab-mods"><img src="assets/mods.webp" alt="Поиск модов Modrinth в MilLauncher" width="1136" height="689" loading="lazy"></figure>
+          <figure id="panel-ai" aria-labelledby="tab-ai"><img src="assets/milai.webp" alt="Чат MilAi в MilLauncher" width="1136" height="689" loading="lazy"></figure>
+        </div>
+        <div class="screen-controls" aria-label="Экраны лаунчера">
+          <button type="button" id="tab-profiles" aria-controls="panel-profiles"><strong>Игровые профили</strong><span>Выбирай версию, скин и параметры запуска.</span></button>
+          <button type="button" id="tab-mods" aria-controls="panel-mods"><strong>Библиотека Modrinth</strong><span>Ищи моды для выбранной версии Minecraft.</span></button>
+          <button type="button" id="tab-ai" aria-controls="panel-ai"><strong>MilAi</strong><span>Разбирайся с настройками игры и FPS-сборками.</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="trailer"><div class="section-head"><h2>Трейлер</h2></div><video controls playsinline preload="none" poster="assets/poster.webp" aria-label="Трейлер MilVisuals"><source src="assets/trailer.mp4" type="video/mp4"><a href="assets/trailer.mp4">Смотреть трейлер MP4</a></video></section>
+
+  </main>
+  <footer class="footer wrap"><a class="brand" href="#main">Mil<span>Visuals</span></a><a href="https://t.me/MilVisuals">Telegram · @MilVisuals</a></footer>
+  <p class="site-credit wrap">Визуалы, лаунчер и сайт созданы с помощью ИИ.</p>
+</body>
+</html>

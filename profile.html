@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b100d">
+  <title>Профиль · MilVisuals</title>
+  <link rel="icon" href="assets/emblem.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="profile.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">К содержимому</a>
+  <header class="header wrap">
+    <a class="brand" href="index.html" aria-label="MilVisuals, на главную"><img src="assets/emblem.png" alt="" width="40" height="37"><span>Mil<span>Visuals</span></span></a>
+    <nav aria-label="Разделы сайта"><a href="index.html#visuals">Возможности</a><a href="index.html#launcher">Лаунчер</a><a href="news.html">Новости</a><a href="index.html#trailer">Трейлер</a></nav>
+    <a class="button small" href="profile.html" aria-current="page">Профиль</a>
+  </header>
+  <main id="main" class="wrap subpage profile-page">
+    <div class="profile-card" id="profile-card">
+      <header class="profile-heading">
+        <span class="profile-avatar" id="account-avatar" data-avatar="mil" aria-hidden="true"></span>
+        <div><h1>Профиль</h1><p id="account-name">MilVisuals</p></div>
+      </header>
+      <p id="profile-status" class="profile-status" role="status" aria-live="polite">Проверяем подключение к профилям…</p>
+      <section id="account" hidden aria-label="Ваш профиль">
+        <nav class="profile-modes" aria-label="Разделы профиля">
+          <button type="button" data-account-panel="overview" aria-controls="overview" aria-pressed="true">Обзор</button>
+          <button type="button" data-account-panel="settings" aria-controls="settings" aria-pressed="false">Настройки профиля</button>
+        </nav>
+        <section id="overview" class="profile-panel" aria-label="Обзор профиля">
+          <div class="profile-detail"><span>Имя пользователя</span><strong id="overview-name"></strong></div>
+          <button class="button" id="logout" type="button">Выйти из профиля</button>
+        </section>
+        <section id="settings" class="profile-panel" hidden aria-label="Настройки профиля">
+          <form id="settings-form" method="post">
+            <label for="settings-name">Имя пользователя</label>
+            <input id="settings-name" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required minlength="3" maxlength="24" pattern="[a-zA-Z0-9_]{3,24}" aria-describedby="settings-name-hint">
+            <p class="profile-hint" id="settings-name-hint">От 3 до 24 символов. Используйте латинские буквы, цифры и подчёркивание. После смены имени входите с новым именем.</p>
+            <fieldset class="avatar-picker">
+              <legend>Аватар</legend>
+              <div class="avatar-options">
+                <label><input type="radio" name="avatar" value="mil" checked><span class="profile-avatar" data-avatar="mil" aria-hidden="true"></span><span>MilVisuals</span></label>
+                <label><input type="radio" name="avatar" value="lime"><span class="profile-avatar" data-avatar="lime" aria-hidden="true"></span><span>Изумруд</span></label>
+                <label><input type="radio" name="avatar" value="ice"><span class="profile-avatar" data-avatar="ice" aria-hidden="true"></span><span>Лёд</span></label>
+                <label><input type="radio" name="avatar" value="ember"><span class="profile-avatar" data-avatar="ember" aria-hidden="true"></span><span>Искра</span></label>
+                <label><input type="radio" name="avatar" value="nova"><span class="profile-avatar" data-avatar="nova" aria-hidden="true"></span><span>Нова</span></label>
+                <label><input type="radio" name="avatar" value="moon"><span class="profile-avatar" data-avatar="moon" aria-hidden="true"></span><span>Луна</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="avatar-picker">
+              <legend>Оформление профиля</legend>
+              <div class="profile-themes">
+                <label><input type="radio" name="theme" value="forest" checked><span>Лес</span></label>
+                <label><input type="radio" name="theme" value="aurora"><span>Сияние</span></label>
+                <label><input type="radio" name="theme" value="dusk"><span>Сумерки</span></label>
+              </div>
+            </fieldset>
+            <div class="profile-save">
+              <button class="button primary" type="submit">Сохранить изменения</button>
+              <button class="button" type="reset">Отменить</button>
+            </div>
+            <p id="settings-status" class="profile-status" role="status"></p>
+          </form>
+        </section>
+      </section>
+      <section id="guest" hidden aria-label="Вход и регистрация">
+        <div class="profile-modes" role="group" aria-label="Действие с профилем">
+          <button type="button" data-mode="login" aria-pressed="true">Войти</button>
+          <button type="button" data-mode="register" aria-pressed="false">Регистрация</button>
+        </div>
+        <form id="profile-form" method="post">
+          <label for="username">Имя пользователя</label>
+          <input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required minlength="3" maxlength="24" pattern="[a-zA-Z0-9_]{3,24}" aria-describedby="name-hint">
+          <p class="profile-hint" id="name-hint">3–24 символа, латинские буквы, цифры и подчёркивание.</p>
+          <label for="password">Пароль</label>
+          <div class="password-field">
+            <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="128" aria-describedby="password-hint">
+            <button class="button" id="show-password" type="button" aria-controls="password">Показать</button>
+          </div>
+          <p class="profile-hint" id="password-hint" hidden>От 12 символов.</p>
+          <button class="button primary" id="profile-submit" type="submit">Войти</button>
+        </form>
+      </section>
+      <section class="profile-download" aria-label="Лаунчер">
+        <div><h2>MilLauncher</h2><p id="download-status">Скачивание пока недоступно.</p></div>
+        <button class="button" type="button" disabled aria-describedby="download-status">Скачать лаунчер</button>
+      </section>
+      <noscript>Для входа в профиль нужен JavaScript.</noscript>
+    </div>
+  </main>
+  <footer class="footer wrap"><a class="brand" href="index.html">Mil<span>Visuals</span></a><a href="https://t.me/MilVisuals">Telegram · @MilVisuals</a></footer>
+</body>
+</html>
