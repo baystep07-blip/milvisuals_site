@@ -38,3 +38,40 @@ tabs.forEach((tab, index) => {
   });
 });
 selectScreen(0);
+
+const moduleBrowser = document.querySelector("[data-module-browser]");
+if (moduleBrowser) {
+  const moduleTabs = [...moduleBrowser.querySelectorAll('[role="tab"]')];
+  let selectedModule = 0;
+  function selectModule(index, focus = false) {
+    if (index === selectedModule && !focus) return;
+    moduleTabs.forEach((tab, position) => {
+      const active = position === index;
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+      const panel = document.getElementById(tab.getAttribute("aria-controls"));
+      panel.hidden = !active;
+      if (active && index !== selectedModule && !reducedMotion.matches) {
+        panel.animate([
+          {opacity: 0, transform: "translateY(10px)"},
+          {opacity: 1, transform: "translateY(0)"},
+        ], {duration: 240, easing: "cubic-bezier(.2,.7,.2,1)"});
+      }
+    });
+    selectedModule = index;
+    if (focus) {
+      moduleTabs[index].focus();
+      moduleTabs[index].scrollIntoView({block: "nearest", inline: "nearest", behavior: reducedMotion.matches ? "instant" : "smooth"});
+    }
+  }
+  moduleTabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => selectModule(index));
+    tab.addEventListener("keydown", event => {
+      const destinations = {ArrowLeft: (index + moduleTabs.length - 1) % moduleTabs.length,
+        ArrowRight: (index + 1) % moduleTabs.length, Home: 0, End: moduleTabs.length - 1};
+      if (!Object.hasOwn(destinations, event.key)) return;
+      event.preventDefault();
+      selectModule(destinations[event.key], true);
+    });
+  });
+}

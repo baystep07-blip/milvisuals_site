@@ -7,8 +7,8 @@
   <meta name="description" content="MilVisuals 1.0.0 — визуальный клиент Minecraft Java. Полный релиз уже доступен: скачайте MilLauncher для Windows.">
   <title>MilVisuals — визуальный клиент для Minecraft</title>
   <link rel="icon" href="assets/emblem.png">
-  <link rel="stylesheet" href="style.css?v=4">
-  <script src="site.js?v=3" defer></script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script src="site.js?v=5" defer></script>
   <script src="gallery-3d.js?v=3" defer></script>
 </head>
 <body>
@@ -17,6 +17,7 @@
     <a class="brand" href="#main" aria-label="MilVisuals, на главную"><img src="assets/emblem.png" alt="" width="40" height="37"><span>Mil<span>Visuals</span></span></a>
     <nav aria-label="Разделы сайта">
       <a href="#visuals">Возможности</a>
+      <a href="#modules">Модули</a>
       <a href="#launcher">Лаунчер</a>
       <a href="news.html">Новости</a>
       <a href="faq.html">FAQ</a>
@@ -58,6 +59,28 @@
         <div class="side-features">
           <article><h3>HUD</h3><p>Разложи FPS, эффекты, таймеры предметов и Target HUD по экрану. Можно двигать виджеты свободно или по сетке.</p></article>
           <article><h3>Utilities</h3><p>Приближение, защита слотов и восстановление черновика чата. Управляй функциями из одного меню.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section module-section" id="modules" aria-labelledby="modules-title">
+      <div class="section-head"><h2 id="modules-title">Исследуй MilVisuals</h2><p>Выбери вкладку и посмотри, что можно настроить в клиенте.</p></div>
+      <div class="module-browser" data-module-browser>
+        <div class="module-tabs" role="tablist" aria-label="Возможности MilVisuals">
+          <button type="button" role="tab" id="module-tab-world" aria-controls="module-world" aria-selected="true" tabindex="0"><span>01</span> Custom World</button>
+          <button type="button" role="tab" id="module-tab-target" aria-controls="module-target" aria-selected="false" tabindex="-1"><span>02</span> Target ESP</button>
+          <button type="button" role="tab" id="module-tab-jump" aria-controls="module-jump" aria-selected="false" tabindex="-1"><span>03</span> JumpCircles</button>
+          <button type="button" role="tab" id="module-tab-hat" aria-controls="module-hat" aria-selected="false" tabindex="-1"><span>04</span> ChinaHat</button>
+          <button type="button" role="tab" id="module-tab-hud" aria-controls="module-hud" aria-selected="false" tabindex="-1"><span>05</span> HUD</button>
+          <button type="button" role="tab" id="module-tab-cosmetics" aria-controls="module-cosmetics" aria-selected="false" tabindex="-1"><span>06</span> Косметика</button>
+        </div>
+        <div class="module-panels">
+          <article class="module-panel" role="tabpanel" id="module-world" aria-labelledby="module-tab-world"><div class="module-copy"><span class="module-kicker">01 / АТМОСФЕРА</span><h3>Свой мир над головой</h3><p>Выбирай небо, управляй цветом тумана и его дальностью. Custom World меняет настроение мира, сохраняя привычные блоки Minecraft.</p><a href="faq.html">Как настроить <span aria-hidden="true">↗</span></a></div><img src="assets/world.webp" alt="Иллюстрация ночного мира Minecraft" width="1672" height="941" loading="lazy"></article>
+          <article class="module-panel" role="tabpanel" id="module-target" aria-labelledby="module-tab-target" hidden><div class="module-copy"><span class="module-kicker">02 / ЭФФЕКТЫ</span><h3>Цель в фокусе</h3><p>Target ESP добавляет объёмный эффект вокруг выбранной цели. В настройках можно выбрать режим и подстроить цвет, размер и скорость.</p><a href="faq.html">О визуалах <span aria-hidden="true">↗</span></a></div><img src="assets/news-target-esp.webp" alt="Иллюстрация эффектов Target ESP" width="1200" height="675" loading="lazy"></article>
+          <article class="module-panel" role="tabpanel" id="module-jump" aria-labelledby="module-tab-jump" hidden><div class="module-copy"><span class="module-kicker">03 / ДВИЖЕНИЕ</span><h3>Каждый прыжок заметен</h3><p>JumpCircles рисует эффект под ногами при прыжке. Выбирай режим кольца или волны и меняй радиус, длительность и прозрачность.</p><a href="faq.html">О настройках <span aria-hidden="true">↗</span></a></div><img src="assets/world.webp" alt="Иллюстрация игрового мира для эффекта прыжка" width="1672" height="941" loading="lazy"></article>
+          <article class="module-panel" role="tabpanel" id="module-hat" aria-labelledby="module-tab-hat" hidden><div class="module-copy"><span class="module-kicker">04 / ОБРАЗ</span><h3>Деталь персонажа</h3><p>ChinaHat добавляет объёмную шляпу персонажу. Её цвет, прозрачность и размер подстраиваются в игровом меню.</p><a href="faq.html">О визуалах <span aria-hidden="true">↗</span></a></div><img src="assets/news-cosmetics.webp" alt="Иллюстрация настройки внешнего вида персонажа" width="1200" height="675" loading="lazy"></article>
+          <article class="module-panel" role="tabpanel" id="module-hud" aria-labelledby="module-tab-hud" hidden><div class="module-copy"><span class="module-kicker">05 / ИНТЕРФЕЙС</span><h3>Информация на своём месте</h3><p>В HUD можно расположить нужные виджеты: FPS, эффекты, таймеры предметов и Target HUD. Настрой экран под себя.</p><a href="faq.html">Как изменить HUD <span aria-hidden="true">↗</span></a></div><img src="assets/news-clickgui.webp" alt="Иллюстрация интерфейса MilVisuals" width="1200" height="675" loading="lazy"></article>
+          <article class="module-panel" role="tabpanel" id="module-cosmetics" aria-labelledby="module-tab-cosmetics" hidden><div class="module-copy"><span class="module-kicker">06 / ПРИМЕРОЧНАЯ</span><h3>Собери свой образ</h3><p>В MilLauncher можно примерять шапки, плащи, крылья и другие предметы на персонаже, вращать модель и сохранять образ.</p><a href="news.html">Что нового <span aria-hidden="true">↗</span></a></div><img src="assets/news-cosmetics.webp" alt="Иллюстрация примерочной MilLauncher" width="1200" height="675" loading="lazy"></article>
         </div>
       </div>
     </section>

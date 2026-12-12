@@ -258,3 +258,44 @@ body{background:radial-gradient(ellipse 900px 560px at 72% 12%,#1c2e22 0%,transp
 /* Clearer type across the release pages. */
 h1,h2,.profile-heading h1,.release-art-bottom>span,.release-art-bottom strong{font-family:Manrope,system-ui,sans-serif;font-weight:800;letter-spacing:-.055em}
 .release-hero h1{line-height:1.07}
+
+/* Navigation and quiet green guide lines. */
+.header{position:relative}
+.header::after,.footer::before{content:"";position:absolute;height:1px;background:linear-gradient(90deg,transparent,#39ff1488 18%,#39ff1426 60%,transparent)}
+.header::after{left:0;right:0;bottom:0}
+.header nav a{position:relative;flex:none;white-space:nowrap;padding:8px 0}
+.header nav a::after{content:"";position:absolute;left:0;right:0;bottom:1px;height:2px;border-radius:2px;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform .2s}
+.header nav a:hover::after,.header nav a[aria-current=page]::after{transform:scaleX(1)}
+.footer{position:relative;border-top:0}
+.footer::before{left:0;right:0;top:0}
+.section>.section-head{position:relative;padding-bottom:18px}
+.section>.section-head::after,.page-heading::after{content:"";position:absolute;left:0;bottom:0;width:min(100%,440px);height:2px;background:linear-gradient(90deg,var(--green),#39ff1455 55%,transparent)}
+.page-heading{position:relative;padding-bottom:18px}
+.side-features article{position:relative}
+.side-features article::before{content:"";position:absolute;top:0;left:22px;width:90px;height:2px;background:linear-gradient(90deg,var(--green),transparent)}
+.showcase{position:relative}
+.showcase::before{content:"";position:absolute;top:0;left:20px;right:20px;height:1px;background:linear-gradient(90deg,transparent,#39ff1480,transparent)}
+.release-bottom{position:relative;overflow:hidden}
+.release-bottom::before{content:"";position:absolute;top:0;left:20px;right:20px;height:2px;background:linear-gradient(90deg,transparent,var(--green),transparent)}
+
+/* Feature tabs */
+.module-browser{overflow:hidden;border:1px solid #3c5140;border-radius:20px;background:linear-gradient(145deg,#18221b,#101713);box-shadow:0 24px 55px #0004}
+.module-tabs{display:flex;gap:4px;padding:10px;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;border-bottom:1px solid #354c38;background:#111a14}
+.module-tabs button{position:relative;flex:none;min-height:47px;padding:9px 15px;border:0;border-radius:10px;background:transparent;color:#bdc9be;font:750 .89rem/1.2 Manrope,system-ui,sans-serif;white-space:nowrap;cursor:pointer;transition:color .2s,background .2s}
+.module-tabs button span{margin-right:7px;color:#6b9270;font-size:.71rem;letter-spacing:.08em}
+.module-tabs button::after{content:"";position:absolute;left:15px;right:15px;bottom:4px;height:2px;border-radius:2px;background:var(--green);transform:scaleX(0);transition:transform .2s}
+.module-tabs button:hover,.module-tabs button[aria-selected=true]{color:#f2fff0;background:#203124}
+.module-tabs button[aria-selected=true]::after{transform:scaleX(1)}
+.module-tabs button:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+.module-panel[hidden]{display:none}
+.module-panel{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:clamp(18px,4vw,52px);align-items:center;min-height:350px;padding:clamp(18px,3vw,34px)}
+.module-copy{min-width:0;max-width:460px}
+.module-kicker{display:block;margin-bottom:14px;color:var(--green);font-size:.72rem;font-weight:850;letter-spacing:.16em}
+.module-copy h3{font-size:clamp(1.5rem,3vw,2.45rem);line-height:1.13}
+.module-copy p{margin-top:16px;color:#c5d4c8}
+.module-copy a{display:inline-flex;align-items:center;gap:12px;margin-top:22px;padding-bottom:3px;border-bottom:1px solid var(--green);color:var(--green);font-weight:800}
+.module-copy a:hover{color:#baffad}
+.module-panel img{width:100%;height:290px;object-fit:cover;border:1px solid #49604d;border-radius:13px;background:#0b120d}
+@media(max-width:780px){.module-panel{grid-template-columns:1fr}.module-panel img{height:clamp(190px,45vw,290px)}.header nav{gap:18px}}
+@media(max-width:430px){.module-tabs button{min-height:43px;padding-inline:12px;font-size:.83rem}.module-panel{padding:16px}.module-copy p{font-size:.92rem}.module-panel img{height:190px}}
+@media(prefers-reduced-motion:reduce){.header nav a::after,.module-tabs button,.module-tabs button::after{transition:none}}
