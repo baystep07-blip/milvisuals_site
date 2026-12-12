@@ -165,3 +165,56 @@ video{width:100%;aspect-ratio:16/9;object-fit:contain;background:#0a0d0b}
 @media(max-width:780px){.model-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}}
 @media(max-width:520px){.avatar-options{grid-template-columns:repeat(3,minmax(0,1fr))}.profile-heading .profile-avatar{width:60px;height:60px}}
 @media(max-width:780px){.header{gap:5px 14px;padding-block:10px}.header nav{grid-area:2/1/3/-1;display:flex;gap:8px;justify-content:space-between;padding-top:5px;font-size:clamp(.73rem,2.5vw,.9rem)}.header>a:last-child{grid-area:1/2}.news-card{grid-template-columns:1fr;gap:10px}.news-card>div{padding:5px 5px 11px}}
+
+/* Official release */
+:root{--base:#101312;--card:#161d19;--line:#35433a;--green:#39ff14;--white:#f3f7f3}
+body{background:radial-gradient(ellipse 900px 560px at 72% 12%,#1c2e22 0%,transparent 74%),var(--base)}
+.header{min-height:90px}
+.header nav a{transition:color .2s}
+.button{border-radius:11px;transition:background-color .2s,border-color .2s,transform .2s,box-shadow .2s}
+.button:hover{transform:translateY(-2px)}
+.button.primary{background:#39ff14;border-color:#39ff14;color:#0b160c;box-shadow:0 8px 26px #39ff141b}
+.button.primary:hover{background:#85ff6c;border-color:#85ff6c;box-shadow:0 10px 35px #39ff1430}
+.release-hero{grid-template-columns:minmax(0,1fr) minmax(0,.92fr);min-height:570px;gap:clamp(25px,4vw,60px);padding:clamp(27px,5vw,64px);border-color:#526b58;border-radius:26px;background:#121a15;box-shadow:0 38px 90px #0007}
+.release-hero::before{background:radial-gradient(circle at 94% 4%,#2b5d3344,transparent 34%),linear-gradient(150deg,#152019,#0c120e 70%);opacity:1}
+.release-hero::after{background:linear-gradient(115deg,#ffffff08 0 1px,transparent 1px 38%);box-shadow:inset 0 1px #ffffff1b}
+.release-eyebrow{display:flex;align-items:center;gap:10px;color:#aaff9c;font-size:.78rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+.release-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 14px #39ff1466}
+.release-version{margin-left:7px;padding:3px 8px;border:1px solid #5e845e;border-radius:5px;color:#ecffe9;letter-spacing:.02em}
+.release-hero h1{font-size:clamp(2.45rem,5vw,4.7rem);line-height:1.15;margin-top:28px;max-width:680px}
+.release-hero h1 em,.release-bottom h2 em{color:var(--green);font-style:normal}
+.release-hero .hero-copy>p:not(.release-eyebrow){color:#cedbd0;max-width:34rem}
+.release-hero .actions{margin-top:32px}
+.release-download{min-height:56px;padding-inline:26px;font-size:1rem}
+.release-secondary{background:#18211b;border-color:#526756}
+.release-hero .hero-copy>.release-meta{margin-top:21px;color:#98ac9c;font-size:.81rem;line-height:1.5}
+.release-art{position:relative;isolation:isolate;min-width:0;height:min(35vw,440px);min-height:340px;border:1px solid #7ba68588;border-radius:21px;overflow:hidden;background:#0a110c;box-shadow:0 24px 60px #0008,0 0 0 5px #ffffff08}
+.release-art::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#071009c7 0%,transparent 33%,transparent 54%,#071009e8 100%)}
+.release-art-image{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.release-art-top,.release-art-bottom{position:absolute;left:clamp(16px,2vw,27px);right:clamp(16px,2vw,27px);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.release-art-top{top:18px;color:#e9f6e9;font-size:.68rem;font-weight:800;letter-spacing:.15em}
+.release-art-top img{object-fit:contain;filter:drop-shadow(0 0 10px #39ff1450)}
+.release-art-top span:nth-child(2){margin-right:auto}
+.release-art-top span:last-child{color:#a4bea8}
+.release-art-bottom{bottom:23px;align-items:end}
+.release-art-bottom>span{font:750 clamp(1rem,1.8vw,1.35rem)/1.2 Unbounded,Manrope,sans-serif;letter-spacing:-.06em}
+.release-art-bottom strong{font:700 clamp(1.6rem,3.5vw,3rem)/1 Unbounded,Manrope,sans-serif;letter-spacing:-.09em;color:#bdffad}
+.release-art-bottom strong span{color:#a9bea9;font-size:.58em}
+.release-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-bottom:1px solid var(--line);padding-block:23px}
+.release-facts>div{display:grid;gap:5px;padding:7px 17px 7px 0}
+.release-facts>div+div{padding-left:20px;border-left:1px solid var(--line)}
+.release-facts span{color:#80ba83;font-size:.7rem;font-weight:850;letter-spacing:.13em}
+.release-facts strong{font-size:.97rem;line-height:1.25}
+.release-bottom{display:flex;justify-content:space-between;align-items:center;gap:30px;padding:clamp(25px,4vw,48px);border:1px solid #517154;border-radius:22px;background:radial-gradient(ellipse at 79% 12%,#24532a80,transparent 45%),linear-gradient(135deg,#16261a,#101713 72%)}
+.release-bottom h2{margin-top:14px}
+.release-bottom p:last-child{margin-top:16px;max-width:33rem;color:var(--muted)}
+.release-bottom-action{display:grid;justify-items:center;gap:9px;flex:none}
+.release-bottom-action span{font-size:.78rem;color:var(--muted)}
+.news-dates{justify-content:space-between;align-items:center}
+.news-dates a{color:var(--green);font-weight:800}
+.release-news{border-color:#5b895c;background:linear-gradient(115deg,#19271c,#111913)}
+.release-news .release-eyebrow{margin:0 0 12px;font-size:.7rem;color:var(--green)}
+.release-news .button{margin-top:18px}
+@media(max-width:900px){.release-hero{gap:23px}.release-art{min-height:310px}}
+@media(max-width:780px){.release-hero{grid-template-columns:1fr;min-height:0}.release-art{grid-row:1;height:clamp(260px,58vw,430px);min-height:0}.release-hero .hero-copy{grid-row:2}.release-hero h1{margin-top:18px}.release-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.release-facts>div:nth-child(3){border-left:0;padding-left:0}.release-facts>div{padding-block:11px}.release-bottom{display:grid}.release-bottom-action{justify-items:start}}
+@media(max-width:430px){.release-hero{padding:16px}.release-art{height:255px}.release-art-top span:nth-child(2){font-size:.55rem}.release-art-bottom strong{font-size:1.65rem}.release-eyebrow{font-size:.68rem;letter-spacing:.08em}.release-version{display:none}.release-hero h1{font-size:clamp(2rem,10.6vw,3rem)}.release-hero .actions .button{width:100%}.release-facts strong{font-size:.83rem}.release-bottom{padding:22px}.release-bottom-action .button{width:100%}}
