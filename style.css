@@ -226,6 +226,15 @@ body{background:radial-gradient(ellipse 900px 560px at 72% 12%,#1c2e22 0%,transp
 }
 @media(max-width:430px){.screen-controls button{font-size:.87rem;overflow-wrap:normal}}
 
+.model-card{transition:transform .22s cubic-bezier(.2,.7,.2,1),border-color .22s,box-shadow .22s}
+.model-card:hover,.model-card:focus-within{transform:translateY(-4px);border-color:#5b8058;box-shadow:0 16px 34px #0005}
+.model-card figcaption{transition:color .22s}
+.model-card:hover figcaption,.model-card:focus-within figcaption{color:var(--green)}
+.screen-controls button{transition:background .2s,border-color .2s,transform .2s}
+.screen-controls button:hover{transform:translateX(3px)}
+@media(max-width:780px){.screen-controls button:hover{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){.model-card,.model-card figcaption,.screen-controls button{transition:none}.model-card:hover,.model-card:focus-within,.screen-controls button:hover{transform:none}}
+
 /* Clearer type across the release pages. */
 h1,h2,.profile-heading h1,.release-art-bottom>span,.release-art-bottom strong{font-family:Manrope,system-ui,sans-serif;font-weight:800;letter-spacing:-.055em}
 .release-hero h1{line-height:1.07}

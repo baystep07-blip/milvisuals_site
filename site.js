@@ -2,9 +2,12 @@
 
 const showcase = document.querySelector("[data-showcase]");
 const tabs = [...showcase.querySelectorAll("button[aria-controls]")];
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let selectedScreen = -1;
 showcase.querySelector(".screen-controls").setAttribute("role", "tablist");
 
 function selectScreen(index, focus = false) {
+  if (index === selectedScreen) return;
   tabs.forEach((tab, position) => {
     const active = position === index;
     tab.setAttribute("role", "tab");
@@ -13,7 +16,14 @@ function selectScreen(index, focus = false) {
     const panel = document.getElementById(tab.getAttribute("aria-controls"));
     panel.setAttribute("role", "tabpanel");
     panel.hidden = !active;
+    if (active && selectedScreen !== -1 && !reducedMotion.matches) {
+      panel.animate([
+        {opacity: 0, transform: "translateY(8px) scale(.985)"},
+        {opacity: 1, transform: "translateY(0) scale(1)"},
+      ], {duration: 260, easing: "cubic-bezier(.2,.7,.2,1)"});
+    }
   });
+  selectedScreen = index;
   if (focus) tabs[index].focus();
 }
 

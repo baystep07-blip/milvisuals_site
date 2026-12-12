@@ -108,6 +108,10 @@
     let yaw = -.5;
     let drag;
     let frame = 0;
+    let autoTimer = 0;
+    let lastAuto = 0;
+    let manualUntil = 0;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     function render() {
       frame = 0;
@@ -158,11 +162,13 @@
     canvas.tabIndex = 0;
     canvas.addEventListener("pointerdown", event => {
       if (!event.isPrimary || event.button !== 0) return;
+      manualUntil = performance.now() + 3500;
       drag = {id: event.pointerId, x: event.clientX, y: event.clientY};
       canvas.setPointerCapture(event.pointerId);
     });
     canvas.addEventListener("pointermove", event => {
       if (event.pointerId !== drag?.id) return;
+      manualUntil = performance.now() + 3500;
       update((event.clientX - drag.x) * .018, (event.clientY - drag.y) * .016);
       drag = {id: event.pointerId, x: event.clientX, y: event.clientY};
     });
@@ -173,15 +179,42 @@
       const delta = {ArrowLeft: [-.22,0], ArrowRight: [.22,0], ArrowUp: [0,-.16], ArrowDown: [0,.16]};
       if (!Object.hasOwn(delta, event.key)) return;
       event.preventDefault();
+      manualUntil = performance.now() + 3500;
       update(...delta[event.key]);
     });
     resizeObserver.set(canvas, render);
+    return {
+      canvas,
+      setVisible(visible) {
+        if (visible && !autoTimer) {
+          lastAuto = performance.now();
+          autoTimer = window.setInterval(() => {
+            const now = performance.now();
+            const elapsed = Math.min((now - lastAuto) / 1000, .2);
+            lastAuto = now;
+            if (document.hidden || reducedMotion.matches || drag || now < manualUntil) return;
+            update(elapsed * .32, 0);
+          }, 80);
+        } else if (!visible && autoTimer) {
+          clearInterval(autoTimer);
+          autoTimer = 0;
+        }
+      },
+    };
   }
 
   const redraw = new Map();
   const observer = new ResizeObserver(entries => {
     for (const {target} of entries) redraw.get(target)();
   });
-  for (const card of document.querySelectorAll("[data-model]")) drawModel(card, redraw);
+  const visibility = new IntersectionObserver(entries => {
+    for (const entry of entries) entry.target._milModel?.setVisible(entry.isIntersecting);
+  });
+  for (const card of document.querySelectorAll("[data-model]")) {
+    const model = drawModel(card, redraw);
+    if (!model) continue;
+    model.canvas._milModel = model;
+    visibility.observe(model.canvas);
+  }
   for (const canvas of redraw.keys()) observer.observe(canvas);
 })();
