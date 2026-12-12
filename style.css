@@ -235,6 +235,26 @@ body{background:radial-gradient(ellipse 900px 560px at 72% 12%,#1c2e22 0%,transp
 @media(max-width:780px){.screen-controls button:hover{transform:translateY(-2px)}}
 @media(prefers-reduced-motion:reduce){.model-card,.model-card figcaption,.screen-controls button{transition:none}.model-card:hover,.model-card:focus-within,.screen-controls button:hover{transform:none}}
 
+/* FAQ */
+.faq-page{max-width:980px}
+.faq-page .page-heading{max-width:690px}
+.faq-page .page-heading .release-eyebrow{margin-bottom:10px;color:var(--green)}
+.faq-groups{display:grid;gap:28px;padding-bottom:24px}
+.faq-group{display:grid;gap:8px}
+.faq-group h2{margin:0 0 7px;color:var(--green);font-size:clamp(1.2rem,2.4vw,1.7rem)}
+.faq-group details{border:1px solid var(--line);border-radius:13px;background:#161d19;overflow:hidden;transition:border-color .2s,background .2s}
+.faq-group details:hover,.faq-group details[open]{border-color:#557a52;background:#1b2620}
+.faq-group summary{position:relative;list-style:none;cursor:pointer;padding:17px 50px 17px 20px;font-weight:800;line-height:1.35}
+.faq-group summary::-webkit-details-marker{display:none}
+.faq-group summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);color:var(--green);font-size:1.5rem;font-weight:500;transition:transform .2s}
+.faq-group details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq-group summary:focus-visible{outline:2px solid var(--green);outline-offset:-3px}
+.faq-answer{padding:0 20px 18px;color:#c6d4c8;max-width:760px}
+.faq-answer a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:780px){.header nav{min-width:0;overflow-x:auto;overscroll-behavior-inline:contain;white-space:nowrap;scrollbar-width:thin;justify-content:flex-start;padding-bottom:6px}}
+@media(max-width:430px){.faq-group summary{padding:15px 42px 15px 15px}.faq-answer{padding:0 15px 16px}}
+@media(prefers-reduced-motion:reduce){.faq-group details,.faq-group summary::after{transition:none}}
+
 /* Clearer type across the release pages. */
 h1,h2,.profile-heading h1,.release-art-bottom>span,.release-art-bottom strong{font-family:Manrope,system-ui,sans-serif;font-weight:800;letter-spacing:-.055em}
 .release-hero h1{line-height:1.07}
