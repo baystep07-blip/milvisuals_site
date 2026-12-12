@@ -14,8 +14,11 @@ const accountAvatar = document.querySelector("#account-avatar");
 const accountTabs = [...document.querySelectorAll("[data-account-panel]")];
 const passwordToggle = document.querySelector("#show-password");
 const tabs = [...document.querySelectorAll("[data-mode]")];
-const route = new URL("api/profile", location.href);
-const unavailable = "Сервер профилей пока недоступен.";
+// GitHub Pages serves static files only. Configure a real profile API before
+// showing sign-in controls; otherwise registration would always fail.
+const apiAddress = document.querySelector('meta[name="milvisuals-profile-api"]')?.content?.trim();
+const route = apiAddress ? new URL(apiAddress, location.href) : null;
+const unavailable = "Профили пока недоступны: сервер входа не подключён. Скачать клиент можно без регистрации.";
 let mode = "login";
 let profile = null;
 
@@ -73,6 +76,7 @@ function setMode(next) {
 }
 
 async function request(action = "", body) {
+  if (!route) throw new Error(unavailable);
   const options = body === undefined ? {} : {
     method: "POST",
     headers: {"Content-Type": "application/json"},
@@ -161,4 +165,5 @@ logout.addEventListener("click", async () => {
   }
 });
 
-request().then((user) => { show(user); status(); }).catch(() => status(unavailable, true));
+if (route) request().then((user) => { show(user); status(); }).catch(() => status(unavailable, true));
+else status(unavailable, true);
