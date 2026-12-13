@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101312"><meta name="description" content="Обращения, база знаний и поддержка MilVisuals.">
+  <title>Поддержка · MilVisuals</title>
+  <link rel="icon" href="../assets/emblem.png"><link rel="stylesheet" href="../style.css?v=9"><link rel="stylesheet" href="support.css?v=1">
+  <meta name="milvisuals-support-api" content="">
+</head>
+<body>
+  <a class="skip" href="#main">К содержимому</a>
+  <header class="header wrap"><a class="brand" href="../index.html" aria-label="MilVisuals, на главную"><img src="../assets/emblem.png" alt="" width="40" height="37"><span>Mil<span>Visuals</span></span></a>
+    <nav aria-label="Разделы сайта"><a href="../features.html">Функции</a><a href="../cosmetics.html">Косметика</a><a href="../guide.html">Установка</a><a href="./" aria-current="page">Поддержка</a></nav><a class="button small" href="../profile.html">Профиль</a></header>
+  <main id="main" class="wrap support-page">
+    <section class="support-hero"><div><span class="support-badge"><i></i> Поддержка 24/7</span><h1>Поддержка</h1><p>Создайте обращение и получите помощь по клиенту и лаунчеру MilVisuals.</p></div></section>
+    <div class="support-layout">
+      <aside class="support-sidebar" aria-label="Меню поддержки">
+        <button class="support-nav active" data-view="new" type="button"><span>＋</span>Создать обращение</button>
+        <button class="support-nav" data-view="mine" type="button"><span>▤</span>Мои обращения</button>
+        <button class="support-nav" data-view="knowledge" type="button"><span>▣</span>База знаний</button>
+        <button class="support-nav" data-view="ai" type="button"><span>◇</span>Mil AI <small>Beta</small></button>
+        <button class="support-nav admin-only" data-view="admin" type="button" hidden><span>⚙</span>Панель администратора</button>
+        <div class="support-availability"><span>Статус сервиса обращений</span><strong id="service-status">Проверка…</strong><p>Статус сотрудников не публикуется.</p></div>
+      </aside>
+      <section class="support-main">
+        <div class="support-alert" id="support-alert" role="status" hidden></div>
+        <section data-panel="new"><div class="support-section-head"><h2>Новое обращение</h2><p>Опишите проблему, и мы постараемся помочь.</p></div>
+          <div id="auth-panel" class="auth-panel" hidden><h3>Вход в профиль</h3><p>Для обращений нужен аккаунт MilVisuals. Используется та же база аккаунтов, что и MilFriends.</p><form id="auth-form"><label>Никнейм<input name="name" autocomplete="username" required minlength="3" maxlength="16"></label><label>Пароль<input name="password" type="password" autocomplete="current-password" required minlength="12"></label><div class="auth-actions"><button class="support-button" type="submit" id="auth-submit">Войти</button><button class="support-button subtle" type="button" id="auth-mode">Создать профиль</button></div></form><p id="auth-error" class="form-error" role="alert"></p></div>
+          <form id="ticket-form" hidden><fieldset><legend>Приоритет</legend><div class="priority-grid"><label class="priority-option"><input type="radio" name="priority" value="critical"><span><b>△</b><strong>Критическая</strong><small>Клиент не запускается, вылеты, серьёзные ошибки</small></span></label><label class="priority-option"><input type="radio" name="priority" value="normal" checked><span><b>⚑</b><strong>Нормальная</strong><small>Проблемы с функциями, настройками и установкой</small></span></label><label class="priority-option"><input type="radio" name="priority" value="low"><span><b>⌄</b><strong>Низкая</strong><small>Общие вопросы и предложения</small></span></label></div></fieldset>
+            <div class="form-grid"><label>Категория проблемы<select name="category" required><option value="" selected disabled>Выберите категорию</option><option value="launch">Запуск</option><option value="crash">Вылет или ошибка</option><option value="visuals">Визуальные функции</option><option value="installation">Установка</option><option value="account">Аккаунт</option><option value="other">Другое</option></select></label><label>Название обращения<input name="title" required maxlength="120" placeholder="Кратко опишите проблему"></label></div>
+            <label>Подробное описание<textarea name="description" required maxlength="4000" rows="5" placeholder="Что произошло? Какие действия уже пробовали?"></textarea></label>
+            <div class="form-grid"><label>Версия Minecraft<input name="minecraftVersion" required maxlength="32" placeholder="Например, 1.21.4"></label><label>Версия MilVisuals<input name="clientVersion" required maxlength="32" placeholder="Например, 1.0.0"></label></div>
+            <div class="form-bottom"><label class="file-picker">Вложения <span>PNG, JPG, WebP или текстовые логи, до 10 МБ × 5</span><input name="files" type="file" accept=".png,.jpg,.jpeg,.webp,.txt,.log,image/png,image/jpeg,image/webp,text/plain" multiple></label><button class="support-button primary" type="submit">Создать обращение</button></div><p id="form-error" class="form-error" role="alert"></p>
+          </form></section>
+        <section data-panel="mine" hidden><div class="support-section-head"><h2>Мои обращения</h2><p>История сообщений и актуальный статус.</p></div><div id="ticket-list" class="ticket-list"></div></section>
+        <section data-panel="detail" hidden><button class="back-button" id="back-to-list" type="button">← Мои обращения</button><div id="ticket-detail"></div></section>
+        <section data-panel="knowledge" hidden><div class="support-section-head"><h2>База знаний</h2><p>Проверенные ответы по MilVisuals.</p></div><input id="knowledge-search" class="search-input" type="search" placeholder="Поиск по статьям"><div id="knowledge-list" class="knowledge-list"></div></section>
+        <section data-panel="ai" hidden><div class="support-section-head"><h2>Mil AI <span class="beta-tag">Beta</span></h2><p>ИИ анализирует обращения на основе базы знаний после их создания.</p></div><p class="quiet-panel">Если в документации нет надёжного ответа, обращение передаётся администратору. Для вопроса создайте обращение слева.</p></section>
+        <section data-panel="admin" hidden><div class="support-section-head"><h2>Панель администратора</h2><p>Обращения, ответы ИИ и база знаний.</p></div><div class="admin-filters"><select id="filter-status"><option value="">Все статусы</option><option value="open">Открыто</option><option value="ai_processing">ИИ обрабатывает</option><option value="waiting_admin">Ожидает администратора</option><option value="in_progress">В процессе решения</option><option value="resolved">Решено</option><option value="closed">Закрыто</option></select><select id="filter-priority"><option value="">Все приоритеты</option><option value="critical">Критическая</option><option value="normal">Нормальная</option><option value="low">Низкая</option></select></div><div id="admin-stats" class="admin-stats"></div><div id="admin-tickets" class="ticket-list"></div><div class="knowledge-editor"><h3>База знаний ИИ</h3><form id="knowledge-form"><input name="title" maxlength="120" required placeholder="Название статьи"><textarea name="body" maxlength="8000" required rows="4" placeholder="Проверенный ответ"></textarea><label class="check-row"><input name="public" type="checkbox" checked> Показывать пользователям</label><button class="support-button" type="submit">Сохранить статью</button></form><div id="admin-knowledge"></div></div></section>
+      </section>
+    </div>
+  </main>
+  <footer class="footer wrap"><a class="brand" href="../index.html">Mil<span>Visuals</span></a><nav class="footer-links" aria-label="Дополнительно"><a href="../news.html">Новости</a><a href="../faq.html">FAQ</a><a href="../index.html#download">Скачать</a></nav><a href="https://t.me/MilVisuals">Telegram · @MilVisuals</a></footer>
+  <script src="support.js?v=1" defer></script>
+</body></html>
