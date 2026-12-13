@@ -566,3 +566,7 @@ body{background:#080808}
 @keyframes mark-float{50%{transform:translateY(-3px) rotateY(12deg);filter:drop-shadow(0 7px 5px #000) drop-shadow(0 0 13px #fff8)}}
 @media(max-width:700px){.home .cover{padding-top:150px;padding-bottom:76px;background-position:center,90% top}.home .highlights{margin-top:-48px}.home .catalog a{min-height:78px}.home .cover h1{font-size:10vw}}
 @media(prefers-reduced-motion:reduce){.home .brand img{animation:none}.home .catalog a,.home .catalog a:hover,.home .highlights>div,.home .cta a,.home .cta a:hover{transform:none;transition:none}.home .cover:before{display:none}}
+.home .home-quickstart{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px;color:#eee;font-size:12px!important;line-height:1.2!important}
+.home .home-quickstart span{border:1px solid #ffffff35;background:#080808b8;padding:6px 10px;border-radius:20px;backdrop-filter:blur(8px)}
+.home .cta a{min-width:168px}
+@media(max-width:700px){.home .home-quickstart{gap:5px}.home .home-quickstart span{font-size:10px;padding:5px 8px}.home .cta a{min-width:0}}
