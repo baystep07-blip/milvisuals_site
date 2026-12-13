@@ -308,12 +308,13 @@ $("#settings-form").addEventListener("reset", event => {
 $("#settings-form").addEventListener("submit", async event => {
   event.preventDefault();
   const form = event.currentTarget;
-  const controls = $$("input, select, textarea, button", form);
+  // FormData omits disabled controls, so snapshot values before locking the form.
+  const data = Object.fromEntries(new FormData(form));
+  data.publicProfile = form.elements.publicProfile.checked;
+  const controls = $("input, select, textarea, button", form);
   controls.forEach(control => control.disabled = true);
   status("Сохраняем профиль…", false, $("#settings-status"));
   try {
-    const data = Object.fromEntries(new FormData(form));
-    data.publicProfile = form.elements.publicProfile.checked;
     const result = await request("/api/profile/settings", data);
     show(result.user);
     status("Профиль сохранён и синхронизирован.", false, $("#settings-status"));
