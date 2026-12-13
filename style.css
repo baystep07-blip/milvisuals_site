@@ -464,6 +464,19 @@ body{background:#080808}
 .home nav{font-weight:750;color:white}
 .home nav [aria-current]{border:1px solid #ccc;border-radius:30px;padding:8px 20px;box-shadow:0 0 22px #fff3,inset 0 0 16px #fff4}
 .home nav [aria-current]:after{display:none}
+/* Keep the selected page chip from inheriting legacy green tab styles. */
+.home .header nav a,
+.home .header nav a:hover,
+.home .header nav a:focus,
+.home .header nav a:active,
+.home .header nav a:visited{color:#f7f7f7;background:transparent;text-decoration:none}
+.home .header nav a:not([aria-current=page]){border:1px solid transparent;border-radius:30px;padding:8px 20px;box-shadow:none}
+.home .header nav a[aria-current=page],
+.home .header nav a[aria-current=page]:hover,
+.home .header nav a[aria-current=page]:focus,
+.home .header nav a[aria-current=page]:active{color:#111;background:linear-gradient(#fff,#ddd);border:1px solid #fff;box-shadow:0 0 20px #fff5,inset 0 1px #fff;border-radius:30px}
+.home .header nav a::after{display:none}
+.home .header nav a:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .silver,.cta a,.tag{display:inline-flex;align-items:center;justify-content:center;gap:11px;padding:10px 20px;border-radius:30px;font-weight:800;border:1px solid #666}
 .silver{background:linear-gradient(white,#ddd);color:#080808;box-shadow:0 0 20px #fff2}
 .cover{border-top:1px solid #282828;background:linear-gradient(0deg,#080808,transparent 25%),url(assets/banner.webp) center top/100% 100% no-repeat;padding:clamp(36px,3vw,54px) 0 110px}
