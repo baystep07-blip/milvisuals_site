@@ -3,7 +3,7 @@ const $=selector=>document.querySelector(selector);
 const apiValue=$('meta[name="milvisuals-api"]')?.content.trim();
 const api=apiValue?new URL(apiValue,location.href).origin:null;
 const tokenKey='milvisuals_auth_token';
-let token=sessionStorage.getItem(tokenKey)||'',mode='login',profile=null;
+let token=sessionStorage.getItem(tokenKey)||'',mode=new URLSearchParams(location.search).get('register')==='1'?'register':'login',profile=null;
 const unavailable='Сервер профилей ещё не подключён. Лаунчер можно скачать без регистрации.';
 function status(message='',error=false,node=$('#profile-status')){node.textContent=message;node.dataset.error=String(error)}
 function display(user){
@@ -41,5 +41,6 @@ $('#settings-form').addEventListener('submit',async event=>{
   catch(e){status(e.message||unavailable,true,$('#settings-status'));if(e.status===401){token='';sessionStorage.removeItem(tokenKey);display(null)}}finally{button.disabled=false}
 });
 $('#logout').addEventListener('click',async()=>{try{await request('/api/auth/logout',{});token='';sessionStorage.removeItem(tokenKey);display(null);setMode('login');status('Вы вышли из профиля.')}catch(e){status(e.message||unavailable,true)}});
+setMode(mode);
 async function init(){if(!api){status(unavailable,true);display(null);return}try{const health=await request('/health');if(!health.ok)throw new Error(unavailable);if(token){try{display((await request('/api/me')).user);status('')}catch{token='';sessionStorage.removeItem(tokenKey);display(null);status('Войдите в профиль.')}}else{display(null);status('Войдите или создайте профиль.')}}catch(e){display(null);status(e.message||unavailable,true)}}
 init();
