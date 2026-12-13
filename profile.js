@@ -308,7 +308,7 @@ $("#settings-form").addEventListener("reset", event => {
 $("#settings-form").addEventListener("submit", async event => {
   event.preventDefault();
   const form = event.currentTarget;
-  const controls = $("input, select, textarea, button", form);
+  const controls = [...form.querySelectorAll("input, select, textarea, button")];
   try {
     // FormData omits disabled controls, so snapshot values before locking the form.
     const data = Object.fromEntries(new FormData(form));
