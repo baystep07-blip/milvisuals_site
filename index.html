@@ -15,8 +15,8 @@
   <meta name="description" content="MilVisuals 1.0.0 — визуальный клиент Minecraft Java. Полный релиз уже доступен: скачайте MilLauncher для Windows.">
   <title>MilVisuals — визуальный клиент для Minecraft</title>
   <link rel="icon" href="assets/emblem.png">
-  <link rel="stylesheet" href="style.css?v=13">
-  <script src="site.js?v=6" defer></script>
+  <link rel="stylesheet" href="style.css?v=14">
+  <script src="site.js?v=7" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">К содержимому</a>
@@ -61,7 +61,12 @@
 
     <section class="wrap section community-section" id="community" aria-labelledby="community-title">
       <div class="section-head"><h2 id="community-title">Сообщество MilVisuals</h2><p>Публичная лента показывает только тех, кто сам включил её в настройках профиля.</p></div>
-      <div class="profile-ticker" data-profile-ticker aria-live="polite" aria-busy="true"><div class="profile-ticker-track"></div></div>
+      <div class="profile-carousel" data-profile-carousel hidden>
+        <button class="profile-carousel-control" type="button" data-profile-previous aria-label="Предыдущие профили">‹</button>
+        <div class="profile-ticker" data-profile-ticker aria-label="Публичные профили" aria-live="polite" aria-busy="true" tabindex="0"><div class="profile-ticker-track"></div></div>
+        <button class="profile-carousel-control" type="button" data-profile-next aria-label="Следующие профили">›</button>
+        <button class="profile-carousel-pause" type="button" data-profile-pause aria-pressed="false">Пауза</button>
+      </div>
       <p class="profile-ticker-empty" data-profile-ticker-empty hidden>Пока нет публичных профилей. Включи показ в настройках своего профиля, чтобы появиться здесь.</p>
     </section>
 
@@ -126,4 +131,5 @@
   <p class="site-credit wrap">Визуалы, лаунчер и сайт созданы с помощью ИИ.<br>MilVisuals не связан с Mojang Studios и Microsoft.</p>
 </body>
 </html>
+
 
