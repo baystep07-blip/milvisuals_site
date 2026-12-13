@@ -6,7 +6,7 @@ const panels=[...document.querySelectorAll('[data-panel]')];
 const nav=[...document.querySelectorAll('[data-view]')];
 const statusNames={open:'Открыто',ai_processing:'ИИ обрабатывает обращение',waiting_admin:'Ожидает администратора',in_progress:'В процессе решения',resolved:'Решено',closed:'Закрыто'};
 const priorityNames={critical:'Критическая',normal:'Нормальная',low:'Низкая'};
-let token=sessionStorage.getItem('milvisuals_support_token')||'',user=null,authMode='login',currentTicket=null,knowledge=[],editingArticleId=null,refreshTimer=null;
+let token=sessionStorage.getItem('milvisuals_auth_token')||'',user=null,authMode='login',currentTicket=null,knowledge=[],editingArticleId=null,refreshTimer=null;
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
 function alertText(message){const box=$('#support-alert');box.textContent=message;box.hidden=!message}
 function show(view){if(view!=='detail'&&refreshTimer){clearTimeout(refreshTimer);refreshTimer=null}panels.forEach(p=>p.hidden=p.dataset.panel!==view);nav.forEach(n=>n.classList.toggle('active',n.dataset.view===view||view==='detail'&&n.dataset.view==='mine'));if(view==='mine')loadMine();if(view==='knowledge')loadKnowledge();if(view==='admin')loadAdmin();}
@@ -21,14 +21,14 @@ async function call(path,options={}){
 function authState(){const available=!!api;$('#auth-panel').hidden=!available||!!user;$('#ticket-form').hidden=!available||!user;$('.admin-only').hidden=!user?.admin;$('#auth-submit').textContent=authMode==='login'?'Войти':'Создать профиль';$('#auth-mode').textContent=authMode==='login'?'Создать профиль':'Уже есть профиль? Войти';}
 async function init(){
   if(!api){$('#service-status').textContent='Сервис ещё не подключён';alertText('Система обращений готовится к запуску. Пока можно воспользоваться FAQ и Telegram.');return}
-  try{await call('/health');$('#service-status').textContent='Сервис обращений доступен'}catch{$('#service-status').textContent='Сервис обращений недоступен'}
-  if(token){try{user=(await call('/api/me')).user}catch{token='';sessionStorage.removeItem('milvisuals_support_token')}}authState();
+  try{const health=await call('/health');$('#service-status').textContent='Сервис обращений доступен';if(!health.attachments){const files=$('#ticket-form').elements.files;files.disabled=true;files.closest('label').querySelector('span').textContent='Вложения пока недоступны. Опишите проблему текстом.'}if(!health.ai){document.querySelector('[data-panel=ai] .quiet-panel').textContent='Mil AI пока не подключён. Обращения передаются администратору.'}}catch{$('#service-status').textContent='Сервис обращений недоступен'}
+  if(token){try{user=(await call('/api/me')).user}catch{token='';sessionStorage.removeItem('milvisuals_auth_token')}}authState();
 }
 nav.forEach(n=>n.addEventListener('click',()=>{alertText('');show(n.dataset.view)}));
 $('#auth-mode').addEventListener('click',()=>{authMode=authMode==='login'?'register':'login';$('#auth-error').textContent='';authState()});
 $('#auth-form').addEventListener('submit',async event=>{
   event.preventDefault();const form=event.currentTarget,d=Object.fromEntries(new FormData(form));$('#auth-error').textContent='';
-  try{const result=await call(`/api/auth/${authMode}`,{method:'POST',body:JSON.stringify(d)});token=result.token;user=result.user;sessionStorage.setItem('milvisuals_support_token',token);form.reset();authState();alertText(`Вы вошли как ${user.name}.`)}catch(e){$('#auth-error').textContent=e.message}
+  try{const result=await call(`/api/auth/${authMode}`,{method:'POST',body:JSON.stringify(d)});token=result.token;user=result.user;sessionStorage.setItem('milvisuals_auth_token',token);form.reset();authState();alertText(`Вы вошли как ${user.name}.`)}catch(e){$('#auth-error').textContent=e.message}
 });
 $('#ticket-form').addEventListener('submit',async event=>{
   event.preventDefault();const form=event.currentTarget,button=form.querySelector('[type=submit]');button.disabled=true;$('#form-error').textContent='';
