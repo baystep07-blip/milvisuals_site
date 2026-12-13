@@ -5,19 +5,64 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const profileTicker = document.querySelector("[data-profile-ticker]");
 if (profileTicker) {
   const tickerEmpty = document.querySelector("[data-profile-ticker-empty]");
+  const carousel = profileTicker.closest("[data-profile-carousel]");
   const tickerTrack = profileTicker.querySelector(".profile-ticker-track");
+  const previous = carousel.querySelector("[data-profile-previous]");
+  const next = carousel.querySelector("[data-profile-next]");
+  const pause = carousel.querySelector("[data-profile-pause]");
   const roles = {player: "Игрок", premium: "Премиум", moderator: "Модератор", admin: "Администратор", developer: "Разработчик", beta_tester: "Бета-тестер"};
   const apiOrigin = "https://milvisuals-support.baystep07.workers.dev";
+  let autoRotate = false;
+  let userPaused = false;
+  let idleUntil = 0;
+  let previousFrame = 0;
+  let cycleWidth = 0;
+  let profilesCount = 0;
+  const cardStep = () => {
+    const card = tickerTrack.querySelector(".profile-ticker-card");
+    return card ? card.getBoundingClientRect().width + 12 : profileTicker.clientWidth * .8;
+  };
+  const pauseForInteraction = () => { idleUntil = Date.now() + 6000; };
+  const scrollCards = direction => {
+    pauseForInteraction();
+    profileTicker.scrollBy({left: cardStep() * direction, behavior: reducedMotion.matches ? "instant" : "smooth"});
+  };
+  previous.addEventListener("click", () => scrollCards(-1));
+  next.addEventListener("click", () => scrollCards(1));
+  pause.addEventListener("click", () => {
+    userPaused = !userPaused;
+    autoRotate = profilesCount > 4 && !reducedMotion.matches && !userPaused;
+    pause.setAttribute("aria-pressed", String(!autoRotate));
+    pause.textContent = autoRotate ? "Пауза" : "Продолжить";
+    idleUntil = 0;
+  });
+  profileTicker.addEventListener("pointerdown", pauseForInteraction, {passive: true});
+  profileTicker.addEventListener("wheel", pauseForInteraction, {passive: true});
+  profileTicker.addEventListener("focusin", pauseForInteraction);
+  carousel.addEventListener("mouseenter", pauseForInteraction);
+  carousel.addEventListener("mouseleave", () => { idleUntil = 0; });
+  const rotate = time => {
+    if (previousFrame && autoRotate && Date.now() >= idleUntil && !document.hidden && !reducedMotion.matches && cycleWidth > 0) {
+      const elapsed = Math.min(50, time - previousFrame);
+      profileTicker.scrollLeft += elapsed * .012; // about 12 px/s; touch and buttons temporarily pause it
+      if (profileTicker.scrollLeft >= cycleWidth) profileTicker.scrollLeft -= cycleWidth;
+    }
+    previousFrame = time;
+    window.setTimeout(() => requestAnimationFrame(rotate), 50);
+  };
+  requestAnimationFrame(rotate);
   const loadPublicProfiles = async () => {
     try {
       const response = await fetch(`${apiOrigin}/api/profiles/highlights`, {cache: "no-store"});
       if (!response.ok) throw new Error("Profiles unavailable");
       const data = await response.json();
       const profiles = Array.isArray(data.profiles) ? data.profiles : [];
+      profilesCount = profiles.length;
       tickerTrack.replaceChildren();
       tickerEmpty.hidden = profiles.length > 0;
-      profileTicker.hidden = profiles.length === 0;
+      carousel.hidden = profiles.length === 0;
       profileTicker.setAttribute("aria-busy", "false");
+      profileTicker.setAttribute("aria-live", "off");
       for (const profile of profiles) {
         const card = document.createElement("article");
         card.className = "profile-ticker-card";
@@ -38,16 +83,26 @@ if (profileTicker) {
         card.append(image, copy, marker);
         tickerTrack.append(card);
       }
-      if (profiles.length > 4 && !reducedMotion.matches) {
+      if (profiles.length > 4) {
         for (const card of [...tickerTrack.children]) {
           const clone = card.cloneNode(true);
           clone.setAttribute("aria-hidden", "true");
           tickerTrack.append(clone);
         }
-        tickerTrack.classList.add("is-moving");
-      } else tickerTrack.classList.remove("is-moving");
+        cycleWidth = tickerTrack.scrollWidth / 2;
+        autoRotate = !reducedMotion.matches && !userPaused;
+      } else {
+        cycleWidth = 0;
+        autoRotate = false;
+      }
+      pause.hidden = profiles.length <= 4 || reducedMotion.matches;
+      pause.setAttribute("aria-pressed", String(!autoRotate));
+      pause.textContent = autoRotate ? "Пауза" : "Продолжить";
+      const canScroll = tickerTrack.scrollWidth > profileTicker.clientWidth + 4;
+      previous.hidden = next.hidden = !canScroll;
+      carousel.dataset.profileCount = String(profilesCount);
     } catch {
-      profileTicker.hidden = true;
+      carousel.hidden = true;
       tickerEmpty.hidden = false;
       tickerEmpty.textContent = "Лента профилей временно недоступна.";
       profileTicker.setAttribute("aria-busy", "false");
@@ -131,3 +186,4 @@ if (moduleBrowser) {
     });
   });
 }
+
