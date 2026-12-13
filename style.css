@@ -342,23 +342,6 @@ h1,h2,.profile-heading h1,.release-art-bottom>span,.release-art-bottom strong{fo
 @media(max-width:520px){.hero-highlights{margin-top:17px}.hero-highlights span{font-size:.68rem}.release-art-label{display:none}.release-bottom{min-height:0}.release-bottom-action{width:100%}.home-footer{grid-template-columns:1fr;gap:22px}.footer-brand{grid-column:auto}.home-footer .footer-links{max-width:280px}}
 @media(prefers-reduced-motion:reduce){.release-art,.release-facts>div,.release-bottom-action .button{transition:none!important}}
 
-/* Home hero: two equal halves, with the in-game GUI as the visual focus. */
-.release-hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3.3vw,46px);align-items:center;min-height:560px}
-.release-hero .hero-copy{min-width:0}
-.release-hero .hero-copy>p:not(.release-eyebrow){max-width:31rem}
-.hero-gui{min-width:0;margin:0;padding:10px;border:1px solid #506b55;border-radius:22px;background:linear-gradient(145deg,#18231b,#0e1510);box-shadow:0 26px 55px #0008,inset 0 1px #d8ffd320;overflow:hidden;transform:translateY(5px);transition:transform .25s,border-color .25s}
-.hero-gui:hover{transform:translateY(0);border-color:#8ccb75}
-.hero-gui-head{display:flex;align-items:center;gap:11px;min-height:42px;padding:0 8px 9px;color:#e8f4e7;font-size:.82rem;font-weight:850}
-.hero-gui-head>span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
-.hero-gui-head img{object-fit:contain}
-.hero-gui-head small{margin-left:auto;color:#a5bea8;font-size:.64rem;letter-spacing:.1em;white-space:nowrap}
-.hero-gui-head i{width:7px;height:7px;flex:none;border-radius:50%;background:#39ff14}
-.hero-gui>img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:1px solid #455a49;border-radius:13px;background:#0a100c}
-.hero-gui figcaption{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 7px 3px;color:#e4efe3;font-size:.82rem;font-weight:800}
-.hero-gui figcaption span:last-child{color:#9fb5a2;font-size:.68rem;font-weight:700;text-align:right}
-@media(max-width:780px){.release-hero{grid-template-columns:1fr}.hero-gui{grid-row:1;transform:none}.hero-gui:hover{transform:none}}
-@media(max-width:430px){.hero-gui{padding:7px;border-radius:16px}.hero-gui-head{min-height:34px;padding-bottom:6px;font-size:.74rem}.hero-gui-head small{font-size:.55rem}.hero-gui>img{border-radius:10px}.hero-gui figcaption{padding-top:9px;font-size:.73rem}.hero-gui figcaption span:last-child{font-size:.61rem}}
-@media(prefers-reduced-motion:reduce){.hero-gui{transition:none}}
 
 /* Five practical site sections. */
 .footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px}
