@@ -1,8 +1,9 @@
 "use strict";
 
 const showcase = document.querySelector("[data-showcase]");
-const tabs = [...showcase.querySelectorAll("button[aria-controls]")];
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+if (showcase) {
+const tabs = [...showcase.querySelectorAll("button[aria-controls]")];
 let selectedScreen = -1;
 showcase.querySelector(".screen-controls").setAttribute("role", "tablist");
 
@@ -38,6 +39,7 @@ tabs.forEach((tab, index) => {
   });
 });
 selectScreen(0);
+}
 
 const moduleBrowser = document.querySelector("[data-module-browser]");
 if (moduleBrowser) {
