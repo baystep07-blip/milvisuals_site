@@ -21,7 +21,7 @@ async function call(path,options={}){
 function authState(){const available=!!api;$('#auth-panel').hidden=!available||!!user;$('#ticket-form').hidden=!available||!user;$('.admin-only').hidden=!user?.admin;$('#auth-submit').textContent=authMode==='login'?'Войти':'Создать профиль';$('#auth-mode').textContent=authMode==='login'?'Создать профиль':'Уже есть профиль? Войти';}
 async function init(){
   if(!api){$('#service-status').textContent='Сервис ещё не подключён';alertText('Система обращений готовится к запуску. Пока можно воспользоваться FAQ и Telegram.');return}
-  try{const health=await call('/health');$('#service-status').textContent='Сервис обращений доступен';if(!health.attachments){const files=$('#ticket-form').elements.files;files.disabled=true;files.closest('label').querySelector('span').textContent='Вложения пока недоступны. Опишите проблему текстом.'}if(!health.ai){document.querySelector('[data-panel=ai] .quiet-panel').textContent='Mil AI пока не подключён. Обращения передаются администратору.'}}catch{$('#service-status').textContent='Сервис обращений недоступен'}
+  try{const health=await call('/health');$('#service-status').textContent='Сервис обращений доступен';if(!health.attachments){const files=$('#support-files');files.disabled=true;$('#file-summary').textContent='Вложения пока недоступны. Опишите проблему текстом.'}if(!health.ai){document.querySelector('[data-panel=ai] .quiet-panel').textContent='Mil AI пока не подключён. Обращения передаются администратору.'}}catch{$('#service-status').textContent='Сервис обращений недоступен'}
   if(token){try{user=(await call('/api/me')).user}catch{token='';sessionStorage.removeItem('milvisuals_auth_token')}}authState();
 }
 nav.forEach(n=>n.addEventListener('click',()=>{alertText('');show(n.dataset.view)}));
@@ -30,11 +30,14 @@ $('#auth-form').addEventListener('submit',async event=>{
   event.preventDefault();const form=event.currentTarget,d=Object.fromEntries(new FormData(form));$('#auth-error').textContent='';
   try{const result=await call(`/api/auth/${authMode}`,{method:'POST',body:JSON.stringify(d)});token=result.token;user=result.user;sessionStorage.setItem('milvisuals_auth_token',token);form.reset();authState();alertText(`Вы вошли как ${user.name}.`)}catch(e){$('#auth-error').textContent=e.message}
 });
+const fileInput=$('#support-files'),fileSummary=$('#file-summary');
+function selectedFiles(){const files=[...fileInput.files],total=files.reduce((n,file)=>n+file.size,0);fileSummary.dataset.selected=String(files.length>0);fileSummary.textContent=files.length?`${files.length} файл(ов) · ${(total/1_000_000).toFixed(1)} МБ · ${files.map(f=>f.name).join(', ')}`:'Файлы не выбраны';return files}
+fileInput.addEventListener('change',selectedFiles);
 $('#ticket-form').addEventListener('submit',async event=>{
   event.preventDefault();const form=event.currentTarget,button=form.querySelector('[type=submit]');button.disabled=true;$('#form-error').textContent='';
-  try{const d=Object.fromEntries(new FormData(form));delete d.files;const result=await call('/api/tickets',{method:'POST',body:JSON.stringify(d)});const files=[...form.elements.files.files].slice(0,5);let failed=0;
+  try{const files=selectedFiles();if(files.length>5)throw new Error('Выберите не более пяти файлов.');if(files.some(file=>file.size>10_000_000))throw new Error('Каждый файл должен быть не больше 10 МБ.');if(files.reduce((n,file)=>n+file.size,0)>20_000_000)throw new Error('Общий размер файлов — не больше 20 МБ.');const d=Object.fromEntries(new FormData(form));delete d.files;const result=await call('/api/tickets',{method:'POST',body:JSON.stringify(d)});let failed=0;
     for(const file of files){try{let type=file.type;if(file.name.endsWith('.log')||file.name.endsWith('.txt'))type='text/plain';if(file.size>10_000_000)throw new Error('Размер файла превышает 10 МБ');await call(`/api/tickets/${result.id}/attachments`,{method:'POST',headers:{'Content-Type':type,'X-Filename':file.name},body:file})}catch{failed++}}
-    form.reset();alertText(`Обращение ${result.number} создано.${failed?` Не удалось загрузить файлов: ${failed}.`:''}`);await openTicket(result.id);
+    form.reset();selectedFiles();alertText(`Обращение ${result.number} создано.${failed?` Не удалось загрузить файлов: ${failed}.`:''}`);await openTicket(result.id);
   }catch(e){$('#form-error').textContent=e.message}finally{button.disabled=false}
 });
 async function loadMine(){const box=$('#ticket-list');box.replaceChildren(el('p','empty-state','Загрузка…'));if(!user){box.replaceChildren(el('p','empty-state','Войдите в профиль, чтобы видеть обращения.'));return}try{const data=await call('/api/tickets');renderTickets(box,data.tickets)}catch(e){box.replaceChildren(el('p','empty-state',e.message))}}
