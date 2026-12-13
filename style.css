@@ -583,3 +583,6 @@ body{background:#080808}
 .home .home-quickstart span{border:1px solid #ffffff35;background:#080808b8;padding:6px 10px;border-radius:20px;backdrop-filter:blur(8px)}
 .home .cta a{min-width:168px}
 @media(max-width:700px){.home .home-quickstart{gap:5px}.home .home-quickstart span{font-size:10px;padding:5px 8px}.home .cta a{min-width:0}}
+@media(min-width:901px){.home .header{grid-template-columns:minmax(210px,1fr) auto minmax(130px,1fr);gap:12px}.home .header nav{gap:clamp(9px,1.6vw,22px);font-size:clamp(12px,.92vw,14px)}.home .header nav a:not([aria-current=page]){padding-inline:clamp(8px,1vw,15px)}.home .header nav a[aria-current=page]{padding-inline:clamp(12px,1.4vw,20px)}.home .header>.silver{justify-self:end;white-space:nowrap}.home .brand{font-size:clamp(15px,1.4vw,20px)}}
+.home .cta a{white-space:nowrap;gap:7px;font-size:clamp(13px,.95vw,15px)}
+@media(min-width:701px) and (max-width:1000px){.home .cta a{min-width:154px}}
