@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#0b100d">
   <title>Профиль · MilVisuals</title>
   <link rel="icon" href="assets/emblem.png">
-  <link rel="stylesheet" href="style.css?v=9">
-  <link rel="stylesheet" href="profile-editor.css?v=2">
+  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="profile-editor.css?v=3">
   <meta name="milvisuals-api" content="https://milvisuals-support.baystep07.workers.dev">
-  <script src="profile.js?v=5" defer></script>
+  <script src="profile.js?v=6" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">К содержимому</a>
@@ -57,6 +57,7 @@
               <label>Баннер профиля<select name="banner"><option value="none">Без баннера</option><option value="forest">Лес</option><option value="aurora">Сияние</option><option value="dusk">Сумерки</option><option value="grid">Сетка</option></select></label>
             </div>
             <label for="profile-bio">О себе</label><textarea id="profile-bio" name="bio" maxlength="160" rows="3" placeholder="Коротко расскажи о себе"></textarea>
+            <label class="public-profile-option"><input type="checkbox" name="publicProfile"><span><strong>Показывать профиль в ленте сайта</strong><small>Имя, аватар и роль увидят посетители главной страницы. По умолчанию выключено.</small></span></label>
             <fieldset class="avatar-picker">
               <legend>Оформление профиля</legend>
               <div class="profile-themes">
@@ -115,3 +116,4 @@
   <p class="site-credit wrap">MilVisuals не связан с Mojang Studios и Microsoft.</p>
 </body>
 </html>
+

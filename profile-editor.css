@@ -9,6 +9,9 @@
 .profile-card[data-banner=dusk]{background-image:radial-gradient(ellipse at 85% 0,#55406743,transparent 60%),linear-gradient(150deg,#1b1722,#101713 70%)}
 .profile-card[data-banner=grid]{background-image:linear-gradient(#ffffff07 1px,transparent 1px),linear-gradient(90deg,#ffffff07 1px,transparent 1px),linear-gradient(150deg,#172019,#101713 70%);background-size:28px 28px,28px 28px,auto}
 .profile-detail strong{color:var(--profile-accent,#b7c5b9);overflow-wrap:anywhere;text-align:right}
+.public-profile-option{display:flex;align-items:flex-start;gap:11px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#0c120f;cursor:pointer}
+.public-profile-option input{accent-color:var(--green);width:18px;height:18px;margin-top:2px}
+.public-profile-option span{display:grid;gap:4px}.public-profile-option strong{font-size:.9rem}.public-profile-option small{color:var(--muted);font-size:.78rem;line-height:1.45}
 .avatar-editor-row{display:flex;align-items:center;gap:18px;margin-top:10px}
 .avatar-editor-actions{display:grid;justify-items:start;gap:8px}
 .avatar-editor-actions small{color:var(--muted);font-size:.8rem}

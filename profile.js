@@ -6,6 +6,8 @@ const api = new URL($('meta[name="milvisuals-api"]')?.content || "https://milvis
 const tokenKey = "milvisuals_auth_token";
 const session = {token: sessionStorage.getItem(tokenKey) || "", user: null, category: "all", filter: "", cropImage: null, cropUrl: "", cropOffset: {x: 0, y: 0}, dragging: false, objectUrl: ""};
 const avatarCache = new Map();
+const roleLabels = {player: "Игрок", premium: "Премиум", moderator: "Модератор", admin: "Администратор", developer: "Разработчик", beta_tester: "Бета-тестер"};
+const planLabels = {premium: "Premium", beta: "Beta", supporter: "Supporter"};
 const library = {
   animal: [["pug","Мопс"],["cat","Кошка"],["deer","Олень"],["fox","Лиса"],["wolf","Волк"],["panda","Панда"],["raccoon","Енот"],["tiger","Тигр"],["bear","Медведь"],["rabbit","Кролик"],["owl","Сова"]],
   minecraft: [["creeper","Крипер"],["enderman","Эндермен"],["piglin","Пиглин"],["allay","Эллей"],["villager","Житель"],["skeleton","Скелет"],["blaze","Блейз"],["slime","Слизень"],["axolotl","Аксолотль"],["bee","Пчела"],["wolf","Волк Minecraft"],["dragon","Дракон"],],
@@ -75,6 +77,7 @@ function fillSettings(user = session.user) {
   form.elements.frame.value = user.frame || "none";
   form.elements.banner.value = user.banner || "none";
   form.elements.bio.value = user.bio || "";
+  form.elements.publicProfile.checked = Boolean(user.publicProfile);
 }
 
 function show(user) {
@@ -84,9 +87,9 @@ function show(user) {
   $("#account-name").textContent = user ? (user.displayName || `@${user.name}`) : "MilVisuals";
   $("#overview-name").textContent = user?.name || "";
   $("#overview-status").textContent = user?.status === "active" ? "Активен" : "Не подтверждён";
-  $("#overview-role").textContent = user?.role === "admin" ? "Администратор" : user?.role || "Не назначена";
+  $("#overview-role").textContent = roleLabels[user?.role] || "Игрок";
   const subscription = user?.subscription;
-  $("#overview-subscription").textContent = subscription?.expiresAt ? `До ${subscription.expiresAt}` : "Не указана";
+  $("#overview-subscription").textContent = subscription ? `${planLabels[subscription.plan] || subscription.plan}${subscription.expiresAt ? ` · до ${subscription.expiresAt}` : ""}` : "Нет активной подписки";
   const badgeNames = Array.isArray(user?.badges) ? user.badges.map(item => typeof item === "string" ? item : item?.name).filter(Boolean) : [];
   $("#overview-badges").textContent = badgeNames.length ? badgeNames.join(" · ") : "Нет значков";
   $("#overview-bio").textContent = user?.bio || "Не заполнено";
@@ -310,6 +313,7 @@ $("#settings-form").addEventListener("submit", async event => {
   status("Сохраняем профиль…", false, $("#settings-status"));
   try {
     const data = Object.fromEntries(new FormData(form));
+    data.publicProfile = form.elements.publicProfile.checked;
     const result = await request("/api/profile/settings", data);
     show(result.user);
     status("Профиль сохранён и синхронизирован.", false, $("#settings-status"));

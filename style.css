@@ -275,6 +275,17 @@ h1,h2,.profile-heading h1,.release-art-bottom>span,.release-art-bottom strong{fo
 .side-features article::before{content:"";position:absolute;top:0;left:22px;width:90px;height:2px;background:linear-gradient(90deg,var(--green),transparent)}
 .showcase{position:relative}
 .showcase::before{content:"";position:absolute;top:0;left:20px;right:20px;height:1px;background:linear-gradient(90deg,transparent,#39ff1480,transparent)}
+.profile-ticker{overflow:hidden;position:relative;border:1px solid var(--line);border-radius:16px;padding:13px 0;background:rgba(13,19,15,.7);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.profile-ticker-track{display:flex;width:max-content;gap:12px;padding:0 12px}
+.profile-ticker-track.is-moving{animation:profile-ticker-scroll 32s linear infinite}
+.profile-ticker:hover .profile-ticker-track{animation-play-state:paused}
+.profile-ticker-card{display:flex;align-items:center;gap:11px;min-width:205px;padding:10px 13px;border:1px solid rgba(150,180,153,.15);border-radius:12px;background:#101612}
+.profile-ticker-card img{width:40px;height:40px;object-fit:cover;border-radius:50%;border:1px solid var(--green,#a2f468)}
+.profile-ticker-card span{display:grid;gap:3px;min-width:0}.profile-ticker-card strong{max-width:165px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.9rem}.profile-ticker-card small{color:var(--muted);font-size:.75rem}
+.profile-ticker-card i{width:7px;height:7px;margin-left:auto;border-radius:50%;background:var(--green,#a2f468)}
+.profile-ticker-empty{color:var(--muted);font-size:.9rem;padding:17px 20px;border:1px solid var(--line);border-radius:14px;background:#0e1310}
+@keyframes profile-ticker-scroll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.profile-ticker-track.is-moving{animation:none}}
 .release-bottom{position:relative;overflow:hidden}
 .release-bottom::before{content:"";position:absolute;top:0;left:20px;right:20px;height:2px;background:linear-gradient(90deg,transparent,var(--green),transparent)}
 
