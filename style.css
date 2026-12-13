@@ -300,6 +300,48 @@ h1,h2,.profile-heading h1,.release-art-bottom>span,.release-art-bottom strong{fo
 @media(max-width:430px){.module-tabs button{min-height:43px;padding-inline:12px;font-size:.83rem}.module-panel{padding:16px}.module-copy p{font-size:.92rem}.module-panel img{height:190px}}
 @media(prefers-reduced-motion:reduce){.header nav a::after,.module-tabs button,.module-tabs button::after{transition:none}}
 
+/* Home: clearer first impression and a useful finish. */
+.release-hero{border-color:#536b56;background:linear-gradient(145deg,#15221a,#0b110d 75%);box-shadow:0 28px 70px #0007,inset 0 1px #e7ffe713}
+.release-hero::before{background:radial-gradient(circle at 86% 17%,#436e3b36,transparent 35%),radial-gradient(circle at 13% 100%,#2a593023,transparent 45%)}
+.release-hero::after{background:linear-gradient(90deg,#a7ff6429,transparent 22%) left 30px top 0/50% 2px no-repeat;box-shadow:inset 0 1px #ffffff13}
+.release-hero h1{max-width:700px;text-wrap:balance}
+.release-hero h1 em{background:linear-gradient(135deg,#dbffbd,#9bff67 66%,#73d948);background-clip:text;-webkit-text-fill-color:transparent}
+.hero-highlights{display:flex;flex-wrap:wrap;gap:8px;margin-top:23px}
+.hero-highlights span{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid #405648;border-radius:999px;background:#16231ab8;color:#d4e4d4;font-size:.75rem;font-weight:750}
+.hero-highlights span::before{content:"";width:5px;height:5px;flex:none;border-radius:50%;background:var(--green)}
+.release-art{border-color:#66866b;border-radius:23px;box-shadow:0 30px 70px #0009,0 0 0 5px #ffffff05;transform:rotate(1deg);transition:transform .35s,border-color .35s}
+.release-art:hover{transform:rotate(0) translateY(-4px);border-color:#9bff67aa}
+.release-art-image{filter:saturate(.8) contrast(1.1)}
+.release-art::after{background:linear-gradient(180deg,#071009d9,transparent 31%,transparent 48%,#071009f0)}
+.release-art-label{position:absolute;right:22px;top:56px;writing-mode:vertical-rl;color:#e6f4e9b8;font-size:.59rem;font-weight:800;letter-spacing:.16em}
+.release-facts{margin-top:10px;border-top:1px solid #304036;border-bottom:1px solid #304036}
+.release-facts>div{transition:transform .2s}
+.release-facts>div:hover{transform:translateY(-3px)}
+.release-bottom{min-height:300px;isolation:isolate;border-color:#5f8262;background:#101a13;box-shadow:0 25px 60px #0005}
+.release-bottom::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0b140ef7 0%,#0b140ee8 50%,#0b140ea8 100%),url(assets/world.webp) center 50%/cover no-repeat;opacity:.9}
+.release-bottom-copy{min-width:0}
+.release-bottom h2{font-size:clamp(2rem,3.8vw,3.35rem)}
+.release-bottom-copy>p:not(.release-eyebrow){max-width:31rem;color:var(--muted)}
+.download-steps{display:flex;flex-wrap:wrap;gap:9px;margin-top:23px}
+.download-steps span{padding:7px 11px;border:1px solid #4b634e;border-radius:7px;background:#17251bbd;color:#e5f0e4;font-size:.8rem;font-weight:750}
+.download-steps b{margin-right:7px;color:var(--green);font-size:.7rem}
+.release-bottom-action{align-content:center;min-width:min(100%,240px)}
+.release-bottom-action .button{gap:10px;width:100%;box-shadow:0 10px 25px #39ff1420}
+.release-bottom-action .button:hover{transform:translateY(-2px)}
+.download-guide{color:#dceadd;font-size:.83rem;font-weight:750;text-decoration:underline;text-decoration-color:#648b65;text-underline-offset:4px}
+.download-guide:hover{color:var(--green)}
+.home-footer{display:grid;grid-template-columns:1.2fr 1fr auto;align-items:start;gap:30px;margin-top:70px;padding-block:34px 25px}
+.footer-brand p{margin-top:10px;color:var(--muted);font-size:.88rem;line-height:1.5}
+.home-footer .footer-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-content:initial;gap:9px 22px;padding-top:5px}
+.footer-connect{display:grid;justify-items:start;gap:7px}
+.footer-connect>span{color:#87b589;font-size:.66rem;font-weight:850;letter-spacing:.15em}
+.footer-connect a{font-weight:750}
+.footer-connect a:hover{color:var(--green)}
+.home-footer+.site-credit{border-top:1px solid #304036;padding-top:15px;text-align:left}
+@media(max-width:780px){.release-art{transform:none}.release-art:hover{transform:translateY(-3px)}.home-footer{grid-template-columns:1fr 1fr}.footer-brand{grid-column:1/-1}}
+@media(max-width:520px){.hero-highlights{margin-top:17px}.hero-highlights span{font-size:.68rem}.release-art-label{display:none}.release-bottom{min-height:0}.release-bottom-action{width:100%}.home-footer{grid-template-columns:1fr;gap:22px}.footer-brand{grid-column:auto}.home-footer .footer-links{max-width:280px}}
+@media(prefers-reduced-motion:reduce){.release-art,.release-facts>div,.release-bottom-action .button{transition:none!important}}
+
 /* Five practical site sections. */
 .footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px}
 .footer-links a{transition:color .2s}
