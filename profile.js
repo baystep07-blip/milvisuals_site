@@ -308,18 +308,20 @@ $("#settings-form").addEventListener("reset", event => {
 $("#settings-form").addEventListener("submit", async event => {
   event.preventDefault();
   const form = event.currentTarget;
-  // FormData omits disabled controls, so snapshot values before locking the form.
-  const data = Object.fromEntries(new FormData(form));
-  data.publicProfile = form.elements.publicProfile.checked;
   const controls = $("input, select, textarea, button", form);
-  controls.forEach(control => control.disabled = true);
-  status("Сохраняем профиль…", false, $("#settings-status"));
   try {
+    // FormData omits disabled controls, so snapshot values before locking the form.
+    const data = Object.fromEntries(new FormData(form));
+    const publicOption = form.elements.namedItem("publicProfile");
+    if (!publicOption || !("checked" in publicOption)) throw new Error("Не удалось прочитать настройку видимости профиля.");
+    data.publicProfile = publicOption.checked;
+    controls.forEach(control => control.disabled = true);
+    status("Сохраняем профиль…", false, $("#settings-status"));
     const result = await request("/api/profile/settings", data);
     show(result.user);
     status("Профиль сохранён и синхронизирован.", false, $("#settings-status"));
   } catch (error) {
-    status(error.message, true, $("#settings-status"));
+    status(error.message || "Не удалось сохранить профиль.", true, $("#settings-status"));
     if (error.status === 401) { clearSession(); show(null); setMode("login"); }
   } finally { controls.forEach(control => control.disabled = false); }
 });
