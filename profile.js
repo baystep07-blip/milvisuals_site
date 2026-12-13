@@ -4,7 +4,19 @@ const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const api = new URL($('meta[name="milvisuals-api"]')?.content || "https://milvisuals-support.baystep07.workers.dev", location.href).origin;
 const tokenKey = "milvisuals_auth_token";
-const session = {token: sessionStorage.getItem(tokenKey) || "", user: null, category: "all", filter: "", cropImage: null, cropUrl: "", cropOffset: {x: 0, y: 0}, dragging: false, objectUrl: ""};
+function loadSavedToken() {
+  try {
+    const saved = localStorage.getItem(tokenKey);
+    if (saved) return saved;
+    const legacy = sessionStorage.getItem(tokenKey) || "";
+    if (legacy) {
+      localStorage.setItem(tokenKey, legacy);
+      sessionStorage.removeItem(tokenKey);
+    }
+    return legacy;
+  } catch { return sessionStorage.getItem(tokenKey) || ""; }
+}
+const session = {token: loadSavedToken(), user: null, category: "all", filter: "", cropImage: null, cropUrl: "", cropOffset: {x: 0, y: 0}, dragging: false, objectUrl: ""};
 const avatarCache = new Map();
 const roleLabels = {player: "Игрок", premium: "Премиум", moderator: "Модератор", admin: "Администратор", developer: "Разработчик", beta_tester: "Бета-тестер"};
 const planLabels = {premium: "Premium", beta: "Beta", supporter: "Supporter"};
@@ -124,12 +136,13 @@ async function request(path, body, options = {}) {
 function acceptSession(data) {
   if (!data?.token || !/^[a-f0-9]{64}$/.test(data.token) || !data.user?.name) throw new Error("Сервер вернул неполные данные профиля.");
   session.token = data.token;
-  sessionStorage.setItem(tokenKey, session.token);
+  try { localStorage.setItem(tokenKey, session.token); } catch {}
   return data.user;
 }
 
 function clearSession() {
   session.token = "";
+  try { localStorage.removeItem(tokenKey); } catch {}
   sessionStorage.removeItem(tokenKey);
 }
 
@@ -308,7 +321,7 @@ $("#settings-form").addEventListener("reset", event => {
 $("#settings-form").addEventListener("submit", async event => {
   event.preventDefault();
   const form = event.currentTarget;
-  const controls = [...form.querySelectorAll("input, select, textarea, button")];
+  const controls = $$("input, select, textarea, button", form);
   try {
     // FormData omits disabled controls, so snapshot values before locking the form.
     const data = Object.fromEntries(new FormData(form));
@@ -342,3 +355,4 @@ async function restoreSession() {
 
 setMode(mode);
 restoreSession();
+
