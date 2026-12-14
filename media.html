@@ -1,42 +1,43 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080808"><meta name="description" content="Подай заявку на статус Media в MilVisuals.">
-  <title>Заявка Media · MilVisuals</title>
-  <link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css?v=25">
+  <meta name="theme-color" content="#080808"><meta name="description" content="Apply to become Media with MilVisuals.">
+  <title>Application Media · MilVisuals</title>
+  <link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css?v=26">
   <meta name="milvisuals-support-api" content="https://milvisuals-support.baystep07.workers.dev">
 </head>
 <body>
-  <a class="skip" href="#main">К содержимому</a>
-  <header class="header wrap"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="40" height="37"><span>Mil<span>Visuals</span></span></a><nav aria-label="Разделы сайта"><a href="index.html#plans">Тарифы</a><a href="support/">Поддержка</a></nav><a class="button small" href="profile.html">Профиль</a></header>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header wrap"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="40" height="37"><span>Mil<span>Visuals</span></span></a><nav aria-label="Site sections"><a href="index.html#plans">Plans</a><a href="support/">Support</a><a href="/news.html">News</a></nav><a class="button small" href="profile.html">Profile</a></header>
   <main id="main" class="wrap media-page">
-    <section class="media-hero"><span class="release-eyebrow"><span class="release-dot" aria-hidden="true"></span> ПРОГРАММА АВТОРОВ</span><h1>Статус <em>Media</em></h1><p>Для авторов, которые рассказывают о MilVisuals. После одобрения вы получите Premium бесплатно и титул Media.</p></section>
+    <section class="media-hero"><span class="release-eyebrow"><span class="release-dot" aria-hidden="true"></span> AUTHORS PROGRAM</span><h1>Status <em>Media</em></h1><p>For authors who talk about MilVisuals. Once approved, you will receive Premium for free and the Media title.</p></section>
     <section class="media-card" aria-labelledby="application-title">
-      <h2 id="application-title">Заявка на Media</h2>
-      <p>Войдите в профиль MilVisuals, чтобы отправить заявку. Ответ появится в обращениях поддержки.</p>
+      <h2 id="application-title">Application for Media</h2>
+      <p>Log in to your MilVisuals profile to submit your application. The answer will appear in support tickets.</p>
       <form id="media-auth" class="media-auth" hidden>
-        <label>Имя профиля<input name="name" autocomplete="username" minlength="3" maxlength="16" required></label>
-        <label>Пароль<input name="password" type="password" autocomplete="current-password" minlength="12" required></label>
-        <div class="media-actions"><button class="button primary" type="submit" id="media-auth-submit">Войти</button><button class="button small" type="button" id="media-auth-toggle">Создать профиль</button></div>
+        <label>Profile name<input name="name" autocomplete="username" minlength="3" maxlength="16" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" minlength="12" required></label>
+        <div class="media-actions"><button class="button primary" type="submit" id="media-auth-submit">Login</button><button class="button small" type="button" id="media-auth-toggle">Create profile</button></div>
         <p class="media-status media-error" id="media-auth-error" role="alert"></p>
       </form>
       <form id="media-application" class="media-form" hidden>
-        <label>Имя пользователя TikTok<input name="username" autocomplete="off" maxlength="24" placeholder="@username" required></label>
-        <label>Ссылка на профиль TikTok<input name="profileUrl" type="url" inputmode="url" placeholder="https://www.tiktok.com/@username" required></label>
-        <label>Сколько видео о MilVisuals вы подготовили?
-          <select name="videos" required><option value="" selected disabled>Выберите количество</option><option value="3">3 видео</option><option value="4">4 видео</option></select>
+        <label>TikTok Username<input name="username" autocomplete="off" maxlength="24" placeholder="@username" required></label>
+        <label>TikTok profile link<input name="profileUrl" type="url" inputmode="url" placeholder="https://www.tiktok.com/@username" required></label>
+        <label>How many MilVisuals videos have you produced?
+          <select name="videos" required><option value="" selected disabled>Select quantity</option><option value="3">3 videos</option><option value="4">4 videos</option></select>
         </label>
-        <div class="media-requirements"><strong>Условия программы</strong><ul><li>Опубликовать 3–4 видео о MilVisuals.</li><li>Добавить хештег <b>#milvisuals</b> к видео.</li><li>Указать <b>milvisuals.xyz</b> в описании каждого видео.</li></ul></div>
-        <label class="media-check"><input name="acceptRequirements" type="checkbox" required><span>Подтверждаю, что ознакомился с условиями и выполню их. Понимаю, что статус Media и бесплатный Premium выдаются после рассмотрения заявки.</span></label>
-        <div class="media-actions"><button class="button primary" type="submit" id="media-submit">Отправить заявку</button><a class="button small" href="support/">Мои обращения</a></div>
+        <div class="media-requirements"><strong>Program conditions</strong><ul><li>Post 3-4 videos about MilVisuals.</li><li>Add hashtag <b>#milvisuals</b> to the video.</li><li>Specify <b>milvisuals.xyz</b> in the description of each video.</li></ul></div>
+        <label class="media-check"><input name="acceptRequirements" type="checkbox" required><span>I confirm that I have read the terms and conditions and will comply with them. I understand that Media status and free Premium are issued after reviewing the application.</span></label>
+        <div class="media-actions"><button class="button primary" type="submit" id="media-submit">Submit a request</button><a class="button small" href="support/">My appeals</a></div>
         <p class="media-status" id="media-status" role="status" aria-live="polite"></p>
       </form>
-      <noscript>Для отправки заявки включите JavaScript.</noscript>
+      <noscript>Please enable JavaScript to submit your application.</noscript>
     </section>
   </main>
-  <footer class="footer wrap"><a class="brand" href="index.html">Mil<span>Visuals</span></a><nav class="footer-links" aria-label="Дополнительно"><a href="index.html#plans">Тарифы</a><a href="faq.html">FAQ</a><a href="support/">Поддержка</a></nav><a href="https://t.me/MilVisuals">Telegram · @MilVisuals</a></footer>
-  <p class="site-credit wrap">MilVisuals не связан с Mojang Studios и Microsoft.</p>
+  <footer class="footer wrap"><a class="brand" href="index.html">Mil<span>Visuals</span></a><nav class="footer-links" aria-label="More links"><a href="index.html#plans">Plans</a><a href="faq.html">FAQ</a><a href="support/">Support</a></nav><a href="https://t.me/MilVisuals">Telegram · @MilVisuals</a></footer>
+  <p class="site-credit wrap">MilVisuals is not affiliated with Mojang Studios or Microsoft.</p>
   <script src="media.js?v=1" defer></script>
+  <script src="/language.js?v=1" defer></script>
 </body>
 </html>

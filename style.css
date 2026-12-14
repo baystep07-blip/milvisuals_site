@@ -767,3 +767,16 @@ input:focus,textarea:focus,select:focus{outline:2px solid #ddd;outline-offset:1p
   .home .module-tabs button span{width:16px}
   .home .module-layout{padding-inline:13px}
 }
+
+/* Upcoming release callout and text-first news cards */
+.release-tease{display:flex;align-items:center;gap:15px;width:max-content;max-width:100%;margin:20px 0 6px;padding:10px 16px 10px 12px;border:1px solid #454545;border-radius:12px;background:linear-gradient(120deg,#202020,#101010 75%);box-shadow:inset 0 1px #fff2,0 12px 30px #0007}
+.release-tease-version{font-size:clamp(2.2rem,5.4vw,3.6rem);font-weight:750;line-height:.9;letter-spacing:-.09em;background:linear-gradient(180deg,#fff 20%,#929292);color:transparent;background-clip:text;-webkit-background-clip:text}
+.release-tease-copy b,.release-tease-copy small{display:block}.release-tease-copy b{font-size:13px;letter-spacing:.02em}.release-tease-copy small{margin-top:4px;color:#999;font-size:11px}.release-tease-mark{margin-left:8px;color:#aaa}
+.news-card.text-only{display:block;padding:clamp(22px,4vw,38px)}
+.news-card.text-only>div{max-width:780px}.news-card.text-only h2{margin:7px 0 13px}.news-card.text-only p{color:#b8b8b8;line-height:1.75}.news-card.text-only .release-eyebrow{color:#898989;font-size:10px;letter-spacing:.14em}.news-status{display:inline-flex;margin-top:8px;padding:7px 11px;border:1px solid #4a4a4a;border-radius:999px;color:#eee;font-size:11px}
+.news-list{gap:12px}
+@media(max-width:600px){.release-tease{gap:12px;padding:9px 12px}.release-tease-version{font-size:2.5rem}.release-tease-copy b{font-size:12px}.release-tease-copy small{font-size:10px}.news-card.text-only{padding:20px}}
+.language-picker{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:16px 0 20px;border-top:1px solid #ffffff16;color:#929292;font-size:11px}
+.language-options{display:flex;gap:7px}.language-options button{display:flex;align-items:center;gap:7px;min-height:36px;padding:6px 11px;border:1px solid #333;border-radius:9px;background:#111;color:#aaa;font:inherit;cursor:pointer;transition:.18s}
+.language-options button span{color:#777}.language-options button[aria-pressed=true]{border-color:#777;background:#242424;color:#fff;box-shadow:inset 0 1px #ffffff22}.language-options button[aria-pressed=true] span{color:#ccc}.language-options button:hover{border-color:#888;color:#fff}
+@media(max-width:480px){.language-picker{align-items:flex-start;flex-direction:column;gap:10px}.language-options{width:100%}.language-options button{flex:1;justify-content:center;padding:6px 7px}.language-options button span{font-size:10px}}

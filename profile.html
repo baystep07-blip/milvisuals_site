@@ -1,119 +1,120 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080808">
-  <title>Профиль · MilVisuals</title>
+  <title>Profile · MilVisuals</title>
   <link rel="icon" href="assets/mark.svg">
-  <link rel="stylesheet" href="style.css?v=25">
+  <link rel="stylesheet" href="style.css?v=26">
   <link rel="stylesheet" href="profile-editor.css?v=4">
   <meta name="milvisuals-api" content="https://milvisuals-support.baystep07.workers.dev">
   <script src="profile.js?v=9" defer></script>
 </head>
 <body>
-  <a class="skip" href="#main">К содержимому</a>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="header wrap">
-    <a class="brand" href="index.html" aria-label="MilVisuals, на главную"><img src="assets/mark.svg" alt="" width="40" height="37"><span>Mil<span>Visuals</span></span></a>
-<nav aria-label="Разделы сайта"><a href="features.html">Функции</a><a href="cosmetics.html">Косметика</a><a href="guide.html">Установка</a><a href="support/">Помощь</a></nav>
-    <a class="button small" href="profile.html" aria-current="page">Профиль</a>
+    <a class="brand" href="index.html" aria-label="MilVisuals, home"><img src="assets/mark.svg" alt="" width="40" height="37"><span>Mil<span>Visuals</span></span></a>
+<nav aria-label="Site sections"><a href="features.html">Features</a><a href="cosmetics.html">Cosmetics</a><a href="guide.html">Installation</a><a href="support/">Help</a><a href="/news.html">News</a></nav>
+    <a class="button small" href="profile.html" aria-current="page">Profile</a>
   </header>
   <main id="main" class="wrap subpage profile-page">
     <div class="profile-card" id="profile-card">
       <header class="profile-heading">
-        <img class="profile-avatar" id="account-avatar" src="assets/avatars/mil.png" alt="Аватар профиля">
-        <div><h1>Профиль</h1><p id="account-name">MilVisuals</p></div>
+        <img class="profile-avatar" id="account-avatar" src="assets/avatars/mil.png" alt="Profile Avatar">
+        <div><h1>Profile</h1><p id="account-name">MilVisuals</p></div>
       </header>
-      <p id="profile-status" class="profile-status" role="status" aria-live="polite">Проверяем подключение профилей…</p>
-      <section id="account" hidden aria-label="Ваш профиль">
-        <nav class="profile-modes" aria-label="Разделы профиля">
-          <button type="button" data-account-panel="overview" aria-controls="overview" aria-pressed="true">Обзор</button>
-          <button type="button" data-account-panel="settings" aria-controls="settings" aria-pressed="false">Настройки профиля</button>
+      <p id="profile-status" class="profile-status" role="status" aria-live="polite">Checking the connection of profiles...</p>
+      <section id="account" hidden aria-label="Your profile">
+        <nav class="profile-modes" aria-label="Profile Sections">
+          <button type="button" data-account-panel="overview" aria-controls="overview" aria-pressed="true">Review</button>
+          <button type="button" data-account-panel="settings" aria-controls="settings" aria-pressed="false">Profile Settings</button>
         </nav>
-        <section id="overview" class="profile-panel" aria-label="Обзор профиля">
-          <div class="profile-detail"><span>Имя пользователя</span><strong id="overview-name"></strong></div>
-          <div class="profile-detail"><span>Статус аккаунта</span><strong id="overview-status">—</strong></div>
-          <div class="profile-detail"><span>Роль</span><strong id="overview-role">Не назначена</strong></div>
-          <div class="profile-detail"><span>Подписка</span><strong id="overview-subscription">Не указана</strong></div>
-          <div class="profile-detail"><span>Значки</span><strong id="overview-badges">Нет значков</strong></div>
-          <div class="profile-detail"><span>О себе</span><strong id="overview-bio">Не заполнено</strong></div>
-          <button class="button" id="logout" type="button">Выйти из профиля</button>
+        <section id="overview" class="profile-panel" aria-label="Profile overview">
+          <div class="profile-detail"><span>Username</span><strong id="overview-name"></strong></div>
+          <div class="profile-detail"><span>Account status</span><strong id="overview-status">—</strong></div>
+          <div class="profile-detail"><span>Role</span><strong id="overview-role">Not assigned</strong></div>
+          <div class="profile-detail"><span>Subscribe</span><strong id="overview-subscription">Not specified</strong></div>
+          <div class="profile-detail"><span>Icons</span><strong id="overview-badges">No icons</strong></div>
+          <div class="profile-detail"><span>About me</span><strong id="overview-bio">Not filled</strong></div>
+          <button class="button" id="logout" type="button">Log out</button>
         </section>
-        <section id="settings" class="profile-panel" hidden aria-label="Настройки профиля">
+        <section id="settings" class="profile-panel" hidden aria-label="Profile Settings">
           <form id="settings-form" method="post">
-            <label for="settings-name">Отображаемое имя</label>
+            <label for="settings-name">Display name</label>
             <input id="settings-name" name="displayName" maxlength="32" aria-describedby="settings-name-hint">
-            <p class="profile-hint" id="settings-name-hint">Имя для входа остаётся прежним. Отображаемое имя можно менять без потери привязки Minecraft.</p>
-            <fieldset class="avatar-picker"><legend>Аватар профиля</legend>
-              <div class="avatar-editor-row"><img id="profile-avatar-preview" class="profile-avatar large" src="assets/avatars/mil.png" alt="Предпросмотр аватара">
+            <p class="profile-hint" id="settings-name-hint">The login name remains the same. The display name can be changed without losing the Minecraft binding.</p>
+            <fieldset class="avatar-picker"><legend>Profile Avatar</legend>
+              <div class="avatar-editor-row"><img id="profile-avatar-preview" class="profile-avatar large" src="assets/avatars/mil.png" alt="Avatar preview">
                 <input type="hidden" name="avatar" value="mil">
-                <div class="avatar-editor-actions"><button class="button" type="button" id="choose-avatar">Выбрать из коллекции</button>
-                  <label class="button upload-button" for="avatar-upload">Загрузить фото</label><input id="avatar-upload" type="file" accept="image/png,image/jpeg,image/webp" hidden>
-                  <small>60 иллюстраций и собственная фотография</small></div></div>
+                <div class="avatar-editor-actions"><button class="button" type="button" id="choose-avatar">Select from collection</button>
+                  <label class="button upload-button" for="avatar-upload">Upload photo</label><input id="avatar-upload" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+                  <small>60 illustrations and own photography</small></div></div>
             </fieldset>
             <div class="profile-personalization">
-              <label>Цвет оформления<input type="color" name="profileColor" value="#39e600" aria-label="Цвет оформления"></label>
-              <label>Рамка аватара<select name="frame"><option value="none">Без рамки</option><option value="lime">Салатовая</option><option value="silver">Серебряная</option><option value="orbit">Орбита</option></select></label>
-              <label>Баннер профиля<select name="banner"><option value="none">Без баннера</option><option value="forest">Лес</option><option value="aurora">Сияние</option><option value="dusk">Сумерки</option><option value="grid">Сетка</option></select></label>
+              <label>Design color<input type="color" name="profileColor" value="#39e600" aria-label="Design color"></label>
+              <label>Avatar Frame<select name="frame"><option value="none">Without frame</option><option value="lime">Light green</option><option value="silver">Silver</option><option value="orbit">Orbit</option></select></label>
+              <label>Profile Banner<select name="banner"><option value="none">Without banner</option><option value="forest">Forest</option><option value="aurora">Radiance</option><option value="dusk">Twilight</option><option value="grid">Grid</option></select></label>
             </div>
-            <label for="profile-bio">О себе</label><textarea id="profile-bio" name="bio" maxlength="160" rows="3" placeholder="Коротко расскажи о себе"></textarea>
-            <label class="public-profile-option"><input type="checkbox" name="publicProfile"><span><strong>Показывать профиль в ленте сайта</strong><small>Имя, аватар и роль увидят посетители главной страницы. По умолчанию выключено.</small></span></label>
+            <label for="profile-bio">About me</label><textarea id="profile-bio" name="bio" maxlength="160" rows="3" placeholder="Briefly tell us about yourself"></textarea>
+            <label class="public-profile-option"><input type="checkbox" name="publicProfile"><span><strong>Show profile in site feed</strong><small>The name, avatar and role will be visible to visitors to the home page. Disabled by default.</small></span></label>
             <fieldset class="avatar-picker">
-              <legend>Оформление профиля</legend>
+              <legend>Profile design</legend>
               <div class="profile-themes">
-                <label><input type="radio" name="theme" value="forest" checked><span>Лес</span></label>
-                <label><input type="radio" name="theme" value="aurora"><span>Сияние</span></label>
-                <label><input type="radio" name="theme" value="dusk"><span>Сумерки</span></label>
+                <label><input type="radio" name="theme" value="forest" checked><span>Forest</span></label>
+                <label><input type="radio" name="theme" value="aurora"><span>Radiance</span></label>
+                <label><input type="radio" name="theme" value="dusk"><span>Twilight</span></label>
               </div>
             </fieldset>
             <div class="profile-save">
-              <button class="button primary" type="submit">Сохранить изменения</button>
-              <button class="button" type="reset">Отменить</button>
+              <button class="button primary" type="submit">Save changes</button>
+              <button class="button" type="reset">Cancel</button>
             </div>
             <p id="settings-status" class="profile-status" role="status"></p>
           </form>
         </section>
       </section>
       <dialog class="avatar-dialog" id="avatar-dialog" aria-labelledby="avatar-dialog-title">
-        <header><div><h2 id="avatar-dialog-title">Выбери аватар</h2><p>Иллюстрации по категориям</p></div><button class="dialog-close" type="button" data-close-dialog="avatar-dialog" aria-label="Закрыть">×</button></header>
-        <label class="avatar-search"><span class="sr-only">Поиск аватара</span><input id="avatar-search" type="search" placeholder="Найти аватар"></label>
-        <nav class="avatar-categories" aria-label="Категории аватаров">
-          <button type="button" data-avatar-category="all" aria-pressed="true">Все</button><button type="button" data-avatar-category="animal">Животные</button><button type="button" data-avatar-category="minecraft">Minecraft</button><button type="button" data-avatar-category="space">Космос</button><button type="button" data-avatar-category="minimal">Минимализм</button><button type="button" data-avatar-category="cyber">Киберпанк</button><button type="button" data-avatar-category="mil">MilVisuals</button>
-        </nav><div class="avatar-grid" id="avatar-grid" role="listbox" aria-label="Коллекция аватаров"></div>
+        <header><div><h2 id="avatar-dialog-title">Choose an avatar</h2><p>Illustrations by category</p></div><button class="dialog-close" type="button" data-close-dialog="avatar-dialog" aria-label="Close">×</button></header>
+        <label class="avatar-search"><span class="sr-only">Avatar search</span><input id="avatar-search" type="search" placeholder="Find avatar"></label>
+        <nav class="avatar-categories" aria-label="Avatar categories">
+          <button type="button" data-avatar-category="all" aria-pressed="true">All</button><button type="button" data-avatar-category="animal">Animals</button><button type="button" data-avatar-category="minecraft">Minecraft</button><button type="button" data-avatar-category="space">Space</button><button type="button" data-avatar-category="minimal">Minimalism</button><button type="button" data-avatar-category="cyber">Cyberpunk</button><button type="button" data-avatar-category="mil">MilVisuals</button>
+        </nav><div class="avatar-grid" id="avatar-grid" role="listbox" aria-label="Avatar collection"></div>
       </dialog>
       <dialog class="crop-dialog" id="crop-dialog" aria-labelledby="crop-title">
-        <header><div><h2 id="crop-title">Обрезка аватара</h2><p>Перетащи фотографию и настрой масштаб</p></div><button class="dialog-close" type="button" data-close-dialog="crop-dialog" aria-label="Закрыть">×</button></header>
-        <canvas id="crop-canvas" width="320" height="320" aria-label="Предпросмотр обрезки"></canvas>
-        <label class="crop-zoom">Масштаб<input id="crop-zoom" type="range" min="1" max="3" step="0.01" value="1"></label>
-        <div class="profile-save"><button class="button primary" type="button" id="save-crop">Обрезать и загрузить</button><button class="button" type="button" data-close-dialog="crop-dialog">Отмена</button></div>
+        <header><div><h2 id="crop-title">Avatar cropping</h2><p>Drag the photo and adjust the scale</p></div><button class="dialog-close" type="button" data-close-dialog="crop-dialog" aria-label="Close">×</button></header>
+        <canvas id="crop-canvas" width="320" height="320" aria-label="Crop preview"></canvas>
+        <label class="crop-zoom">Scale<input id="crop-zoom" type="range" min="1" max="3" step="0.01" value="1"></label>
+        <div class="profile-save"><button class="button primary" type="button" id="save-crop">Crop and load</button><button class="button" type="button" data-close-dialog="crop-dialog">Cancel</button></div>
       </dialog>
-      <section id="guest" hidden aria-label="Вход и регистрация">
-        <div class="profile-modes" role="group" aria-label="Действие с профилем">
-          <button type="button" data-mode="login" aria-pressed="true">Войти</button>
-          <button type="button" data-mode="register" aria-pressed="false">Регистрация</button>
+      <section id="guest" hidden aria-label="Login and registration">
+        <div class="profile-modes" role="group" aria-label="Action with profile">
+          <button type="button" data-mode="login" aria-pressed="true">Login</button>
+          <button type="button" data-mode="register" aria-pressed="false">Registration</button>
         </div>
         <form id="profile-form" method="post">
-          <label for="username">Имя пользователя</label>
+          <label for="username">Username</label>
           <input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required minlength="3" maxlength="16" pattern="[a-zA-Z0-9_]{3,16}" aria-describedby="name-hint">
-          <p class="profile-hint" id="name-hint">3–16 символов, латинские буквы, цифры и подчёркивание.</p>
-          <label for="password">Пароль</label>
+          <p class="profile-hint" id="name-hint">3–16 characters, Latin letters, numbers and underscores.</p>
+          <label for="password">Password</label>
           <div class="password-field">
             <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="128" aria-describedby="password-hint">
-            <button class="button" id="show-password" type="button" aria-controls="password">Показать</button>
+            <button class="button" id="show-password" type="button" aria-controls="password">Show</button>
           </div>
-          <p class="profile-hint" id="password-hint" hidden>От 12 символов.</p>
-          <button class="button primary" id="profile-submit" type="submit">Войти</button>
+          <p class="profile-hint" id="password-hint" hidden>From 12 characters.</p>
+          <button class="button primary" id="profile-submit" type="submit">Login</button>
         </form>
       </section>
-      <section class="profile-download" aria-label="Лаунчер">
-        <div><h2>MilLauncher</h2><p id="download-status">Загрузка временно недоступна.</p></div>
-        <a class="button primary" href="index.html#download">Загрузка временно недоступна</a>
+      <section class="profile-download" aria-label="Launcher">
+        <div><h2>MilLauncher</h2><p id="download-status">Download is temporarily unavailable.</p></div>
+        <a class="button primary" href="index.html#download">Download temporarily unavailable</a>
       </section>
-      <noscript>Для входа в профиль нужен JavaScript.</noscript>
+      <noscript>JavaScript is required to log into your profile.</noscript>
     </div>
   </main>
-  <footer class="footer wrap"><a class="brand" href="index.html">Mil<span>Visuals</span></a><nav class="footer-links" aria-label="Дополнительно"><a href="news.html">Новости</a><a href="faq.html">FAQ</a><a href="index.html#download">Скачать</a></nav><a href="https://t.me/MilVisuals">Telegram · @MilVisuals</a></footer>
-  <p class="site-credit wrap">MilVisuals не связан с Mojang Studios и Microsoft.</p>
+  <footer class="footer wrap"><a class="brand" href="index.html">Mil<span>Visuals</span></a><nav class="footer-links" aria-label="More links"><a href="news.html">News</a><a href="faq.html">FAQ</a><a href="index.html#download">Download</a></nav><a href="https://t.me/MilVisuals">Telegram · @MilVisuals</a></footer>
+  <p class="site-credit wrap">MilVisuals is not affiliated with Mojang Studios or Microsoft.</p>
+  <script src="/language.js?v=1" defer></script>
 </body>
 </html>
 
