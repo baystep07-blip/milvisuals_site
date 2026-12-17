@@ -782,3 +782,23 @@ input:focus,textarea:focus,select:focus{outline:2px solid #ddd;outline-offset:1p
 @media(max-width:480px){.language-picker{align-items:flex-start;flex-direction:column;gap:10px}.language-options{width:100%}.language-options button{flex:1;justify-content:center;padding:6px 7px}.language-options button span{font-size:10px}}
 
 .plan-card .plan-info-link{align-self:center;margin-top:12px;color:#b7c1b9;font-size:.88rem;text-underline-offset:4px}.plan-card .plan-info-link:hover{color:var(--green)}.premium-info{display:grid;gap:22px}.premium-info article+article{padding-top:20px;border-top:1px solid #2a382d}.premium-info article h2{margin:0 0 8px;font-size:1.25rem}.premium-info article p{color:#bdc6be}.premium-info article a{color:var(--green);text-underline-offset:3px}.premium-info .plans-note{margin:0;text-align:left}.premium-info .media-actions{margin-top:4px}
+
+
+/* Site-wide typography, spacing, and interaction polish */
+:root{font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;--content-measure:68ch}
+body{font-family:Manrope,Arial,sans-serif;line-height:1.65;letter-spacing:0;color:#f3f3f3}
+::selection{background:#fff;color:#090909}
+:where(h1,h2,h3,h4,p,li,small,label){overflow-wrap:break-word}
+:where(h1,h2,h3){text-wrap:balance}
+p{max-width:var(--content-measure);line-height:1.72}
+:where(a,button,input,textarea,select){-webkit-tap-highlight-color:transparent}
+:where(button,a,.button,.support-button,.silver,.cta a){transition:color .2s ease,background-color .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+:where(button,a,.button,.support-button,.silver,.cta a):active{transform:scale(.985)}
+:where(input,textarea,select):focus-visible{outline:2px solid #bdbdbd;outline-offset:2px}
+:where(img,video){max-width:100%}
+:where(.detail-card,.faq-group,.news-card,.media-card,.profile-panel,.support-main,.support-sidebar,.plan-card){min-width:0}
+:where(.detail-card,.faq-group,.news-card,.media-card,.profile-panel,.support-main,.support-sidebar,.plan-card) :where(p,li){line-height:1.7}
+:where(.detail-grid,.plan-grid,.feature-layout,.module-layout){align-items:stretch}
+:where(.detail-card,.plan-card,.news-card,.media-card){overflow:hidden}
+:where(.detail-card a,.faq-answer a,.premium-info a){text-underline-offset:.22em;text-decoration-thickness:1px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
