@@ -856,3 +856,22 @@ body:before{opacity:.07;background-size:88px 88px;mask-image:linear-gradient(tra
   .header>.silver,.header>.button{grid-column:2;grid-row:1;min-height:39px;padding:8px 14px;font-size:.82rem}
 }
 @media(max-width:390px){.header{width:calc(100% - 18px);grid-template-columns:minmax(0,1fr) auto auto;gap:6px}.header .brand img{width:33px;height:33px}.header>.silver,.header>.button{padding:7px 10px;font-size:.76rem}.menu-toggle{width:38px;height:38px}}
+
+/* Keep the mobile section menu closed until the visitor taps the menu button. */
+@media(max-width:780px){
+  .header nav:not([data-mobile-open=true]){display:none!important}
+  .header nav[data-mobile-open=true]{display:flex!important}
+  .home .header nav:not([data-mobile-open=true]){display:none!important}
+  .home .header nav[data-mobile-open=true]{display:flex!important;position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:4;grid-area:auto;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:4px;padding:9px;border:1px solid #ffffff20;border-radius:18px;background:linear-gradient(145deg,#171717fa,#0d0d0df7);box-shadow:inset 0 1px #ffffff12,0 18px 42px #000b;backdrop-filter:blur(18px)}
+}
+
+/* Replace the old M artwork with the supplied monochrome symbol. */
+.home .cover{background:radial-gradient(ellipse 42% 70% at 78% 28%,#25272a 0%,transparent 75%),radial-gradient(ellipse 60% 60% at 12% 30%,#17191c 0%,transparent 75%),linear-gradient(180deg,#0c0d0f,#08090a)!important}
+.home .cover:before{content:"";position:absolute;inset:0;display:block!important;z-index:0;pointer-events:none;background:url("assets/mark.svg?v=2") 80% 50%/min(42vw,520px) auto no-repeat;opacity:.1;filter:grayscale(1);mask-image:linear-gradient(90deg,transparent 28%,#000 62%,#000)}
+.home .cover-inner{position:relative;z-index:1}
+.home .profile-carousel .profile-ticker-card{background:linear-gradient(100deg,#191b1e,#101214)!important}
+.home .catalog a:last-child{--art:url("assets/mark.svg?v=2")}
+.home .footer-connect .telegram-button{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:8px 14px;border:1px solid #44474c;border-radius:10px;background:linear-gradient(145deg,#292c30,#1b1d20);color:#e2e4e7;font-size:.84rem;font-weight:700;text-decoration:none;box-shadow:inset 0 1px #ffffff12,0 5px 14px #0005;transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}
+.home .footer-connect .telegram-button svg{width:17px;height:17px;color:#d1d4d8}
+.home .footer-connect .telegram-button:hover{transform:translateY(-2px);border-color:#696d73;background:linear-gradient(145deg,#34373c,#222428);box-shadow:0 8px 20px #0008}
+@media(max-width:780px){.home .cover:before{background-position:76% 45%;background-size:min(66vw,380px);opacity:.07}.home .footer-connect .telegram-button{min-height:44px;padding-inline:16px}}

@@ -4,7 +4,9 @@
     const nav = header?.querySelector("nav[aria-label='Site sections']");
     if (!nav) return;
     nav.id ||= `site-menu-${index + 1}`;
+    nav.dataset.mobileOpen = "false";
     button.setAttribute("aria-controls", nav.id);
+    button.setAttribute("aria-expanded", "false");
     const setOpen = open => {
       nav.dataset.mobileOpen = String(open);
       button.setAttribute("aria-expanded", String(open));
