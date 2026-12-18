@@ -805,7 +805,7 @@ p{max-width:var(--content-measure);line-height:1.72}
 
 /* MilVisuals visual refresh: editorial monochrome, clear spacing, restrained motion. */
 :root{--base:#08090a;--card:#111315;--line:#292c30;--white:#f4f5f6;--muted:#a5a8ad;--green:#f1f2f3;--width:1240px;--gutter:clamp(18px,4vw,58px);accent-color:#e8e9eb}
-html{filter:none!important;scroll-padding-top:88px}
+html{filter:grayscale(1)!important;scroll-padding-top:88px}
 body{background:#08090a;color:#f4f5f6;font-family:Manrope,Arial,sans-serif;line-height:1.62;letter-spacing:0;-webkit-font-smoothing:antialiased}
 body:before{opacity:.07;background-size:88px 88px;mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent)}
 :where(h1,h2,h3,h4){font-family:Manrope,Arial,sans-serif!important;letter-spacing:-.055em!important;font-weight:750!important;transform:none!important;text-shadow:none!important;filter:none!important}
