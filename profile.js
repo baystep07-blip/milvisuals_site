@@ -38,6 +38,7 @@ function status(message = "", error = false, target = statusLine) {
 
 function avatarPath(id, version = "") {
   if (id === "custom") return `${api}/api/profile/avatar?v=${encodeURIComponent(version || Date.now())}`;
+  if (["mil", "mil-emblem", "mil-monogram"].includes(id || "mil")) return "assets/mark.svg?v=2";
   return `assets/avatars/${encodeURIComponent(id || "mil")}.png`;
 }
 
@@ -50,7 +51,7 @@ function showAvatar(node, id, version = "") {
     const key = `custom:${version || "latest"}`;
     if (avatarCache.has(key)) node.src = avatarCache.get(key);
     else {
-      node.src = "assets/avatars/mil.png";
+      node.src = "assets/mark.svg?v=2";
       request(`/api/profile/avatar?v=${encodeURIComponent(version || "latest")}`, undefined, {response: "blob"})
         .then(blob => {
           const objectUrl = URL.createObjectURL(blob);
@@ -59,14 +60,14 @@ function showAvatar(node, id, version = "") {
         }).catch(() => {});
     }
   }
-  node.onerror = () => { node.onerror = null; node.src = "assets/avatars/mil.png"; };
+  node.onerror = () => { node.onerror = null; node.src = "assets/mark.svg?v=2"; };
 }
 
 function paintPreview(user = session.user, draft = false) {
   const form = $("#settings-form");
   const avatar = draft ? form.elements.avatar.value : user?.avatar || "mil";
   const version = draft ? session.user?.avatarVersion : user?.avatarVersion;
-  const profileColor = draft ? form.elements.profileColor.value : user?.profileColor || "#39e600";
+  const profileColor = draft ? form.elements.profileColor.value : user?.profileColor || "#c8c8c8";
   const frame = draft ? form.elements.frame.value : user?.frame || "none";
   const banner = draft ? form.elements.banner.value : user?.banner || "none";
   for (const node of [$("#account-avatar"), $("#profile-avatar-preview")]) {
@@ -85,7 +86,7 @@ function fillSettings(user = session.user) {
   form.elements.displayName.value = user.displayName || "";
   form.elements.avatar.value = user.avatar || "mil";
   form.elements.theme.value = user.theme || "forest";
-  form.elements.profileColor.value = user.profileColor || "#39e600";
+  form.elements.profileColor.value = user.profileColor || "#c8c8c8";
   form.elements.frame.value = user.frame || "none";
   form.elements.banner.value = user.banner || "none";
   form.elements.bio.value = user.bio || "";
