@@ -60,6 +60,20 @@ index 9af22d2..04233fa 100644
          android:isGame="true"
          android:label="@string/app_name"
          android:process=":launcher"
+diff --git a/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/fragments/MainMenuFragment.java b/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/fragments/MainMenuFragment.java
+index 19bb36b..043c534 100644
+--- a/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/fragments/MainMenuFragment.java
++++ b/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/fragments/MainMenuFragment.java
+@@ -58,6 +58,9 @@ public class MainMenuFragment extends Fragment {
+         ImageButton mEditProfileButton = view.findViewById(R.id.edit_profile_button);
+         Button mPlayButton = view.findViewById(R.id.play_button);
+         mVersionSpinner = view.findViewById(R.id.mc_version_spinner);
++        view.findViewById(R.id.mil_nav_profiles).setOnClickListener(v -> mVersionSpinner.performClick());
++        view.findViewById(R.id.mil_nav_settings).setOnClickListener(v ->
++                requireActivity().findViewById(R.id.setting_button).performClick());
+ 
+         mNewsButton.setOnClickListener(v -> Tools.openURL(requireActivity(), Tools.URL_HOME));
+         mDiscordButton.setOnClickListener(v -> Tools.openURL(requireActivity(), getString(R.string.discord_invite)));
 diff --git a/app_pojavlauncher/src/main/res/drawable/mil_card.xml b/app_pojavlauncher/src/main/res/drawable/mil_card.xml
 new file mode 100644
 index 0000000..d34ac69
@@ -94,126 +108,330 @@ index 0000000..e310c46
 +    <stroke android:width="1dp" android:color="#464646" />
 +</shape>
 diff --git a/app_pojavlauncher/src/main/res/layout/fragment_launcher.xml b/app_pojavlauncher/src/main/res/layout/fragment_launcher.xml
-index ad6f722..fa897cb 100644
+index ad6f722..9745b8b 100644
 --- a/app_pojavlauncher/src/main/res/layout/fragment_launcher.xml
 +++ b/app_pojavlauncher/src/main/res/layout/fragment_launcher.xml
-@@ -17,7 +17,28 @@
- 		app:layout_constraintBottom_toTopOf="@id/mc_version_spinner">
- 		<androidx.constraintlayout.widget.ConstraintLayout
- 			android:layout_width="match_parent"
+@@ -1,142 +1,181 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <androidx.constraintlayout.widget.ConstraintLayout
+-	xmlns:android="http://schemas.android.com/apk/res/android"
+-	xmlns:app="http://schemas.android.com/apk/res-auto"
+-	xmlns:tools="http://schemas.android.com/tools"
+-	android:id="@+id/fragment_menu_main"
+-	android:gravity="top"
+-	android:layout_width="fill_parent"
+-	android:layout_height="fill_parent"
+-	android:orientation="vertical"
+-	android:background="@color/background_app"
+-	>
+-	<ScrollView
+-		android:layout_width="match_parent"
+-		android:layout_height="0dp"
+-		app:layout_constraintTop_toTopOf="parent"
+-		app:layout_constraintBottom_toTopOf="@id/mc_version_spinner">
+-		<androidx.constraintlayout.widget.ConstraintLayout
+-			android:layout_width="match_parent"
 -			android:layout_height="wrap_content">
-+			android:layout_height="wrap_content"
-+            android:padding="18dp">
-+            <LinearLayout
-+                android:id="@+id/mil_intro"
-+                android:layout_width="0dp"
-+                android:layout_height="wrap_content"
-+                android:layout_marginBottom="18dp"
-+                android:orientation="vertical"
-+                android:padding="22dp"
-+                android:background="@drawable/mil_card"
-+                app:layout_constraintTop_toTopOf="parent"
-+                app:layout_constraintStart_toStartOf="parent"
-+                app:layout_constraintEnd_toEndOf="parent">
-+                <ImageView android:layout_width="42dp" android:layout_height="42dp"
-+                    android:src="@drawable/mil_launcher_icon" android:contentDescription="@null" />
-+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-+                    android:layout_marginTop="14dp" android:text="MilLauncher"
-+                    android:textColor="#FFFFFF" android:textSize="26sp" android:textStyle="bold" />
-+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-+                    android:layout_marginTop="4dp" android:text="@string/mil_subtitle"
-+                    android:textColor="#BDBDBD" android:textSize="14sp" />
-+            </LinearLayout>
- 			<androidx.constraintlayout.widget.Guideline
- 				android:id="@+id/center_guideline"
- 				android:layout_width="0dp"
-@@ -30,14 +51,16 @@
- 				android:layout_width="0dp"
- 				android:text="@string/mcl_tab_wiki"
- 				android:drawableStart="@drawable/ic_menu_news"
+-			<androidx.constraintlayout.widget.Guideline
+-				android:id="@+id/center_guideline"
+-				android:layout_width="0dp"
+-				android:layout_height="0dp"
+-				android:orientation="vertical"
+-				app:layout_constraintGuide_percent="0.5"/>
+-			<com.kdt.mcgui.LauncherMenuButton
+-				android:id="@+id/news_button"
+-				style="@style/LauncherMenuButton.Universal"
+-				android:layout_width="0dp"
+-				android:text="@string/mcl_tab_wiki"
+-				android:drawableStart="@drawable/ic_menu_news"
 -				app:layout_constraintTop_toTopOf="parent"
-+				android:background="@drawable/mil_card"
-+                android:layout_marginEnd="4dp"
-+                app:layout_constraintTop_toBottomOf="@id/mil_intro"
- 				app:layout_constraintStart_toStartOf="parent"
- 				app:layout_constraintEnd_toStartOf="@id/social_divider" />
- 			<View
- 				android:id="@+id/social_divider"
- 				style="@style/LauncherFragment_Divider"
- 				android:layout_marginVertical="@dimen/padding_large"
+-				app:layout_constraintStart_toStartOf="parent"
+-				app:layout_constraintEnd_toStartOf="@id/social_divider" />
+-			<View
+-				android:id="@+id/social_divider"
+-				style="@style/LauncherFragment_Divider"
+-				android:layout_marginVertical="@dimen/padding_large"
 -				app:layout_constraintTop_toTopOf="parent"
-+				app:layout_constraintTop_toBottomOf="@id/mil_intro"
- 				app:layout_constraintStart_toStartOf="@id/center_guideline"
- 				app:layout_constraintEnd_toEndOf="@id/center_guideline"
- 				app:layout_constraintBottom_toBottomOf="@id/news_button"/>
-@@ -47,13 +70,17 @@
- 				android:layout_width="0dp"
- 				android:text="@string/mcl_button_discord"
- 				android:drawableStart="@drawable/ic_discord"
+-				app:layout_constraintStart_toStartOf="@id/center_guideline"
+-				app:layout_constraintEnd_toEndOf="@id/center_guideline"
+-				app:layout_constraintBottom_toBottomOf="@id/news_button"/>
+-			<com.kdt.mcgui.LauncherMenuButton
+-				android:id="@+id/discord_button"
+-				style="@style/LauncherMenuButton.Universal"
+-				android:layout_width="0dp"
+-				android:text="@string/mcl_button_discord"
+-				android:drawableStart="@drawable/ic_discord"
 -				app:layout_constraintTop_toTopOf="parent"
-+				android:background="@drawable/mil_card"
-+                android:layout_marginStart="4dp"
-+                app:layout_constraintTop_toBottomOf="@id/mil_intro"
- 				app:layout_constraintStart_toEndOf="@id/social_divider"
- 				app:layout_constraintEnd_toEndOf="parent"/>
- 
- 
- 			<com.kdt.mcgui.LauncherMenuButton
- 				android:id="@+id/custom_control_button"
-+                android:layout_marginTop="8dp"
-+                android:background="@drawable/mil_card"
- 				style="@style/LauncherMenuButton.Universal"
- 				android:layout_width="match_parent"
- 				android:drawableStart="@drawable/ic_menu_custom_controls"
-@@ -62,6 +89,8 @@
- 
- 			<com.kdt.mcgui.LauncherMenuButton
- 				android:id="@+id/install_jar_button"
-+                android:layout_marginTop="8dp"
-+                android:background="@drawable/mil_card"
- 				style="@style/LauncherMenuButton.Universal"
- 				android:layout_width="match_parent"
- 				android:drawableStart="@drawable/ic_menu_install_jar"
-@@ -70,6 +99,8 @@
- 
- 			<com.kdt.mcgui.LauncherMenuButton
- 				android:id="@+id/share_logs_button"
-+                android:layout_marginTop="8dp"
-+                android:background="@drawable/mil_card"
- 				style="@style/LauncherMenuButton.Universal"
- 				android:layout_width="match_parent"
- 				android:drawableStart="@android:drawable/ic_menu_share"
-@@ -78,6 +109,8 @@
- 
- 			<com.kdt.mcgui.LauncherMenuButton
- 				android:id="@+id/open_files_button"
-+                android:layout_marginTop="8dp"
-+                android:background="@drawable/mil_card"
- 				style="@style/LauncherMenuButton.Universal"
- 				android:layout_width="match_parent"
- 				android:drawableStart="@drawable/ic_folder"
-@@ -125,15 +158,19 @@
- 		app:layout_constraintBottom_toBottomOf="parent"
- 		app:layout_constraintTop_toTopOf="@id/mc_version_spinner" />
- 
+-				app:layout_constraintStart_toEndOf="@id/social_divider"
+-				app:layout_constraintEnd_toEndOf="parent"/>
+-
+-
+-			<com.kdt.mcgui.LauncherMenuButton
+-				android:id="@+id/custom_control_button"
+-				style="@style/LauncherMenuButton.Universal"
+-				android:layout_width="match_parent"
+-				android:drawableStart="@drawable/ic_menu_custom_controls"
+-				android:text="@string/mcl_option_customcontrol"
+-				app:layout_constraintTop_toBottomOf="@id/news_button" />
+-
+-			<com.kdt.mcgui.LauncherMenuButton
+-				android:id="@+id/install_jar_button"
+-				style="@style/LauncherMenuButton.Universal"
+-				android:layout_width="match_parent"
+-				android:drawableStart="@drawable/ic_menu_install_jar"
+-				android:text="@string/main_install_jar_file"
+-				app:layout_constraintTop_toBottomOf="@id/custom_control_button" />
+-
+-			<com.kdt.mcgui.LauncherMenuButton
+-				android:id="@+id/share_logs_button"
+-				style="@style/LauncherMenuButton.Universal"
+-				android:layout_width="match_parent"
+-				android:drawableStart="@android:drawable/ic_menu_share"
+-				android:text="@string/main_share_logs"
+-				app:layout_constraintTop_toBottomOf="@id/install_jar_button" />
+-
+-			<com.kdt.mcgui.LauncherMenuButton
+-				android:id="@+id/open_files_button"
+-				style="@style/LauncherMenuButton.Universal"
+-				android:layout_width="match_parent"
+-				android:drawableStart="@drawable/ic_folder"
+-				android:text="@string/mcl_button_open_directory"
+-				app:layout_constraintTop_toBottomOf="@id/share_logs_button" />
+-		</androidx.constraintlayout.widget.ConstraintLayout>
+-	</ScrollView>
+-
+-	<com.kdt.mcgui.mcVersionSpinner
+-		android:id="@+id/mc_version_spinner"
+-		android:layout_width="0dp"
+-		android:layout_height="@dimen/_52sdp"
+-		android:background="@android:color/transparent"
+-		android:drawableEnd="@drawable/spinner_arrow"
+-
+-		app:drawableEndSize="@dimen/padding_heavy"
+-		app:drawableStartIntegerScaling="true"
+-		app:drawableStartSize="@dimen/_36sdp"
+-		app:drawableEndPadding="@dimen/_1sdp"
+-
+-		app:layout_constraintBottom_toTopOf="@id/play_button"
+-		app:layout_constraintEnd_toStartOf="@+id/edit_profile_button"
+-		app:layout_constraintStart_toStartOf="parent" />
+-
+-	<ImageButton
+-		android:id="@+id/edit_profile_button"
+-		android:layout_width="@dimen/_52sdp"
+-		android:layout_height="@dimen/_52sdp"
+-		android:background="?android:attr/selectableItemBackground"
+-
+-		android:src="@drawable/ic_edit_profile"
+-		app:layout_constraintBottom_toBottomOf="@+id/mc_version_spinner"
+-		app:layout_constraintEnd_toEndOf="parent"
+-		app:layout_constraintTop_toTopOf="@+id/mc_version_spinner" />
+-
+-
+-	<!-- This view is for cosmetic purpose only -->
+-	<View
+-		android:id="@+id/_background_display_view"
+-		android:layout_width="match_parent"
+-		android:layout_height="0dp"
+-		android:background="@color/background_bottom_bar"
+-		android:translationZ="-1dp"
+-
+-		app:layout_constraintBottom_toBottomOf="parent"
+-		app:layout_constraintTop_toTopOf="@id/mc_version_spinner" />
+-
 -	<com.kdt.mcgui.MineButton
-+	<androidx.appcompat.widget.AppCompatButton
- 		android:id="@+id/play_button"
-+        android:background="@drawable/mil_play"
-+        android:textColor="#111111"
-+        android:textStyle="bold"
-+        android:textSize="17sp"
- 		android:layout_width="match_parent"
- 		android:layout_height="@dimen/_62sdp"
- 
- 		android:layout_marginHorizontal="@dimen/_17sdp"
- 		android:layout_marginBottom="@dimen/_15sdp"
- 
+-		android:id="@+id/play_button"
+-		android:layout_width="match_parent"
+-		android:layout_height="@dimen/_62sdp"
+-
+-		android:layout_marginHorizontal="@dimen/_17sdp"
+-		android:layout_marginBottom="@dimen/_15sdp"
+-
 -		android:textAllCaps="true"
-+		android:textAllCaps="false"
- 		android:text="@string/main_play"
- 		app:layout_constraintBottom_toBottomOf="parent"
- 		/>
+-		android:text="@string/main_play"
+-		app:layout_constraintBottom_toBottomOf="parent"
+-		/>
+-
++    xmlns:android="http://schemas.android.com/apk/res/android"
++    xmlns:app="http://schemas.android.com/apk/res-auto"
++    android:id="@+id/fragment_menu_main"
++    android:layout_width="match_parent"
++    android:layout_height="match_parent"
++    android:background="#101012">
++
++    <ScrollView
++        android:layout_width="0dp"
++        android:layout_height="0dp"
++        android:fillViewport="true"
++        app:layout_constraintTop_toTopOf="parent"
++        app:layout_constraintBottom_toTopOf="@id/mil_navigation"
++        app:layout_constraintStart_toStartOf="parent"
++        app:layout_constraintEnd_toEndOf="parent">
++
++        <LinearLayout
++            android:layout_width="match_parent"
++            android:layout_height="wrap_content"
++            android:orientation="vertical"
++            android:paddingHorizontal="22dp"
++            android:paddingTop="28dp"
++            android:paddingBottom="20dp">
++
++            <TextView
++                android:layout_width="match_parent"
++                android:layout_height="wrap_content"
++                android:text="@string/mil_headline"
++                android:textColor="#F6F5F3"
++                android:textSize="32sp"
++                android:textStyle="bold"
++                android:lineSpacingExtra="1dp" />
++
++            <TextView
++                android:layout_width="match_parent"
++                android:layout_height="wrap_content"
++                android:layout_marginTop="10dp"
++                android:text="@string/mil_description"
++                android:textColor="#BEBBB8"
++                android:textSize="15sp"
++                android:lineSpacingExtra="4dp" />
++
++            <TextView
++                android:layout_width="match_parent"
++                android:layout_height="wrap_content"
++                android:layout_marginTop="30dp"
++                android:layout_marginBottom="8dp"
++                android:text="@string/mil_version"
++                android:textColor="#AAA6A4"
++                android:textSize="13sp" />
++
++            <LinearLayout
++                android:layout_width="match_parent"
++                android:layout_height="56dp"
++                android:background="@drawable/mil_card"
++                android:orientation="horizontal">
++
++                <com.kdt.mcgui.mcVersionSpinner
++                    android:id="@+id/mc_version_spinner"
++                    android:layout_width="0dp"
++                    android:layout_height="match_parent"
++                    android:layout_weight="1"
++                    android:drawableEnd="@drawable/spinner_arrow"
++                    app:drawableEndSize="@dimen/padding_heavy"
++                    app:drawableStartIntegerScaling="true"
++                    app:drawableStartSize="@dimen/_36sdp" />
++
++                <ImageButton
++                    android:id="@+id/edit_profile_button"
++                    android:layout_width="52dp"
++                    android:layout_height="match_parent"
++                    android:background="?android:attr/selectableItemBackground"
++                    android:contentDescription="@string/mil_edit_profile"
++                    android:src="@drawable/ic_edit_profile" />
++            </LinearLayout>
++
++            <androidx.appcompat.widget.AppCompatButton
++                android:id="@+id/play_button"
++                android:layout_width="match_parent"
++                android:layout_height="58dp"
++                android:layout_marginTop="16dp"
++                android:background="@drawable/mil_play"
++                android:text="@string/main_play"
++                android:textAllCaps="false"
++                android:textColor="#111111"
++                android:textSize="17sp"
++                android:textStyle="bold" />
++
++            <TextView
++                android:layout_width="match_parent"
++                android:layout_height="wrap_content"
++                android:layout_marginTop="34dp"
++                android:layout_marginBottom="8dp"
++                android:text="@string/mil_tools"
++                android:textColor="#AAA6A4"
++                android:textSize="13sp" />
++
++            <com.kdt.mcgui.LauncherMenuButton
++                android:id="@+id/custom_control_button"
++                style="@style/LauncherMenuButton.Universal"
++                android:layout_width="match_parent"
++                android:drawableStart="@drawable/ic_menu_custom_controls"
++                android:text="@string/mcl_option_customcontrol" />
++            <com.kdt.mcgui.LauncherMenuButton
++                android:id="@+id/install_jar_button"
++                style="@style/LauncherMenuButton.Universal"
++                android:layout_width="match_parent"
++                android:drawableStart="@drawable/ic_menu_install_jar"
++                android:text="@string/main_install_jar_file" />
++            <com.kdt.mcgui.LauncherMenuButton
++                android:id="@+id/open_files_button"
++                style="@style/LauncherMenuButton.Universal"
++                android:layout_width="match_parent"
++                android:drawableStart="@drawable/ic_folder"
++                android:text="@string/mcl_button_open_directory" />
++            <com.kdt.mcgui.LauncherMenuButton
++                android:id="@+id/share_logs_button"
++                style="@style/LauncherMenuButton.Universal"
++                android:layout_width="match_parent"
++                android:drawableStart="@android:drawable/ic_menu_share"
++                android:text="@string/main_share_logs" />
++            <com.kdt.mcgui.LauncherMenuButton
++                android:id="@+id/news_button"
++                style="@style/LauncherMenuButton.Universal"
++                android:layout_width="match_parent"
++                android:drawableStart="@drawable/ic_menu_news"
++                android:text="@string/mcl_tab_wiki" />
++            <com.kdt.mcgui.LauncherMenuButton
++                android:id="@+id/discord_button"
++                style="@style/LauncherMenuButton.Universal"
++                android:layout_width="match_parent"
++                android:drawableStart="@drawable/ic_discord"
++                android:text="@string/mcl_button_discord" />
++        </LinearLayout>
++    </ScrollView>
++
++    <LinearLayout
++        android:id="@+id/mil_navigation"
++        android:layout_width="0dp"
++        android:layout_height="64dp"
++        android:orientation="horizontal"
++        android:background="#18181A"
++        android:paddingHorizontal="10dp"
++        app:layout_constraintStart_toStartOf="parent"
++        app:layout_constraintEnd_toEndOf="parent"
++        app:layout_constraintBottom_toBottomOf="parent">
++
++        <TextView
++            android:id="@+id/mil_nav_home"
++            android:layout_width="0dp"
++            android:layout_height="match_parent"
++            android:layout_weight="1"
++            android:gravity="center"
++            android:text="@string/mil_home"
++            android:textColor="#F5F5F5"
++            android:textStyle="bold"
++            android:importantForAccessibility="yes" />
++
++        <TextView
++            android:id="@+id/mil_nav_profiles"
++            android:layout_width="0dp"
++            android:layout_height="match_parent"
++            android:layout_weight="1"
++            android:background="?android:attr/selectableItemBackground"
++            android:gravity="center"
++            android:text="@string/mil_profiles"
++            android:textColor="#D2D0CD" />
++
++        <TextView
++            android:id="@+id/mil_nav_settings"
++            android:layout_width="0dp"
++            android:layout_height="match_parent"
++            android:layout_weight="1"
++            android:background="?android:attr/selectableItemBackground"
++            android:gravity="center"
++            android:text="@string/mil_settings"
++            android:textColor="#D2D0CD" />
++    </LinearLayout>
+ </androidx.constraintlayout.widget.ConstraintLayout>
+-
 diff --git a/app_pojavlauncher/src/main/res/layout/view_progress.xml b/app_pojavlauncher/src/main/res/layout/view_progress.xml
 index 2e79482..f7b9f85 100644
 --- a/app_pojavlauncher/src/main/res/layout/view_progress.xml
@@ -401,7 +619,7 @@ index 4d5fef7..84f6a0a 100644
      <!-- Languages list part -->
      <!-- Login strings -->
 diff --git a/app_pojavlauncher/src/main/res/values-ru/strings.xml b/app_pojavlauncher/src/main/res/values-ru/strings.xml
-index 90e3823..753f841 100644
+index 90e3823..2bbe063 100644
 --- a/app_pojavlauncher/src/main/res/values-ru/strings.xml
 +++ b/app_pojavlauncher/src/main/res/values-ru/strings.xml
 @@ -1,7 +1,7 @@
@@ -413,11 +631,19 @@ index 90e3823..753f841 100644
      <!-- Action bar part -->
      <!-- Languages list part -->
      <!-- Login strings -->
-@@ -419,4 +419,5 @@
+@@ -419,4 +419,13 @@
      <string name="preference_force_enable_touchcontroller_description">Принудительно включает интеграцию сенсорного контроллера, даже если файл мода не найден.</string>
      <string name="preference_touchcontroller_vibrate_length_title">Длина вибрации сенсорного контроллера</string>
      <string name="preference_touchcontroller_vibrate_length_description">Установите продолжительность вибрации при использовании сенсорного контроллера.</string>
 +    <string name="mil_subtitle">Твоя игра, твои настройки.</string>
++    <string name="mil_headline">Ваш мир начинается здесь</string>
++    <string name="mil_description">Запускай Minecraft с нужной версией и настройками.</string>
++    <string name="mil_version">Версия игры</string>
++    <string name="mil_edit_profile">Изменить профиль</string>
++    <string name="mil_tools">Дополнительно</string>
++    <string name="mil_home">Главная</string>
++    <string name="mil_profiles">Профили</string>
++    <string name="mil_settings">Настройки</string>
  </resources>
 diff --git a/app_pojavlauncher/src/main/res/values-tr/strings.xml b/app_pojavlauncher/src/main/res/values-tr/strings.xml
 index ab7b707..d87daac 100644
@@ -485,7 +711,7 @@ index 97d3de0..aaef055 100644
      <!-- Languages list part -->
      <!-- Login strings -->
 diff --git a/app_pojavlauncher/src/main/res/values/strings.xml b/app_pojavlauncher/src/main/res/values/strings.xml
-index e378211..f995991 100644
+index e378211..3429342 100644
 --- a/app_pojavlauncher/src/main/res/values/strings.xml
 +++ b/app_pojavlauncher/src/main/res/values/strings.xml
 @@ -1,7 +1,7 @@
@@ -497,9 +723,17 @@ index e378211..f995991 100644
  
      <!-- Action bar part -->
  
-@@ -518,4 +518,5 @@
+@@ -518,4 +518,13 @@
      <string name="import_modpack_json">Reading modpack info…</string>
      <string name="import_modpack_copy">Copying modpack file to cache… (%s MB/ %s MB)</string>
  
 +    <string name="mil_subtitle">Your game, your setup.</string>
++    <string name="mil_headline">Your world starts here</string>
++    <string name="mil_description">Launch Minecraft with the version and settings you choose.</string>
++    <string name="mil_version">Game version</string>
++    <string name="mil_edit_profile">Edit profile</string>
++    <string name="mil_tools">More</string>
++    <string name="mil_home">Home</string>
++    <string name="mil_profiles">Profiles</string>
++    <string name="mil_settings">Settings</string>
  </resources>
