@@ -1,8 +1,8 @@
 diff --git a/app_pojavlauncher/build.gradle b/app_pojavlauncher/build.gradle
-index ad49819..6b5b4b0 100644
+index ad49819..4f66bd1 100644
 --- a/app_pojavlauncher/build.gradle
 +++ b/app_pojavlauncher/build.gradle
-@@ -105,7 +105,7 @@ android {
+@@ -105,10 +105,10 @@ android {
      }
  
      defaultConfig {
@@ -10,8 +10,16 @@ index ad49819..6b5b4b0 100644
 +        applicationId "xyz.milvisuals.millauncher"
          minSdkVersion 21
          targetSdkVersion 34
-         versionCode 10000000
-@@ -126,12 +126,12 @@ android {
+-        versionCode 10000000
++        versionCode 10000001
+         versionName getVersionName()
+         multiDexEnabled true //important
+         resValue 'string', 'curseforge_api_key', getCFApiKey()
+@@ -123,15 +123,16 @@ android {
+     buildTypes {
+         debug {
+             applicationIdSuffix '.debug'
++            debuggable false
              minifyEnabled false
              shrinkResources false
              proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
@@ -22,15 +30,15 @@ index ad49819..6b5b4b0 100644
 -            resValue 'string', 'storageProviderAuthorities', 'org.angelauramc.amethyst.scoped.gamefolder.debug'
 -            resValue 'string', 'shareProviderAuthority', 'org.angelauramc.amethyst.scoped.controlfolder.debug'
 +            signingConfig signingConfigs.debug
-+            resValue "string", "app_name", "MilLauncher Preview"
-+            resValue "string", "app_short_name", "MilLauncher Preview"
++            resValue "string", "app_name", "MilLauncher"
++            resValue "string", "app_short_name", "MilLauncher"
 +            resValue 'string', 'application_package', 'xyz.milvisuals.millauncher.debug'
 +            resValue 'string', 'storageProviderAuthorities', 'xyz.milvisuals.millauncher.scoped.gamefolder.debug'
 +            resValue 'string', 'shareProviderAuthority', 'xyz.milvisuals.millauncher.scoped.controlfolder.debug'
          }
          proguard {
              initWith debug
-@@ -151,10 +151,10 @@ android {
+@@ -151,10 +152,10 @@ android {
              // defaultConfig already set
              // multiDexEnabled = true
              // debuggable = true
@@ -61,7 +69,7 @@ index 9af22d2..04233fa 100644
          android:label="@string/app_name"
          android:process=":launcher"
 diff --git a/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/fragments/MainMenuFragment.java b/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/fragments/MainMenuFragment.java
-index 19bb36b..4e76ab2 100644
+index 19bb36b..392338e 100644
 --- a/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/fragments/MainMenuFragment.java
 +++ b/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/fragments/MainMenuFragment.java
 @@ -14,6 +14,9 @@ import android.os.Bundle;
@@ -94,7 +102,7 @@ index 19bb36b..4e76ab2 100644
  
      public MainMenuFragment(){
          super(R.layout.fragment_launcher);
-@@ -58,6 +67,45 @@ public class MainMenuFragment extends Fragment {
+@@ -58,6 +67,49 @@ public class MainMenuFragment extends Fragment {
          ImageButton mEditProfileButton = view.findViewById(R.id.edit_profile_button);
          Button mPlayButton = view.findViewById(R.id.play_button);
          mVersionSpinner = view.findViewById(R.id.mc_version_spinner);
@@ -130,17 +138,21 @@ index 19bb36b..4e76ab2 100644
 +                Tools.swapFragment(requireActivity(), LauncherPreferenceControlFragment.class, "MIL_CONTROLS", null));
 +        view.findViewById(R.id.mil_settings_graphics).setOnClickListener(v ->
 +                Tools.swapFragment(requireActivity(), LauncherPreferenceVideoFragment.class, "MIL_VIDEO", null));
-+        view.findViewById(R.id.mil_settings_account).setOnClickListener(v -> {
++        View.OnClickListener accounts = v -> {
 +            showTab(view, 0);
-+            requireActivity().findViewById(R.id.account_spinner).performClick();
-+        });
++            android.widget.Spinner spinner = requireActivity().findViewById(R.id.account_spinner);
++            if (spinner.getCount() <= 1) ExtraCore.setValue(ExtraConstants.SELECT_AUTH_METHOD, true);
++            else spinner.performClick();
++        };
++        view.findViewById(R.id.mil_settings_account).setOnClickListener(accounts);
++        view.findViewById(R.id.mil_home_accounts).setOnClickListener(accounts);
 +        view.findViewById(R.id.mil_settings_more).setOnClickListener(v ->
 +                requireActivity().findViewById(R.id.setting_button).performClick());
 +        showTab(view, mCurrentTab);
  
          mNewsButton.setOnClickListener(v -> Tools.openURL(requireActivity(), Tools.URL_HOME));
          mDiscordButton.setOnClickListener(v -> Tools.openURL(requireActivity(), getString(R.string.discord_invite)));
-@@ -103,6 +151,26 @@ public class MainMenuFragment extends Fragment {
+@@ -103,6 +155,26 @@ public class MainMenuFragment extends Fragment {
          });
      }
  
@@ -167,7 +179,7 @@ index 19bb36b..4e76ab2 100644
      private File getCurrentProfileDirectory() {
          String currentProfile = LauncherPreferences.DEFAULT_PREF.getString(LauncherPreferences.PREF_KEY_CURRENT_PROFILE, null);
          if(!Tools.isValidString(currentProfile)) return new File(Tools.DIR_GAME_NEW);
-@@ -116,6 +184,7 @@ public class MainMenuFragment extends Fragment {
+@@ -116,6 +188,7 @@ public class MainMenuFragment extends Fragment {
      public void onResume() {
          super.onResume();
          mVersionSpinner.reloadProfiles();
@@ -209,10 +221,10 @@ index 0000000..e310c46
 +    <stroke android:width="1dp" android:color="#464646" />
 +</shape>
 diff --git a/app_pojavlauncher/src/main/res/layout/fragment_launcher.xml b/app_pojavlauncher/src/main/res/layout/fragment_launcher.xml
-index ad6f722..75d1bf0 100644
+index ad6f722..2264dfc 100644
 --- a/app_pojavlauncher/src/main/res/layout/fragment_launcher.xml
 +++ b/app_pojavlauncher/src/main/res/layout/fragment_launcher.xml
-@@ -1,142 +1,235 @@
+@@ -1,142 +1,242 @@
  <?xml version="1.0" encoding="utf-8"?>
  <androidx.constraintlayout.widget.ConstraintLayout
 -	xmlns:android="http://schemas.android.com/apk/res/android"
@@ -450,6 +462,13 @@ index ad6f722..75d1bf0 100644
 +                android:text="@string/mil_tools"
 +                android:textColor="#AAA6A4"
 +                android:textSize="13sp" />
++
++            <com.kdt.mcgui.LauncherMenuButton
++                android:id="@+id/mil_home_accounts"
++                style="@style/LauncherMenuButton.Universal"
++                android:layout_width="match_parent"
++                android:drawableStart="@drawable/ic_edit_profile"
++                android:text="@string/mil_account" />
 +
 +            <com.kdt.mcgui.LauncherMenuButton
 +                android:id="@+id/custom_control_button"
@@ -774,7 +793,7 @@ index 4d5fef7..84f6a0a 100644
      <!-- Languages list part -->
      <!-- Login strings -->
 diff --git a/app_pojavlauncher/src/main/res/values-ru/strings.xml b/app_pojavlauncher/src/main/res/values-ru/strings.xml
-index 90e3823..4ecc741 100644
+index 90e3823..191d5cc 100644
 --- a/app_pojavlauncher/src/main/res/values-ru/strings.xml
 +++ b/app_pojavlauncher/src/main/res/values-ru/strings.xml
 @@ -1,7 +1,7 @@
@@ -799,7 +818,7 @@ index 90e3823..4ecc741 100644
 +    <string name="mil_home">Главная</string>
 +    <string name="mil_profiles">Профили</string>
 +    <string name="mil_settings">Настройки</string>
-+    <string name="mil_account">Аккаунт Minecraft</string>
++    <string name="mil_account">Аккаунты Minecraft</string>
 +    <string name="mil_more_settings">Другие настройки</string>
  </resources>
 diff --git a/app_pojavlauncher/src/main/res/values-tr/strings.xml b/app_pojavlauncher/src/main/res/values-tr/strings.xml
@@ -868,7 +887,7 @@ index 97d3de0..aaef055 100644
      <!-- Languages list part -->
      <!-- Login strings -->
 diff --git a/app_pojavlauncher/src/main/res/values/strings.xml b/app_pojavlauncher/src/main/res/values/strings.xml
-index e378211..a639597 100644
+index e378211..8f833ee 100644
 --- a/app_pojavlauncher/src/main/res/values/strings.xml
 +++ b/app_pojavlauncher/src/main/res/values/strings.xml
 @@ -1,7 +1,7 @@
@@ -893,6 +912,6 @@ index e378211..a639597 100644
 +    <string name="mil_home">Home</string>
 +    <string name="mil_profiles">Profiles</string>
 +    <string name="mil_settings">Settings</string>
-+    <string name="mil_account">Minecraft account</string>
++    <string name="mil_account">Minecraft accounts</string>
 +    <string name="mil_more_settings">More settings</string>
  </resources>

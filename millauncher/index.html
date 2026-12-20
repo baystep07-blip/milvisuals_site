@@ -18,12 +18,12 @@ section+section{border-top:1px solid #2c2c31;padding:44px 0}h2{font-size:clamp(2
 <header><a class=brand href="/"><img alt="" src="app/mark.svg">Mil<span>Visuals</span></a><nav><a href="#guide">Установка</a><a href="#faq">Вопросы</a></nav></header>
 <main><section class=hero><div><small>ДЛЯ ТЕЛЕФОНОВ</small><h1>Mil<span>Launcher</span></h1><p class=intro>Установи тестовый MilLauncher на Android или скачай профили Fabric для iPhone.</p>
 <div style="display:flex;gap:10px;align-items:baseline;max-width:455px;margin-top:18px;color:#dedee3;font-size:14px"><span aria-hidden="true" style="border:1px solid #858590;border-radius:50%;text-align:center;flex:0 0 18px;font:italic 14px/17px Georgia">i</span>Визуальные эффекты MilVisuals пока не поддерживаются на телефонах.</div><div class=tabs role=group aria-label="Платформа"><button id=android aria-pressed=true><svg viewBox="0 0 24 24"><path d="M6.2 8 4 4.3l1.2-.7 2.3 3.9a12 12 0 0 1 9 0l2.3-3.9 1.2.7L17.8 8Q23 11 23 17H1Q1 11 6.2 8M7 12a1.15 1.15 0 1 0 .01 2.3A1.15 1.15 0 0 0 7 12m10 0a1.15 1.15 0 1 0 .01 2.3A1.15 1.15 0 0 0 17 12" fill-rule="evenodd"/></svg>Android</button><button id=ios aria-pressed=false><svg viewBox="0 0 24 24" fill=none><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="1.5" width="14" height="21" rx="3"/><path d="M10 5h4m-4 14h4"/></g></svg>iPhone</button></div>
-<a class=action id=cta href="./apk/">Скачать MilLauncher Preview</a><p id=req aria-live=polite></p><p><a id=webFallback href="./app/?android">Открыть веб-версию Android</a></p></div>
+<a class=action id=cta href="./apk/">Скачать MilLauncher</a><p id=req aria-live=polite></p><p><a id=webFallback href="#guide">Как войти и начать игру</a></p></div>
 <div class=art aria-hidden=true><div class=phone><img src="app/mark.svg" alt=""><b>MilLauncher</b><small>FABRIC　/　JAVA</small><div class=spec><span>1.21.4</span><span>1.21.11</span><span>26.3</span></div><div class=mock>Выбрать профиль</div></div></div></section>
 <section id=guide><h2 id=heading>Установка на Android</h2><ol id=steps></ol></section>
 <section id=faq><h2>Частые вопросы</h2>
-<details><summary>Какие версии поддерживаются?</summary><p>В веб-версии доступны профили Fabric для Minecraft 1.21.4, 1.21.11 и 26.3. В Android Preview версии выбираются внутри приложения. Доступность зависит от версии игры, Java и устройства.</p></details>
-<details><summary>MilLauncher запускает игру самостоятельно?</summary><p>Android Preview содержит движок запуска Minecraft Java. Для входа используй аккаунт Microsoft с лицензией Minecraft Java Edition. На iPhone веб-версия готовит профили для Amethyst.</p></details>
+<details><summary>Какие версии поддерживаются?</summary><p>В веб-версии доступны профили Fabric для Minecraft 1.21.4, 1.21.11 и 26.3. В MilLauncher для Android версии выбираются внутри приложения. Доступность зависит от версии игры, Java и устройства.</p></details>
+<details><summary>MilLauncher запускает игру самостоятельно?</summary><p>MilLauncher для Android содержит движок запуска Minecraft Java. Для входа используй аккаунт Microsoft с лицензией Minecraft Java Edition. На iPhone веб-версия готовит профили для Amethyst.</p></details>
 <details><summary>Как поменять расположение кнопок?</summary><p>На Android открой редактор управления в приложении. Для Amethyst на iPhone раскладку для правой или левой руки можно скачать через веб-версию.</p></details></section></main>
 <footer><span>MilVisuals · Независимый проект. Не связан с Mojang или Microsoft.</span><a href="./app/">Веб-приложение →</a> <a href="https://github.com/baystep07-blip/milvisuals_site/tree/main/millauncher/android-source">Код сборки</a></footer>
 <script>
@@ -32,17 +32,17 @@ const androidApk = $('cta').href
 function choose(ios){
  $('ios').setAttribute('aria-pressed',ios);$('android').setAttribute('aria-pressed',!ios)
  const a=$('cta');a.href=ios?'./app/?iphone':androidApk
- a.textContent=ios?'Открыть веб-приложение':'Скачать MilLauncher Preview'
+ a.textContent=ios?'Открыть веб-приложение':'Скачать MilLauncher'
  $('webFallback').hidden=ios
- $('req').innerHTML=ios?'Для iPhone доступна веб-версия. Игра запускается через <a href="https://github.com/AngelAuraMC/Amethyst-iOS">Amethyst</a> с настроенной Java и JIT.':'Тестовая сборка Android · 170 МБ. Движок запуска встроен, отдельный Zalith не нужен. Совместимость на телефонах ещё проверяется.'
+ $('req').innerHTML=ios?'Для iPhone доступна веб-версия. Игра запускается через <a href="https://github.com/AngelAuraMC/Amethyst-iOS">Amethyst</a> с настроенной Java и JIT.':'Тестовая сборка Android · 157 МБ. Движок запуска встроен, отдельный Zalith не нужен. Совместимость на телефонах ещё проверяется.'
  $('heading').textContent=ios?'Настройка на iPhone':'Установка на Android'
  $('steps').innerHTML=(ios?[
  ['Открой в Safari','Нажми «Поделиться» и выбери «На экран Домой», чтобы сохранить значок MilLauncher.'],
  ['Выбери Fabric','Скачай ZIP и распакуй его в «Файлах». Перенеси папку профиля из versions в каталог versions игровой директории Amethyst.'],
  ['Настрой управление','Скопируй JSON раскладки в controlmap. Выбери её и профиль Fabric в Amethyst, затем запусти игру.']
  ]:[
- ['Установи MilLauncher Preview','Скачай APK и открой его на Android. Preview установится отдельным приложением.'],
- ['Войди в Minecraft','В приложении выбери вход через Microsoft и используй аккаунт с лицензией Minecraft Java Edition.'],
+ ['Установи MilLauncher','Скачай APK и открой его на Android. Если раньше была кнопка «Импорт в Zalith», открой новый значок MilLauncher.'],
+ ['Войди в Minecraft','Нажми «Аккаунты Minecraft», выбери вход через Microsoft и используй аккаунт с лицензией Minecraft Java Edition.'],
  ['Подготовь игру','Выбери версию Minecraft и нажми «Играть». Приложение покажет прогресс загрузки и подготовки файлов.']]).map(([title,text])=>'<li><b>'+title+'</b>'+text+'</li>').join('')
 }
 $('android').onclick=()=>choose(false);$('ios').onclick=()=>choose(true);choose(/iPhone|iPad/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)

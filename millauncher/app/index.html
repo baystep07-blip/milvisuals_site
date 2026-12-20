@@ -54,7 +54,7 @@ progress { width:100%; height:7px; accent-color:white }
 <div class=setup-links><a id=launch></a><a id=setup href="#guide">Инструкция по установке</a></div></section>
 <section hidden id=controlPage><button id=return>← Назад</button><h2>Ведущая рука</h2><div class="row hands"><button id=right>Правая</button><button id=left>Левая</button></div><div id=layout></div><p>Джойстик отвечает за движение. Центр экрана свободен для поворота камеры. Кнопки бега и приседания работают как переключатели.</p><a id=map class=action></a><p id=mapnote></p></section>
 <p id=hint role=status></p><section hidden id=guide tabindex="-1"><h2 id=guideTitle>Как запустить игру</h2><ol id=instructions class=setup-steps></ol><p>Нужна собственная лицензия Minecraft Java Edition. Вход выполняется в игровом лаунчере. MilLauncher не запрашивает пароль.</p><p>Для версий 1.21.4 и 1.21.11 потребуется Java 21. Для 26.3 нужна Java 25 и совместимый графический драйвер. Поддержка зависит от устройства и версии лаунчера.</p><p id=webtip>На iPhone открой страницу в Safari, нажми «Поделиться» и выбери «На экран Домой».</p></section>
-<p style="color:#dedee2;padding:10px 14px;border-left:2px solid #bcbcc0;background:#161619">Визуальные эффекты MilVisuals пока не поддерживаются на телефонах.</p><a id=android href="../">Скачать MilLauncher Preview для Android</a>
+<p style="color:#dedee2;padding:10px 14px;border-left:2px solid #bcbcc0;background:#161619">Визуальные эффекты MilVisuals пока не поддерживаются на телефонах.</p><a id=android href="../">Скачать MilLauncher для Android</a>
 <footer>MilLauncher · Fabric Loader 0.20.1<br>Независимый проект. Не связан с Mojang или Microsoft.</footer></main>
 <dialog id="profile">
   <h2 id="identity">Аккаунт MilVisuals</h2>
@@ -231,6 +231,7 @@ window.addEventListener('storage', event => {
 function draw() {
   updateRecent();
   const ios = $('platform').value === 'iOS';
+  if (!ios && !native) { location.replace('../apk/'); return; }
   const hand = left ? 'L' : 'R';
   $('android').hidden = native || ios;
   $('webtip').hidden = !ios;

@@ -1,4 +1,4 @@
-const cacheName = 'mil-4';
+const cacheName = 'mil-5';
 const artwork = new URL('../../assets/world.webp', self.location.href).href;
 const appFiles = [
   artwork,
@@ -15,7 +15,7 @@ self.addEventListener('install', event => {
 });
 
 self.addEventListener('activate', event => {
-  event.waitUntil(Promise.all(['mil-1', 'mil-2', 'mil-3'].map(name => caches.delete(name))).then(() => self.clients.claim()));
+  event.waitUntil(Promise.all(['mil-1', 'mil-2', 'mil-3', 'mil-4'].map(name => caches.delete(name))).then(() => self.clients.claim()));
 });
 
 self.addEventListener('fetch', event => {
