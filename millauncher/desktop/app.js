@@ -41,7 +41,7 @@ async function poll(){
  const s=await api.status()
  if(busy&&!s.busy)profile(await api.profile())
  busy=s.busy
- for(const el of [play,pick,done,nick,ram])el.disabled=busy
+ for(const el of [play,pick,done,nick,ram,changeAccount])el.disabled=busy
  statusText.textContent=s.status+(s.pct==null?'':' · '+s.pct+'%')
  bar.hidden=s.pct==null;bar.value=s.pct||0
  setTimeout(poll,350)
@@ -49,6 +49,6 @@ async function poll(){
 window.addEventListener('pywebviewready',async()=>{
  api=window.pywebview.api
  folder.hidden=false;folder.onclick=()=>api.folder()
- profile(await api.profile());poll()
+ profile(await api.profile());poll();connect()
 })
 fetch('https://piston-meta.mojang.com/mc/game/version_manifest_v2.json').then(r=>r.json()).then(d=>{news.textContent='Последний релиз Minecraft Java · '+d.latest.release}).catch(()=>{})

@@ -28,6 +28,51 @@ class Api:
     def __init__(self):
         self.lock=threading.Lock()
         self.state=dict(status='Готов к запуску',pct=None)
+    def minimize(self):
+        window.minimize()
+    def close_app(self):
+        if self.lock.locked():
+            window.minimize()
+            return
+        window.destroy()
+    def _request(self,path,body=None,token=None):
+        import requests
+        headers={'Authorization':'Bearer '+token} if token else {}
+        response=requests.request('POST' if body is not None else 'GET',
+            'https://milvisuals-support.baystep07.workers.dev/api/'+path,
+            json=body,headers=headers,timeout=12,allow_redirects=False)
+        return response.status_code,response.json()
+    def account(self,mode,name='',password=''):
+        import win32crypt
+        session=ROOT/'account.bin'
+        local=ROOT/'local'
+        try:
+            if mode=='local':
+                local.touch()
+                return {'local':True}
+            if mode in ('restore','logout'):
+                token=None
+                if session.exists():
+                    try: token=win32crypt.CryptUnprotectData(session.read_bytes(),None,None,None,1)[1].decode()
+                    except Exception: session.unlink(missing_ok=True)
+                if mode=='logout':
+                    local.unlink(missing_ok=True)
+                    session.unlink(missing_ok=True)
+                    if token: self._request('auth/logout',{},token)
+                    return {}
+                if not token: return {'local':local.exists()}
+                code,data=self._request('me',token=token)
+                if code==200: return {'name':data['user']['name']}
+                if code==401: session.unlink(missing_ok=True)
+                return {}
+            if mode not in ('login','register'): return {}
+            code,data=self._request('auth/'+mode,dict(name=name,password=password))
+            if code not in (200,201): return {'error':data.get('error','Не удалось войти')}
+            session.write_bytes(win32crypt.CryptProtectData(data['token'].encode(),'MilVisuals',None,None,None,1))
+            local.unlink(missing_ok=True)
+            return {'name':data['user']['name']}
+        except Exception:
+            return {'error':'Не удалось подключить профиль. Проверь интернет или выбери локальный режим.'}
     def profile(self):
         return read()
     def status(self):
@@ -85,6 +130,27 @@ class Api:
 if __name__=='__main__':
     import webview
     api=Api()
-    window=webview.create_window('MilLauncher',str(Path(sys._MEIPASS)/'millauncher/desktop/index.html' if getattr(sys,'frozen',False) else Path(__file__).resolve().parents[1]/'desktop/index.html'),js_api=api,width=1210,height=735,min_size=(790,510),background_color='#090909')
+    window=webview.create_window('MilLauncher',str(Path(sys._MEIPASS)/'millauncher/desktop/index.html' if getattr(sys,'frozen',False) else Path(__file__).resolve().parents[1]/'desktop/index.html'),js_api=api,width=1120,height=680,frameless=True,easy_drag=False,min_size=(790,510),background_color='#090909')
+    def round_frame():
+        from System import Action
+        from System.Drawing import Region
+        from System.Drawing.Drawing2D import GraphicsPath
+        form=window.native
+        def setup():
+            form.MaximizeBox=False
+            def reshape(*args):
+                w,h=form.Width,form.Height
+                if w<100 or h<100: return
+                d=round(36*form.DeviceDpi/96) if hasattr(form,'DeviceDpi') else 36
+                path=GraphicsPath()
+                for x,y,start in [(0,0,180),(w-d,0,270),(w-d,h-d,0),(0,h-d,90)]:
+                    path.AddArc(float(x),float(y),float(d),float(d),float(start),90.0)
+                path.CloseFigure()
+                form.Region=Region(path)
+                path.Dispose()
+            reshape()
+            form.SizeChanged += reshape
+        form.Invoke(Action(setup))
+    window.events.shown += round_frame
     window.events.closing += lambda: not api.lock.locked()
     webview.start(gui='edgechromium')

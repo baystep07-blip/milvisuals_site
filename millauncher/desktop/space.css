@@ -1,0 +1,34 @@
+body{background:#060606;isolation:isolate}
+.pywebview-drag-region{position:fixed;inset:0 116px auto 0;height:38px;z-index:40}
+#chrome{display:flex;position:fixed;z-index:41;top:12px;right:15px;gap:6px;background:#09090999;padding:3px;border:1px solid #ffffff20;backdrop-filter:blur(14px);border-radius:40px}
+#chrome button{border-radius:50%;width:33px;height:33px;justify-content:center;padding:6px}
+#quit:hover{background:white;color:black}
+#welcome{position:fixed;inset:0;z-index:30;background:linear-gradient(90deg,#040404 5%,#030303aa 45%,transparent),url(space.png) center/cover;display:flex;align-items:center;padding:42px 8vw 14px;overflow:auto}
+#authBox,.box{width:min(385px,100%);border:1px solid #ffffff27;background:linear-gradient(130deg,#212225ba,#070709ce);backdrop-filter:blur(24px);padding:clamp(18px,3.8vh,38px);border-radius:25px;display:grid;gap:clamp(10px,2vh,18px);box-shadow:0 24px 68px #0005,inset 0 1px #fff1;animation:appear .45s}
+#authBox{margin:auto 0}
+h2{margin:0;font-size:1.55em;letter-spacing:-.035em}
+#authBox label,.box label{display:grid;font-size:.92em;gap:6px}
+#authBox button,#changeAccount,#done,#folder{justify-content:center;font-weight:700;font-size:.94em;padding:.68em}
+.switcher{display:flex;background:#0005;border-radius:15px;padding:4px}.switcher button{flex:1}
+.primary,#done{background:linear-gradient(#fff,#ddd);color:#111}
+input:focus,select:focus{outline:1px solid #ccc;box-shadow:0 0 18px #fff1}
+#sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+main>section,footer{z-index:1}
+#settings{display:grid;grid-template-columns:1fr 1fr;gap:1.2em;align-content:center;padding-top:32px}
+.box{width:100%;max-width:none;gap:1em;padding:1.6em}
+.effects{align-content:start}
+.box .row{display:flex;justify-content:space-between;align-items:center}
+input[type=checkbox]{appearance:none;background:#ffffff20;border-radius:40px;width:42px;padding:3px;margin:0}
+input[type=checkbox]:before{content:'';display:block;width:16px;height:16px;border-radius:50%;background:white;transition:.25s}
+input:checked{background:white}input:checked:before{background:#111;transform:translateX(18px)}
+input[type=range]{accent-color:white;padding:0}hr{width:100%;border:0;border-top:1px solid #ffffff23}
+#changeAccount,#folder{border-color:#fff2}
+aside button{overflow:hidden}
+aside button:after{content:'';position:absolute;inset:0;transform:translateX(-110%);background:linear-gradient(105deg,transparent,#ffffff16,transparent);transition:transform .55s}
+aside button:hover:after{transform:translateX(110%)}
+aside button svg{transition:transform .45s}#settingsBtn:hover svg{transform:rotate(55deg)}#homeBtn:hover svg{transform:translateY(-2px)}
+section{animation:slide .36s cubic-bezier(.22,.7,.25,1)}
+@keyframes slide{from{opacity:0;transform:translateY(9px) scale(.99)}}
+.calm *{animation:none!important;transition:none!important}
+@media(max-height:610px){#authBox,.box{gap:8px;padding:16px}#authBox input,.box input:not([type=checkbox]),.box select{padding:7px}#authBox header img{width:1.8em}#settings{padding-top:38px}main{gap:10px}#authBox h2{font-size:1.25em}}
+@media(max-width:740px){#settings{grid-template-columns:1fr}#welcome{padding:40px 12px 12px;justify-content:center}}

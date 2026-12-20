@@ -1,0 +1,92 @@
+const authServer='https://milvisuals-support.baystep07.workers.dev/api/'
+let registering=false,authName=''
+function mode(register){
+ registering=register
+ signIn.classList.toggle('active',!register);signUp.classList.toggle('active',register)
+ secret.autocomplete=register?'new-password':'current-password'
+ secret.minLength=register?12:1
+ secret.placeholder=register?'Не менее 12 символов':'Введи пароль'
+ message.textContent=register?'Ник от 3 до 16 символов · латиница, цифры, _':'Используй аккаунт с сайта MilVisuals'
+ authHeading.textContent=register?'Создать аккаунт':'С возвращением'
+ submitLogin.textContent=register?'Зарегистрироваться':'Войти'
+}
+function modal(show){
+ welcome.hidden=!show
+ document.querySelector('main').inert=show
+ document.querySelector('aside').inert=show
+ if(show)mode(false)
+}
+function accept(result){
+ if(!result.name&&!result.local){modal(true);if(result.error)message.textContent=result.error;return}
+ authName=result.name||''
+ identity.textContent=authName?'MilVisuals · '+authName:'Локальный режим'
+ changeAccount.textContent=authName?'Выйти из аккаунта':'Войти или зарегистрироваться'
+ if(authName){nick.value=authName;refresh()}
+ authBox.reset();modal(false);tab(false)
+}
+async function connect(){
+ $('chrome').hidden=false
+ mini.onclick=()=>api.minimize()
+ quit.onclick=()=>api.close_app()
+ modal(true)
+ accept(await api.account('restore'))
+}
+signUp.onclick=()=>mode(true);signIn.onclick=()=>mode(false)
+localMode.onclick=async()=>{if(api)accept(await api.account('local'));else accept({local:true})}
+changeAccount.onclick=async()=>{
+ if(authName&&api){await api.account('logout');authName='';nick.value='';refresh()}
+ modal(true)
+}
+authBox.onsubmit=async e=>{
+ e.preventDefault()
+ submitLogin.disabled=localMode.disabled=signIn.disabled=signUp.disabled=true
+ message.textContent='Подключение…'
+ try{
+ const action=registering?'register':'login'
+ const name=loginName.value.trim()
+ let result
+ if(api)result=await api.account(action,name,secret.value)
+ else{
+ const response=await fetch(authServer+'auth/'+action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,password:secret.value})})
+ const data=await response.json()
+ if(response.ok&&data.user){localStorage.milvisuals_auth_token=data.token;result={name:data.user.name}}
+ else result={error:data.error||'Не удалось войти'}
+ }
+ if(result.error)message.textContent=result.error
+ else accept(result)
+ }catch{message.textContent='Сервис временно недоступен'}
+ finally{secret.value='';submitLogin.disabled=localMode.disabled=signIn.disabled=signUp.disabled=false}
+}
+if(location.search.includes('welcome'))modal(true)
+const ctx=sky.getContext('2d')
+const stars=Array.from({length:370},()=>[Math.random()-.5,Math.random()-.5,Math.random(),Math.random()])
+let mx=0,my=0,x=0,y=0,prev=0
+motion.checked=localStorage.skyMotion!=='0'
+calm.checked=localStorage.skyCalm==='1'||matchMedia('(prefers-reduced-motion:reduce)').matches
+depth.value=localStorage.skyDepth||58
+function options(){
+ localStorage.skyMotion=+motion.checked;localStorage.skyDepth=depth.value;localStorage.skyCalm=+calm.checked
+ document.body.classList.toggle('calm',calm.checked)
+}
+options();motion.onchange=calm.onchange=depth.oninput=options
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5})
+new ResizeObserver(()=>{sky.width=sky.clientWidth;sky.height=sky.clientHeight}).observe(sky)
+function render(t){
+ requestAnimationFrame(render)
+ if(t-prev<32)return
+ prev=t
+ const w=sky.width,h=sky.height
+ ctx.clearRect(0,0,w,h)
+ if(!motion.checked||calm.checked||!welcome.hidden)return
+ x+=(mx-x)*.05;y+=(my-y)*.05
+ const strength=depth.value/100
+ for(const [a,b,c,d] of stars){
+ const z=1-((c+t*.000011*(.2+strength))%1)
+ const scale=.4+z*1.25
+ const px=w/2+(a*w-x*45*strength)/scale,py=h/2+(b*h-y*36*strength)/scale
+ const r=(.3+d*.72)/scale
+ ctx.fillStyle='rgba(255,255,255,'+(.58*Math.sin(z*Math.PI)*(.75+.25*Math.sin(t*.001+d*62)))+')'
+ ctx.beginPath();ctx.arc(px,py,r,0,Math.PI*2);ctx.fill()
+ }
+}
+requestAnimationFrame(render)
