@@ -1,0 +1,291 @@
+{
+  "editorVersion": 12,
+  "info": {
+    "name": {
+      "default": "Mil L",
+      "matchQueue": []
+    },
+    "author": {
+      "default": "MilLauncher",
+      "matchQueue": []
+    },
+    "description": {
+      "default": "Mobile controls",
+      "matchQueue": []
+    },
+    "versionCode": 1,
+    "versionName": "1.0"
+  },
+  "layers": [
+    {
+      "name": "Mil",
+      "uuid": "8b33e001-e403-4762-9484-5db23df08de1",
+      "hide": false,
+      "visibilityType": "always",
+      "normalButtons": [
+        {
+          "text": {
+            "default": "✕",
+            "matchQueue": []
+          },
+          "uuid": "d0b0336b-b183-4140-bf53-6d1de5d74fe7",
+          "position": {
+            "x": 9619,
+            "y": 568
+          },
+          "buttonSize": {
+            "type": "percentage",
+            "widthDp": 38,
+            "heightDp": 38,
+            "widthPercentage": 974,
+            "heightPercentage": 974,
+            "widthReference": "screen_height",
+            "heightReference": "screen_height"
+          },
+          "textAlignment": "Center",
+          "visibilityType": "always",
+          "clickEvents": [
+            {
+              "type": "key",
+              "key": "GLFW_KEY_ESCAPE"
+            }
+          ],
+          "isSwipple": false,
+          "isPenetrable": false,
+          "isToggleable": false
+        },
+        {
+          "text": {
+            "default": "Рюкзак",
+            "matchQueue": []
+          },
+          "uuid": "b7c86b45-5f1a-481b-93f2-58519ce91adc",
+          "position": {
+            "x": 532,
+            "y": 439
+          },
+          "buttonSize": {
+            "type": "percentage",
+            "widthDp": 48,
+            "heightDp": 48,
+            "widthPercentage": 1231,
+            "heightPercentage": 1231,
+            "widthReference": "screen_height",
+            "heightReference": "screen_height"
+          },
+          "textAlignment": "Center",
+          "visibilityType": "in_game",
+          "clickEvents": [
+            {
+              "type": "key",
+              "key": "GLFW_KEY_E"
+            }
+          ],
+          "isSwipple": false,
+          "isPenetrable": false,
+          "isToggleable": false
+        },
+        {
+          "text": {
+            "default": "Бег",
+            "matchQueue": []
+          },
+          "uuid": "35fdbd7d-aca7-46c1-bd7f-5ad16232b22c",
+          "position": {
+            "x": 9362,
+            "y": 3518
+          },
+          "buttonSize": {
+            "type": "percentage",
+            "widthDp": 48,
+            "heightDp": 48,
+            "widthPercentage": 1231,
+            "heightPercentage": 1231,
+            "widthReference": "screen_height",
+            "heightReference": "screen_height"
+          },
+          "textAlignment": "Center",
+          "visibilityType": "in_game",
+          "clickEvents": [
+            {
+              "type": "key",
+              "key": "GLFW_KEY_LEFT_CONTROL"
+            }
+          ],
+          "isSwipple": false,
+          "isPenetrable": false,
+          "isToggleable": true
+        },
+        {
+          "text": {
+            "default": "Сесть",
+            "matchQueue": []
+          },
+          "uuid": "8ece94bc-5f63-4fd6-996f-385b73860919",
+          "position": {
+            "x": 7713,
+            "y": 7623
+          },
+          "buttonSize": {
+            "type": "percentage",
+            "widthDp": 48,
+            "heightDp": 48,
+            "widthPercentage": 1231,
+            "heightPercentage": 1231,
+            "widthReference": "screen_height",
+            "heightReference": "screen_height"
+          },
+          "textAlignment": "Center",
+          "visibilityType": "in_game",
+          "clickEvents": [
+            {
+              "type": "key",
+              "key": "GLFW_KEY_LEFT_SHIFT"
+            }
+          ],
+          "isSwipple": false,
+          "isPenetrable": false,
+          "isToggleable": true
+        },
+        {
+          "text": {
+            "default": "Удар",
+            "matchQueue": []
+          },
+          "uuid": "ad4bffb1-3e1f-4e5b-a122-915d4e545280",
+          "position": {
+            "x": 1965,
+            "y": 7973
+          },
+          "buttonSize": {
+            "type": "percentage",
+            "widthDp": 62,
+            "heightDp": 62,
+            "widthPercentage": 1590,
+            "heightPercentage": 1590,
+            "widthReference": "screen_height",
+            "heightReference": "screen_height"
+          },
+          "textAlignment": "Center",
+          "visibilityType": "always",
+          "clickEvents": [
+            {
+              "type": "key",
+              "key": "GLFW_MOUSE_BUTTON_LEFT"
+            }
+          ],
+          "isSwipple": false,
+          "isPenetrable": false,
+          "isToggleable": false
+        },
+        {
+          "text": {
+            "default": "Блок",
+            "matchQueue": []
+          },
+          "uuid": "95eb1062-4212-4abd-9753-5e82f5a0c9b9",
+          "position": {
+            "x": 753,
+            "y": 5117
+          },
+          "buttonSize": {
+            "type": "percentage",
+            "widthDp": 56,
+            "heightDp": 56,
+            "widthPercentage": 1436,
+            "heightPercentage": 1436,
+            "widthReference": "screen_height",
+            "heightReference": "screen_height"
+          },
+          "textAlignment": "Center",
+          "visibilityType": "always",
+          "clickEvents": [
+            {
+              "type": "key",
+              "key": "GLFW_MOUSE_BUTTON_RIGHT"
+            }
+          ],
+          "isSwipple": false,
+          "isPenetrable": false,
+          "isToggleable": false
+        },
+        {
+          "text": {
+            "default": "↑",
+            "matchQueue": []
+          },
+          "uuid": "25cd3652-623f-4d79-a9d6-0c4b8da3fc74",
+          "position": {
+            "x": 556,
+            "y": 8448
+          },
+          "buttonSize": {
+            "type": "percentage",
+            "widthDp": 62,
+            "heightDp": 62,
+            "widthPercentage": 1590,
+            "heightPercentage": 1590,
+            "widthReference": "screen_height",
+            "heightReference": "screen_height"
+          },
+          "textAlignment": "Center",
+          "visibilityType": "in_game",
+          "clickEvents": [
+            {
+              "type": "key",
+              "key": "GLFW_KEY_SPACE"
+            }
+          ],
+          "isSwipple": false,
+          "isPenetrable": false,
+          "isToggleable": false
+        },
+        {
+          "text": {
+            "default": "Чат",
+            "matchQueue": []
+          },
+          "uuid": "cf33e052-55f1-4f31-a764-cf3945f5716c",
+          "position": {
+            "x": 8570,
+            "y": 568
+          },
+          "buttonSize": {
+            "type": "percentage",
+            "widthDp": 38,
+            "heightDp": 38,
+            "widthPercentage": 974,
+            "heightPercentage": 974,
+            "widthReference": "screen_height",
+            "heightReference": "screen_height"
+          },
+          "textAlignment": "Center",
+          "visibilityType": "in_game",
+          "clickEvents": [
+            {
+              "type": "key",
+              "key": "GLFW_KEY_T"
+            }
+          ],
+          "isSwipple": false,
+          "isPenetrable": false,
+          "isToggleable": false
+        }
+      ],
+      "joystickButtons": [
+        {
+          "uuid": "44cae5ee-c206-4e25-8088-9ac6e66a0d68",
+          "position": {
+            "x": 9446,
+            "y": 7724
+          },
+          "sizeType": "percentage",
+          "sizePercentage": 3000,
+          "visibilityType": "in_game",
+          "deadZoneRatio": 0.22,
+          "canLock": true
+        }
+      ]
+    }
+  ]
+}

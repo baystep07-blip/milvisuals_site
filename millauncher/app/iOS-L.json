@@ -1,0 +1,218 @@
+{
+  "version": 8,
+  "scaledAt": 100,
+  "mControlDataList": [
+    {
+      "name": "✕",
+      "keycodes": [
+        256,
+        0,
+        0,
+        0
+      ],
+      "width": 38,
+      "height": 38,
+      "dynamicX": "0.9400 * ${screen_width} - ${width} / 2",
+      "dynamicY": "0.1000 * ${screen_height} - ${height} / 2",
+      "opacity": 0.78,
+      "cornerRadius": 100,
+      "bgColor": 1442840576,
+      "strokeWidth": 1,
+      "strokeColor": -1,
+      "isToggle": false,
+      "isSwipeable": false,
+      "passThruEnabled": false,
+      "displayInGame": true,
+      "displayInMenu": true
+    },
+    {
+      "name": "Рюкзак",
+      "keycodes": [
+        69,
+        0,
+        0,
+        0
+      ],
+      "width": 48,
+      "height": 48,
+      "dynamicX": "0.0800 * ${screen_width} - ${width} / 2",
+      "dynamicY": "0.1000 * ${screen_height} - ${height} / 2",
+      "opacity": 0.78,
+      "cornerRadius": 100,
+      "bgColor": 1442840576,
+      "strokeWidth": 1,
+      "strokeColor": -1,
+      "isToggle": false,
+      "isSwipeable": false,
+      "passThruEnabled": false,
+      "displayInGame": true,
+      "displayInMenu": false
+    },
+    {
+      "name": "Бег",
+      "keycodes": [
+        341,
+        0,
+        0,
+        0
+      ],
+      "width": 48,
+      "height": 48,
+      "dynamicX": "0.9100 * ${screen_width} - ${width} / 2",
+      "dynamicY": "0.3700 * ${screen_height} - ${height} / 2",
+      "opacity": 0.78,
+      "cornerRadius": 100,
+      "bgColor": 1442840576,
+      "strokeWidth": 1,
+      "strokeColor": -1,
+      "isToggle": true,
+      "isSwipeable": false,
+      "passThruEnabled": false,
+      "displayInGame": true,
+      "displayInMenu": false
+    },
+    {
+      "name": "Сесть",
+      "keycodes": [
+        340,
+        0,
+        0,
+        0
+      ],
+      "width": 48,
+      "height": 48,
+      "dynamicX": "0.7550 * ${screen_width} - ${width} / 2",
+      "dynamicY": "0.7300 * ${screen_height} - ${height} / 2",
+      "opacity": 0.78,
+      "cornerRadius": 100,
+      "bgColor": 1442840576,
+      "strokeWidth": 1,
+      "strokeColor": -1,
+      "isToggle": true,
+      "isSwipeable": false,
+      "passThruEnabled": false,
+      "displayInGame": true,
+      "displayInMenu": false
+    },
+    {
+      "name": "Удар",
+      "keycodes": [
+        -3,
+        0,
+        0,
+        0
+      ],
+      "width": 62,
+      "height": 62,
+      "dynamicX": "0.2200 * ${screen_width} - ${width} / 2",
+      "dynamicY": "0.7500 * ${screen_height} - ${height} / 2",
+      "opacity": 0.78,
+      "cornerRadius": 100,
+      "bgColor": 1442840576,
+      "strokeWidth": 1,
+      "strokeColor": -1,
+      "isToggle": false,
+      "isSwipeable": false,
+      "passThruEnabled": false,
+      "displayInGame": true,
+      "displayInMenu": true
+    },
+    {
+      "name": "Блок",
+      "keycodes": [
+        -4,
+        0,
+        0,
+        0
+      ],
+      "width": 56,
+      "height": 56,
+      "dynamicX": "0.1050 * ${screen_width} - ${width} / 2",
+      "dynamicY": "0.5100 * ${screen_height} - ${height} / 2",
+      "opacity": 0.78,
+      "cornerRadius": 100,
+      "bgColor": 1442840576,
+      "strokeWidth": 1,
+      "strokeColor": -1,
+      "isToggle": false,
+      "isSwipeable": false,
+      "passThruEnabled": false,
+      "displayInGame": true,
+      "displayInMenu": true
+    },
+    {
+      "name": "↑",
+      "keycodes": [
+        32,
+        0,
+        0,
+        0
+      ],
+      "width": 62,
+      "height": 62,
+      "dynamicX": "0.0900 * ${screen_width} - ${width} / 2",
+      "dynamicY": "0.7900 * ${screen_height} - ${height} / 2",
+      "opacity": 0.78,
+      "cornerRadius": 100,
+      "bgColor": 1442840576,
+      "strokeWidth": 1,
+      "strokeColor": -1,
+      "isToggle": false,
+      "isSwipeable": false,
+      "passThruEnabled": false,
+      "displayInGame": true,
+      "displayInMenu": false
+    },
+    {
+      "name": "Чат",
+      "keycodes": [
+        84,
+        0,
+        0,
+        0
+      ],
+      "width": 38,
+      "height": 38,
+      "dynamicX": "0.8400 * ${screen_width} - ${width} / 2",
+      "dynamicY": "0.1000 * ${screen_height} - ${height} / 2",
+      "opacity": 0.78,
+      "cornerRadius": 100,
+      "bgColor": 1442840576,
+      "strokeWidth": 1,
+      "strokeColor": -1,
+      "isToggle": false,
+      "isSwipeable": false,
+      "passThruEnabled": false,
+      "displayInGame": true,
+      "displayInMenu": false
+    }
+  ],
+  "mDrawerDataList": [],
+  "mJoystickDataList": [
+    {
+      "name": "stick",
+      "keycodes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "width": 118,
+      "height": 118,
+      "dynamicX": "0.8790 * ${screen_width} - ${width} / 2",
+      "dynamicY": "0.6900 * ${screen_height} - ${height} / 2",
+      "opacity": 0.78,
+      "cornerRadius": 0,
+      "bgColor": 1442840576,
+      "strokeWidth": 1,
+      "strokeColor": -1,
+      "isToggle": false,
+      "isSwipeable": false,
+      "passThruEnabled": false,
+      "displayInGame": true,
+      "displayInMenu": false,
+      "absolute": false,
+      "forwardLock": true
+    }
+  ]
+}
