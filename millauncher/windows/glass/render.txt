@@ -1,0 +1,4 @@
+    @Inject(method="extractRenderState",at=@At("HEAD"),cancellable=true,remap=false)
+    private void milDraw(@org.spongepowered.asm.mixin.injection.Coerce Object graphics,int mx,int my,float delta,CallbackInfo ci) {
+        if(mil.space.CanvasMenu.render(this,graphics,mx,my))ci.cancel();
+    }

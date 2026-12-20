@@ -25,10 +25,11 @@ public final class Menu {
             String key="";
             try {key=(String)text.getClass().getMethod(mapped?"method_11022":"getKey").invoke(text);}
             catch(NoSuchMethodException ignored){}
-            if(Arrays.asList(keys).contains(key)) buttons.put(key,item);
+            if(Arrays.asList(keys).contains(key)||key.equals("title.credits")) buttons.put(key,item);
             else if(!key.equals("title.credits")&&!key.isEmpty()&&!key.contains("copyright")) tools.add(item);
         }
-        if(buttons.size()!=5)return;
+        if(!buttons.keySet().containsAll(Arrays.asList(keys)))return;
+        if(!mapped){CanvasMenu.layout(screen,buttons,tools);return;}
         int half=Math.min(142,Math.max(106,width/4)),gap=6;
         int h=Math.min(27,Math.max(18,(height-126)/3));
         int left=width/2-half-gap/2;
