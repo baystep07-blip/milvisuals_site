@@ -231,7 +231,7 @@ window.addEventListener('storage', event => {
 function draw() {
   updateRecent();
   const ios = $('platform').value === 'iOS';
-  if (!ios && !native) { location.replace('../apk/'); return; }
+  if (!ios && !native) { location.replace('../android/'); return; }
   const hand = left ? 'L' : 'R';
   $('android').hidden = native || ios;
   $('webtip').hidden = !ios;

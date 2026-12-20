@@ -1,0 +1,31 @@
+name: Publish MilLauncher 2.9.3-mil1
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/mil-release.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50635502876
+          name: MilLauncher-arm64
+          path: apk
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          mv apk/*.apk MilLauncher-arm64.apk
+          bt=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$bt/apksigner" verify MilLauncher-arm64.apk > verify.log
+          "$bt/aapt" dump badging MilLauncher-arm64.apk > info.txt
+          grep "name='xyz.milvisuals.milgame.v2.debug'" info.txt
+          unzip -p MilLauncher-arm64.apk assets/mil/index.html > home.html
+          grep -q 'mil://offline' home.html
+          sha256sum MilLauncher-arm64.apk > SHA256SUMS
+          gh release create mil-android-1 MilLauncher-arm64.apk SHA256SUMS --repo "$GITHUB_REPOSITORY" --target fbac7ae2f38fb70e20de05fddb483c6ace68f4d9 --prerelease --title 'MilLauncher · Android ARM64' --notes 'Неофициальная модификация ZalithLauncher 2.9.3. Офлайн-аккаунты. Вход Microsoft не настроен. Сборка для проверки на телефоне. Код и GPL-3.0 в millauncher/zalith.'
