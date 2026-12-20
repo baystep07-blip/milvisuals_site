@@ -19,9 +19,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install pywin32 pyinstaller pywebview minecraft-launcher-lib==8.0 nbtlib==2.0.4
-      - run: Copy-Item favicon.ico assets/launcher.ico
       - run: |
-          python -m PyInstaller --icon assets/launcher.ico --onefile --windowed --name MilLauncherSpace --collect-all minecraft_launcher_lib --add-data "millauncher/desktop:millauncher/desktop" --add-data "assets/mark.svg:assets" --add-data "assets/manrope.ttf:assets" --add-data "assets/manrope-OFL.txt:assets" millauncher/windows/launcher.py
+          python -m PyInstaller --icon millauncher/desktop/mil.ico --onefile --windowed --name MilLauncherSpace --collect-all minecraft_launcher_lib --add-data "millauncher/desktop:millauncher/desktop" --add-data "assets/manrope-OFL.txt:assets" millauncher/windows/launcher.py
       - env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "space-$env:GITHUB_RUN_NUMBER" dist/MilLauncherSpace.exe --target "$env:GITHUB_SHA" --prerelease --title "MilLauncher Space · Windows $env:GITHUB_RUN_NUMBER" --notes "Windows x64 · WebView2 · локальный профиль · Minecraft Java"

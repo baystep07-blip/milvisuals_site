@@ -153,4 +153,4 @@ if __name__=='__main__':
         form.Invoke(Action(setup))
     window.events.shown += round_frame
     window.events.closing += lambda: not api.lock.locked()
-    webview.start(gui='edgechromium')
+    webview.start(gui='edgechromium',icon=str((Path(sys._MEIPASS)/'millauncher' if getattr(sys,'frozen',False) else Path(__file__).resolve().parents[1])/'desktop/mil.ico'))

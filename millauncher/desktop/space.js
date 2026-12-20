@@ -73,12 +73,12 @@ addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/inner
 new ResizeObserver(()=>{sky.width=sky.clientWidth;sky.height=sky.clientHeight}).observe(sky)
 function render(t){
  requestAnimationFrame(render)
- if(t-prev<32)return
+ if(t-prev<14)return
  prev=t
  const w=sky.width,h=sky.height
  ctx.clearRect(0,0,w,h)
  if(!motion.checked||calm.checked||!welcome.hidden)return
- x+=(mx-x)*.05;y+=(my-y)*.05
+ x+=(mx-x)*.035;y+=(my-y)*.035
  const strength=depth.value/100
  for(const [a,b,c,d] of stars){
  const z=1-((c+t*.000011*(.2+strength))%1)
@@ -113,3 +113,24 @@ setInterval(()=>{
  line.className='exit'
  setTimeout(()=>setPhrase((phraseIndex+1)%phrases.length),350)
 },4300)
+const glowToggle=$('aurora')
+glowToggle.checked=localStorage.milAurora!=='off'
+function tint(){
+ document.body.classList.toggle('nebula',glowToggle.checked)
+ localStorage.milAurora=glowToggle.checked?'on':'off'
+}
+glowToggle.onchange=tint
+tint()
+function still(){document.body.classList.toggle('still',!motion.checked||calm.checked)}
+motion.addEventListener('change',still)
+calm.addEventListener('change',still)
+still()
+for(const card of document.querySelectorAll('article')){
+ card.addEventListener('pointermove',event=>{
+  if(calm.checked||!motion.checked)return
+  const box=card.getBoundingClientRect()
+  const u=(event.clientX-box.left)/box.width,v=(event.clientY-box.top)/box.height
+  card.style.transform='perspective(850px) rotateX('+((.5-v)*5)+'deg) rotateY('+((u-.5)*5)+'deg) translateY(-3px)'
+ })
+ card.addEventListener('pointerleave',()=>card.style.transform='')
+}

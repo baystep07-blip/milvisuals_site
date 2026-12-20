@@ -78,7 +78,37 @@ article:last-child:before{mask-image:linear-gradient(90deg,transparent,#000 24%,
 .hero .word b{font-weight:850}
 .hero .word span{font-weight:350;letter-spacing:-.055em;color:#f3f3f3}
 .hero .word:after{content:none}
-.hero .word:before{content:'';background:url('../../assets/mark.svg') center/contain no-repeat;width:1.04em;height:1.04em;align-self:center;margin-right:.27em}
+.hero .word:before{content:'';background:url('logo.png') center/contain no-repeat;width:1.04em;height:1.04em;align-self:center;margin-right:.27em}
 .hero header{display:none}
 .hero:before{content:'MINECRAFT  /  JAVA EDITION';font-weight:650;font-size:.68em;color:#ccc;letter-spacing:.27em}
 @media(max-width:740px){.hero .word{font-size:1.5em;margin-bottom:18px}.hero:before{display:none}}
+aside header img,#authBox header img{width:2.85em;filter:drop-shadow(0 0 9px #ffffff42)}
+.hero .word:before{width:1.3em;height:1.3em;filter:drop-shadow(0 0 10px #ffffff50)}
+main:before,#welcome:before{content:'';position:absolute;inset:-6%;pointer-events:none;opacity:0;transition:opacity .7s;background:radial-gradient(ellipse at 79% 23%,#8973ff8c,transparent 37%),radial-gradient(ellipse at 56% 56%,#619bff80,transparent 36%),radial-gradient(ellipse at 97% 61%,#f18ec078,transparent 33%);mix-blend-mode:screen;animation:cloudDrift 15s ease-in-out infinite alternate}
+#welcome{overflow-x:hidden}
+#welcome:before{inset:0;animation:breath 7s ease-in-out infinite alternate}
+.nebula main:before,.nebula #welcome:before{opacity:.8}
+.nebula .hero .word:before,.nebula aside header img,.nebula #authBox header img{filter:drop-shadow(0 0 10px #9a9aff99)}
+.nebula #phrase{background-image:linear-gradient(105deg,#bedbff,#fff 30%,#c9baff 55%,#ffdaee 80%,#fff)}
+.nebula aside button.active{background:linear-gradient(115deg,#373554,#21212f);border-color:#b3afff66}
+.nebula aside button.active:before{background:#d4cfff;box-shadow:0 0 14px #9892ff}
+.nebula #play,.nebula .primary,.nebula #done{background:linear-gradient(120deg,#f8fbff,#dce6ff 47%,#dfd4ff);box-shadow:inset 0 1px white,0 4px 26px #a18fff38}
+.nebula #play:hover{box-shadow:0 3px 35px #b7a0ff85}
+.nebula input[type=range],.nebula progress{accent-color:#c1bbff}
+.nebula article:last-child:before{filter:sepia(.48) hue-rotate(210deg) saturate(2.6)}
+article{transition:transform .42s ease-out,border-color .4s;animation:liftIn .65s .06s backwards}
+article+article{animation-delay:.15s}
+article:hover{border-color:#ffffff70}
+#play{position:relative;overflow:hidden}
+#play:after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#fffd,transparent 65%);transform:translateX(-100%);transition:transform .72s}
+#play:hover:after{transform:translateX(100%)}
+.orbit{animation:floatOrbit 13s ease-in-out infinite alternate}
+.orbit:before{animation:breath 2.6s ease-in-out infinite alternate}
+.hero .word:before{animation:logoFloat 4.8s ease-in-out infinite alternate}
+@keyframes logoFloat{to{transform:translateY(-3px) rotate(7deg)}}
+@keyframes cloudDrift{to{transform:translate(-4%,3%) scale(1.08) rotate(5deg)}}
+@keyframes breath{to{filter:brightness(1.5)}}
+@keyframes floatOrbit{to{transform:rotate(-12deg) translateY(6px)}}
+@keyframes liftIn{from{opacity:0;transform:translateY(12px)}}
+.still main:before,.still #welcome:before,.still .orbit,.still .orbit:before,.still .hero .word:before,.calm *:after,.calm *:before{animation:none!important}
+@media(max-height:660px){.effects{gap:9px}}
