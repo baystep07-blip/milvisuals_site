@@ -4,7 +4,7 @@ const button = document.getElementById('download');
 const status = document.getElementById('status');
 const progress = document.getElementById('progress');
 const packageName = 'MilLauncher-Preview.apk';
-const sizes = [46137344, 46137344, 46137344, 31690337];
+const sizes = [46137344, 46137344, 46137344, 31594027];
 let objectUrl = '';
 
 button.addEventListener('click', async () => {
@@ -20,7 +20,7 @@ button.addEventListener('click', async () => {
   const parts = [];
   try {
     for (const [index, size] of sizes.entries()) {
-      const response = await fetch('preview-01.part-' + index);
+      const response = await fetch('preview-02.part-' + index);
       if (!response.ok) throw new Error('Download failed');
       const part = await response.blob();
       if (part.size !== size) throw new Error('Incomplete download');
