@@ -24,6 +24,15 @@
     <a class="button small" href="profile.html" aria-current="page">Profile</a>
   </header>
   <main id="main" class="wrap subpage profile-page">
+    <script>
+      if (new URLSearchParams(location.search).get('from') === 'millauncher') {
+        const back = document.createElement('a');
+        back.href = '/millauncher/app/';
+        back.className = 'button';
+        back.textContent = '← MilLauncher';
+        document.currentScript.before(back);
+      }
+    </script>
     <div class="profile-card" id="profile-card">
       <header class="profile-heading">
         <img class="profile-avatar" id="account-avatar" src="assets/avatars/mil.png" alt="Profile Avatar">

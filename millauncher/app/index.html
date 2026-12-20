@@ -23,17 +23,54 @@ a,main>button{width:100%;margin:12px 0}a[hidden],button[hidden],section[hidden],
 #layout:before{position:absolute;content:'+';top:44%;left:49%;color:#aaa}
 footer{text-align:center;color:#888;font-size:11px;line-height:1.5}#return{margin:8px 0;font-size:14px}#hint{color:#dfdfdf}#android{background:#f4f4f5;color:#111;font-size:15px;border:none}#android[hidden]{display:none}
 @media(min-width:740px) and (orientation:landscape){main{max-width:940px}#home{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}.hero{grid-row:1/6;height:100%;min-height:280px}.hero img{width:75%}#home[hidden]{display:none}#controlPage,#guide{max-width:540px;margin:auto}}
+
+#account { margin-left:auto; max-width:46%; width:auto; padding:0 14px; border-radius:20px; font:600 14px Arial; overflow-wrap:anywhere }
+#help { margin-left:0 }
+.hero { background:#171717 }
+.hero:before { content:""; position:absolute; inset:0; background:url(../../assets/world.webp) center/cover; filter:grayscale(1); z-index:-2 }
+.hero img { width:34%; top:8%; right:4% }
+.hero:after { background:linear-gradient(25deg,#050505 2%,transparent 90%) }
+#versions button { min-width:0; padding:8px 2px }
+#versions button.on { box-shadow:0 4px 20px #ffffff20 }
+#launch,#setup,#android { background:transparent; color:#ccc; font-size:14px; border:1px solid #333 }
+#controls { margin:14px 0 4px }
+dialog { width:min(92%,400px); border:1px solid #414141; background:#141414; color:white; border-radius:24px; padding:22px }
+dialog::backdrop { background:#000b; backdrop-filter:blur(9px) }
+dialog h2 { margin:0; overflow-wrap:anywhere }
+dialog button { width:100%; margin-top:10px }
+#loading { text-align:center; background:radial-gradient(ellipse at top,#333,#111 70%) }
+#loading img { width:74px; animation:pulse 1.6s ease-in-out infinite alternate }
+@keyframes pulse { to { filter:drop-shadow(0 0 14px #fff9); transform:translateY(-4px) } }
+@media(prefers-reduced-motion:reduce){ #loading img { animation:none } }
+progress { width:100%; height:7px; accent-color:white }
+#recent { font-size:13px; color:#ccc; margin:4px 0 }
+#recent[hidden], dialog [hidden] { display:none }
 </style>
-<main><header><img src=mark.svg alt=""><div>Mil<span>Launcher</span></div><button id=help aria-label="Справка">?</button></header><p style="color:#dedee2;padding:10px 14px;border-left:2px solid #bcbcc0;background:#161619">Визуальные эффекты MilVisuals пока не поддерживаются на телефонах.</p><a id=android href="../MilLauncher.apk" download>Скачать MilLauncher для Android</a>
-<section id=home><div class=hero><canvas width=900 height=540></canvas><img src=mark.svg alt=""><small>Java Edition</small><h1>Fabric</h1><p id=build></p></div>
+<main><header><img src=mark.svg alt=""><div>Mil<span>Launcher</span></div><button id=account>Войти</button><button id=help aria-label="Справка">?</button></header><section id=home><div class=hero><canvas width=900 height=540></canvas><img src=mark.svg alt=""><small>Java Edition</small><h1>Fabric</h1><p id=build></p></div>
 <div class=row><h2>Версия игры</h2><select id=platform aria-label="Платформа"><option>Android</option><option value=iOS>iPhone</option></select></div>
 <div id=versions class=row><button>1.21.4</button><button>1.21.11</button><button>26.3</button></div>
-<div><a class=action id=install></a><span class=detail id=note></span></div>
+<div><a class=action id=install></a><span class=detail id=note></span><button id=recent hidden></button></div>
 <button id=controls><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 8h12q5 0 7 13t-9 0h-8Q1 34 3 21T10 8Z"/><path d="M8 15h7m-3.5-3.5v7M22 13v2m3 1v2"/></svg><div><b>Сенсорное управление</b><span id=hand></span></div><i>›</i></button>
 <div class=setup-links><a id=launch></a><a id=setup href="#guide">Инструкция по установке</a></div></section>
 <section hidden id=controlPage><button id=return>← Назад</button><h2>Ведущая рука</h2><div class="row hands"><button id=right>Правая</button><button id=left>Левая</button></div><div id=layout></div><p>Джойстик отвечает за движение. Центр экрана свободен для поворота камеры. Кнопки бега и приседания работают как переключатели.</p><a id=map class=action></a><p id=mapnote></p></section>
 <p id=hint role=status></p><section hidden id=guide tabindex="-1"><h2 id=guideTitle>Как запустить игру</h2><ol id=instructions class=setup-steps></ol><p>Нужна собственная лицензия Minecraft Java Edition. Вход выполняется в игровом лаунчере. MilLauncher не запрашивает пароль.</p><p>Для версий 1.21.4 и 1.21.11 потребуется Java 21. Для 26.3 нужна Java 25 и совместимый графический драйвер. Поддержка зависит от устройства и версии лаунчера.</p><p id=webtip>На iPhone открой страницу в Safari, нажми «Поделиться» и выбери «На экран Домой».</p></section>
+<p style="color:#dedee2;padding:10px 14px;border-left:2px solid #bcbcc0;background:#161619">Визуальные эффекты MilVisuals пока не поддерживаются на телефонах.</p><a id=android href="../MilLauncher.apk" download>Скачать MilLauncher для Android</a>
 <footer>MilLauncher · Fabric Loader 0.20.1<br>Независимый проект. Не связан с Mojang или Microsoft.</footer></main>
+<dialog id="profile">
+  <h2 id="identity">Аккаунт MilVisuals</h2>
+  <p id="accountInfo"></p>
+  <a href="../../profile.html?from=millauncher" id="manage" class="action">Вход и регистрация</a>
+  <button id="logout" hidden>Выйти из аккаунта</button>
+  <button onclick="this.closest('dialog').close()">Закрыть</button>
+</dialog>
+<dialog id="loading" aria-labelledby="stage">
+  <img src="mark.svg" alt="">
+  <h2 id="stage">Подготовка профиля</h2>
+  <p id="filename"></p>
+  <progress aria-label="Загрузка файла"></progress>
+  <a id="save" class="action" hidden>Сохранить файл</a>
+  <button id="cancel">Отмена</button>
+</dialog>
 <script>
 const $ = id => document.getElementById(id);
 const native = Boolean(window.Mil);
@@ -43,7 +80,9 @@ const versions = [...$('versions').children];
 const isApple = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
   (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
+let owner = '';
 function preference(key, value) {
+  key = owner + key;
   try {
     if (value === undefined) return localStorage.getItem(key);
     localStorage.setItem(key, value);
@@ -60,22 +99,137 @@ $('platform').value = native || params.has('android') ? 'Android' : params.has('
   platforms.includes(savedPlatform) ? savedPlatform : isApple ? 'iOS' : 'Android';
 $('platform').disabled = native;
 
+let activeRequest;
+let fileUrl;
+const loading = $('loading');
+const progress = loading.querySelector('progress');
+$('cancel').onclick = () => loading.close();
+loading.onclose = () => {
+  activeRequest?.abort();
+  if (fileUrl) URL.revokeObjectURL(fileUrl);
+  fileUrl = null;
+};
+
 function download(id, name, label) {
   const link = $(id);
   link.textContent = label;
   link.href = name;
   link.download = name;
-  link.onclick = event => {
-    if (native) {
-      event.preventDefault();
-      window.Mil.send(name);
+  link.onclick = async event => {
+    event.preventDefault();
+    const request = new AbortController();
+    activeRequest = request;
+    $('filename').textContent = name;
+    $('stage').textContent = 'Загрузка файла';
+    $('cancel').textContent = 'Отмена';
+    $('save').hidden = true;
+    progress.hidden = false;
+    progress.removeAttribute('value');
+    loading.showModal();
+    try {
+      const response = await fetch(name, { signal: request.signal });
+      if (!response.ok) throw new Error();
+      const blob = await response.blob();
+      const bytes = new Uint8Array(await blob.slice(0, 2).arrayBuffer());
+      if (name.endsWith('.json')) {
+        JSON.parse(await blob.text());
+      } else if (bytes[0] !== 80 || bytes[1] !== 75) throw new Error();
+      if (request.signal.aborted) return;
+      fileUrl = URL.createObjectURL(blob);
+      $('save').href = fileUrl;
+      $('save').download = name;
+      $('save').hidden = false;
+      $('save').onclick = () => {
+        if (id === 'install') {
+          preference('milRecent', version);
+          updateRecent();
+        }
+        $('guide').hidden = false;
+        $('hint').textContent = 'Инструкция по импорту доступна ниже.';
+        setTimeout(() => loading.close(), 100);
+      };
+      progress.value = 1;
+      $('stage').textContent = 'Файл готов';
+      $('cancel').textContent = 'Закрыть';
+    } catch {
+      if (request.signal.aborted) return;
+      progress.hidden = true;
+      $('stage').textContent = 'Не удалось загрузить файл';
+      $('filename').textContent = 'Проверь подключение и повтори попытку.';
+      $('cancel').textContent = 'Закрыть';
     }
-    $('guide').hidden = false;
-    $('hint').textContent = 'Инструкция по импорту доступна ниже.';
   };
 }
 
+function updateRecent() {
+  const recent = versions.find(button => button.textContent === preference('milRecent'));
+  $('recent').hidden = !recent || recent.textContent === version;
+  if (recent) {
+    $('recent').textContent = 'Вернуться к последней загрузке · ' + recent.textContent;
+    $('recent').onclick = () => recent.click();
+  }
+}
+
+const api = 'https://milvisuals-support.baystep07.workers.dev';
+const tokenKey = 'milvisuals_auth_token';
+$('account').onclick = () => $('profile').showModal();
+async function account() {
+  const token = preferenceToken();
+  let user;
+  let failed = false;
+  if (token) {
+    try {
+      const response = await fetch(api + '/api/me', {
+        headers: { Authorization: 'Bearer ' + token }, cache: 'no-store'
+      });
+      if (!response.ok) throw new Error();
+      user = (await response.json()).user;
+    } catch {
+      failed = true;
+    }
+  }
+  if (token !== preferenceToken()) return;
+  const next = user ? 'mil:' + user.name + ':' : '';
+  $('account').textContent = user ? '@' + user.name : 'Войти';
+  $('identity').textContent = user ? user.displayName || user.name : 'Аккаунт MilVisuals';
+  $('accountInfo').textContent = failed ? 'Не удалось проверить вход. Открой профиль при подключении к сети.' :
+    'Версия, раскладка и последняя загрузка сохраняются на этом устройстве отдельно для каждого пользователя. Вход в Minecraft выполняется в игровом лаунчере.';
+  $('manage').textContent = user ? 'Управление профилем' : 'Вход и регистрация';
+  $('logout').hidden = !token;
+  if (next === owner) return;
+  owner = next;
+  version = versions.find(button => button.textContent === preference('milVersion'))?.textContent || '1.21.11';
+  left = preference('milHand') === 'L';
+  draw();
+}
+
+function preferenceToken() {
+  try { return localStorage.getItem(tokenKey); } catch { return null; }
+}
+$('logout').onclick = async () => {
+  const token = preferenceToken();
+  if (!token) return account();
+  $('logout').disabled = true;
+  try {
+    const response = await fetch(api + '/api/auth/logout', {
+      method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type':'application/json' }, body:'{}'
+    });
+    if (!response.ok && response.status !== 401) throw new Error();
+    if (token === preferenceToken()) localStorage.removeItem(tokenKey);
+    await account();
+  } catch {
+    $('accountInfo').textContent = 'Не удалось выйти. Проверь подключение и попробуй снова.';
+  } finally {
+    $('logout').disabled = false;
+  }
+};
+window.addEventListener('pageshow', account);
+window.addEventListener('storage', event => {
+  if (event.key === tokenKey) account();
+});
+
 function draw() {
+  updateRecent();
   const ios = $('platform').value === 'iOS';
   const hand = left ? 'L' : 'R';
   $('android').hidden = native || ios;
@@ -106,7 +260,7 @@ function draw() {
   download('install', 'Mil-' + version + (ios ? '.zip' : '.mrpack'),
     ios ? 'Скачать профиль ' + version + ' · ZIP' : 'Скачать профиль ' + version + ' · .mrpack');
   download('map', (ios ? 'iOS' : 'Android') + '-' + hand + '.json', 'Скачать раскладку · JSON');
-  $('note').textContent = ios ? 'Для Amethyst на iPhone' : 'Для Zalith Launcher 2 на Android';
+  $('note').textContent = ios ? 'Для запуска нужен Amethyst с JIT' : 'Для запуска нужен Zalith Launcher 2';
   $('mapnote').textContent = ios
     ? 'Скопируй JSON в папку controlmap игровой директории Amethyst и выбери раскладку в настройках.'
     : 'Импортируй JSON в редакторе управления Zalith, затем выбери раскладку Mil ' + hand + '.';
