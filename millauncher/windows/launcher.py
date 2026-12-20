@@ -24,10 +24,35 @@ def last_world(folder):
             latest=max(latest,(int(world['LastPlayed']),str(world['LevelName'])))
         except Exception: continue
     return latest
+def glass_profile(library,version):
+    import requests
+    from concurrent.futures import ThreadPoolExecutor
+    source=(Path(sys._MEIPASS) if getattr(sys,'frozen',False) else Path(__file__).parent)/'glass'
+    profile=json.loads((source/(version+'.json')).read_text())
+    def fetch(lib):
+        group,name,number=lib['name'].split(':')
+        rel=group.replace('.','/')+'/'+name+'/'+number+'/'+name+'-'+number+'.jar'
+        target=library/'libraries'/rel
+        if target.exists() and hashlib.sha256(target.read_bytes()).hexdigest()==lib['sha256']: return
+        response=requests.get('https://maven.fabricmc.net/'+rel,timeout=45)
+        response.raise_for_status()
+        if hashlib.sha256(response.content).hexdigest()!=lib['sha256']: raise ValueError(name)
+        target.parent.mkdir(parents=True,exist_ok=True)
+        tmp=target.with_suffix('.download')
+        tmp.write_bytes(response.content)
+        tmp.replace(target)
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        list(pool.map(fetch,profile['libraries']))
+    file=library/'versions'/profile['id']/(profile['id']+'.json')
+    file.parent.mkdir(parents=True,exist_ok=True)
+    file.write_text(json.dumps(profile),'utf8')
+    mod=source/('modern.jar' if version=='26.2' else 'legacy.jar')
+    return profile['id'],str(mod)
+
 def install_menu(folder,version):
     import zipfile,shutil
     assets=Path(sys._MEIPASS) if getattr(sys,'frozen',False) else Path(__file__).parent
-    target=folder/'resourcepacks'/'MilVisuals-Space-v1.zip'
+    target=folder/'resourcepacks'/'MilVisuals-Space-v2.zip'
     if target.exists(): return
     target.parent.mkdir(exist_ok=True)
     tmp=target.with_suffix('.tmp')
@@ -42,6 +67,7 @@ def install_menu(folder,version):
     idx=next((i for i,line in enumerate(lines) if line.startswith('resourcePacks:')),len(lines))
     if idx==len(lines): lines.append('resourcePacks:["vanilla"]')
     packs=json.loads(lines[idx].split(':',1)[1])
+    packs=[p for p in packs if p!='file/MilVisuals-Space-v1.zip']
     if 'file/'+target.name not in packs: packs.append('file/'+target.name)
     lines[idx]='resourcePacks:'+json.dumps(packs,ensure_ascii=False,separators=(',',':'))
     temp=folder/'options.mil.tmp'
@@ -149,9 +175,11 @@ class Api:
                 mc.install.install_minecraft_version(v,library,callback=dict(setMax=maximum,setProgress=progress,setStatus=status))
                 if not jar.is_file(): raise FileNotFoundError(jar)
                 marker.touch()
+            self.state=dict(status='Подготовка Fabric',pct=None)
+            game_id,mod=glass_profile(library,v)
             install_menu(folder,v)
             self.state=dict(status='Запуск Minecraft',pct=None)
-            cmd=mc.command.get_minecraft_command(v,library,dict(gameDirectory=str(folder),username=data['name'],uuid=offline_id(data['name']),token='0',jvmArguments=['-Xmx%dG'%data['ram']]))
+            cmd=mc.command.get_minecraft_command(game_id,library,dict(gameDirectory=str(folder),username=data['name'],uuid=offline_id(data['name']),token='0',jvmArguments=['-Dfabric.addMods='+mod,'-Xmx%dG'%data['ram']]))
             with (ROOT/'game.log').open('w') as log:
                 process=subprocess.Popen(cmd,cwd=folder,stdout=log,stderr=log,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
                 self.state=dict(status='Игра запущена',pct=None)
