@@ -1,0 +1,23 @@
+main{overflow:hidden;background-size:cover,100% 95%;background-position:center,center -7vh}
+.hero header{font-size:1.2em;align-self:flex-start}
+.hero header small{font-size:.53em;letter-spacing:.33em;margin-top:.5em;font-weight:550}
+.hero header img{width:3em}
+.hero p{text-shadow:0 1px 7px black;max-width:55%}
+h1{font-weight:780;letter-spacing:-.025em}
+.word{font-size:2.1em;top:16%;right:14%}
+.orbit{position:absolute;top:11%;left:44%;width:66%;height:21%;border:1px solid #ffffff45;transform:rotate(-8deg);border-radius:50%;pointer-events:none;mask-image:linear-gradient(90deg,white,transparent 75%)}
+.orbit:before,.orbit:after{content:'';position:absolute;top:49%;left:-2px;width:4px;height:4px;border-radius:50%;background:white;box-shadow:0 0 8px white}
+.orbit:after{left:30%;top:4%}
+article{min-height:clamp(116px,10vw,195px);display:flex;justify-content:center;flex-direction:column;padding:1em 1.4em}
+article:first-child{padding-left:46%}
+article:first-child:before,article:last-child:before{content:'';position:absolute;background:url(cards.png) center top/auto 202% no-repeat;left:4%;width:37%;height:74%;border-radius:12px;box-shadow:inset 0 0 0 1px #ffffff24}
+article:last-child{background:linear-gradient(115deg,#15171ae8,#090a0ce8);padding-right:44%}
+article:last-child:before{background-position:center bottom;left:53%;width:48%;height:auto;aspect-ratio:2;mix-blend-mode:screen;box-shadow:none}
+article p{font-size:.84em;line-height:1.5}
+.line{gap:.55em;font-weight:750;font-size:1.12em}
+footer{padding:1.35em 1.65em}.active{font-weight:750}
+#play{border-radius:1em;box-shadow:0 0 22px #fff2;letter-spacing:-.03em}
+#who svg{background:#ffffff0e;padding:.4em;border-radius:10px;width:2.5em;height:2.5em}
+#statusText:after{display:block;content:'';background:#ffffff25;height:5px;border-radius:10px;margin-top:10px}
+@media(max-width:970px){article:first-child{padding-left:37%}article:first-child:before{width:29%;height:62%}article:last-child{padding-right:38%}article:last-child:before{left:61%;width:39%}.line{font-size:1em}footer{padding:1em}.hero p{max-width:65%}}
+@media(max-width:680px){main{background-size:cover,auto 430px;background-position:center,58% top}.orbit{display:none}.hero p{max-width:100%}article{min-height:98px}.line{font-size:.94em}footer{padding:10px}.word{font-size:1.65em}#who svg{display:none}}
