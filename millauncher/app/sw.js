@@ -1,3 +1,35 @@
-const cache='mil-1'
-self.oninstall=e=>e.waitUntil(caches.open(cache).then(c=>c.addAll(['./','icon.png','mark.svg','manifest.webmanifest',...['1.21.11','1.21.4','26.3'].flatMap(v=>['Mil-'+v+'.zip','Mil-'+v+'.mrpack']),...['Android','iOS'].flatMap(p=>[p+'-L.json',p+'-R.json'])])))
-self.onfetch=e=>{if(e.request.method==='GET')e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request)))}
+const cacheName = 'mil-2';
+const appFiles = [
+  './', './index.html', './icon.png', './mark.svg', './manifest.webmanifest',
+  ...['1.21.11', '1.21.4', '26.3'].flatMap(version =>
+    [`./Mil-${version}.zip`, `./Mil-${version}.mrpack`]),
+  ...['Android', 'iOS'].flatMap(platform =>
+    [`./${platform}-L.json`, `./${platform}-R.json`])
+];
+
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(cacheName).then(cache =>
+    cache.addAll(appFiles.map(url => new Request(url, { cache: 'reload' })))).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil(caches.delete('mil-1').then(() => self.clients.claim()));
+});
+
+self.addEventListener('fetch', event => {
+  const { request } = event;
+  if (request.method !== 'GET' || !request.url.startsWith(self.registration.scope)) return;
+
+  event.respondWith((async () => {
+    const cache = await caches.open(cacheName);
+    const saved = await cache.match(request, { ignoreSearch: true });
+    if (request.mode === 'navigate') {
+      try {
+        return await fetch(request);
+      } catch {
+        return saved || Response.error();
+      }
+    }
+    return saved || fetch(request);
+  })());
+});
