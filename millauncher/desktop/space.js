@@ -90,7 +90,7 @@ function render(t){
  }
 }
 requestAnimationFrame(render)
-const phrases=['Твой взгляд.','Твой стиль.','Запах дождя.','Качество в деталях.','Твои правила.','Твоя история.']
+const phrases=['Твой взгляд.','Твой горизонт.','Твои краски.','Твоя атмосфера.','Твоя история.']
 let phraseIndex=0
 const line=$('phrase')
 function fitLine(){

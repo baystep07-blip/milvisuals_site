@@ -74,3 +74,11 @@ article:last-child:before{mask-image:linear-gradient(90deg,transparent,#000 24%,
 .hero .shine{width:10em;background:linear-gradient(90deg,#fff1,#fff 16%,#ffffff55 47%,transparent);height:1px;position:relative}
 .shine:before{position:absolute;content:'✦';left:16%;top:50%;transform:translate(-50%,-50%);font-size:.85em;color:white}
 @media(max-width:740px){#phrase{width:100%}}
+.hero .word{display:inline-flex;align-items:baseline;transform:none;font-size:clamp(26px,2.9vw,55px);line-height:1.18;letter-spacing:-.06em;right:10%;top:17%;text-shadow:0 2px 16px #000b}
+.hero .word b{font-weight:850}
+.hero .word span{font-weight:350;letter-spacing:-.055em;color:#f3f3f3}
+.hero .word:after{content:none}
+.hero .word:before{content:'';background:url('../../assets/mark.svg') center/contain no-repeat;width:1.04em;height:1.04em;align-self:center;margin-right:.27em}
+.hero header{display:none}
+.hero:before{content:'MINECRAFT  /  JAVA EDITION';font-weight:650;font-size:.68em;color:#ccc;letter-spacing:.27em}
+@media(max-width:740px){.hero .word{font-size:1.5em;margin-bottom:18px}.hero:before{display:none}}
