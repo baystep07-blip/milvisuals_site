@@ -24,6 +24,41 @@ def last_world(folder):
             latest=max(latest,(int(world['LastPlayed']),str(world['LevelName'])))
         except Exception: continue
     return latest
+def install_menu(folder,version):
+    import zipfile,shutil
+    assets=Path(sys._MEIPASS) if getattr(sys,'frozen',False) else Path(__file__).parent
+    target=folder/'resourcepacks'/'MilVisuals-Space-v1.zip'
+    if target.exists(): return
+    target.parent.mkdir(exist_ok=True)
+    tmp=target.with_suffix('.tmp')
+    shutil.copyfile(assets/'menu.zip',tmp)
+    fmt={'1.21.4':46,'1.21.11':75,'26.2':88}[version]
+    meta={'description':'MilVisuals · Space','pack_format':fmt}
+    if fmt>=65: meta.update(min_format=[fmt,0],max_format=[fmt,255])
+    with zipfile.ZipFile(tmp,'a') as z:
+        z.writestr('pack.mcmeta',json.dumps(dict(pack=meta)))
+    options=folder/'options.txt'
+    lines=options.read_text('utf8').splitlines() if options.exists() else []
+    idx=next((i for i,line in enumerate(lines) if line.startswith('resourcePacks:')),len(lines))
+    if idx==len(lines): lines.append('resourcePacks:["vanilla"]')
+    packs=json.loads(lines[idx].split(':',1)[1])
+    if 'file/'+target.name not in packs: packs.append('file/'+target.name)
+    lines[idx]='resourcePacks:'+json.dumps(packs,ensure_ascii=False,separators=(',',':'))
+    temp=folder/'options.mil.tmp'
+    temp.write_text('\n'.join(lines)+'\n','utf8')
+    tmp.replace(target)
+    temp.replace(options)
+
+def shared_directory():
+    # Reuse a populated installation from v8, without moving its saves.
+    key=ROOT/'shared-version'
+    if key.exists():
+        current=key.read_text('utf8')
+        if current in VERSIONS: return ROOT/current
+    current=next((v for v in VERSIONS if (ROOT/v/'.installed').exists()),VERSIONS[0])
+    key.write_text(current,'utf8')
+    return ROOT/current
+
 class Api:
     def __init__(self):
         self.lock=threading.Lock()
@@ -45,22 +80,18 @@ class Api:
     def account(self,mode,name='',password=''):
         import win32crypt
         session=ROOT/'account.bin'
-        local=ROOT/'local'
+
         try:
-            if mode=='local':
-                local.touch()
-                return {'local':True}
             if mode in ('restore','logout'):
                 token=None
                 if session.exists():
                     try: token=win32crypt.CryptUnprotectData(session.read_bytes(),None,None,None,1)[1].decode()
                     except Exception: session.unlink(missing_ok=True)
                 if mode=='logout':
-                    local.unlink(missing_ok=True)
                     session.unlink(missing_ok=True)
                     if token: self._request('auth/logout',{},token)
                     return {}
-                if not token: return {'local':local.exists()}
+                if not token: return {}
                 code,data=self._request('me',token=token)
                 if code==200: return {'name':data['user']['name']}
                 if code==401: session.unlink(missing_ok=True)
@@ -69,10 +100,9 @@ class Api:
             code,data=self._request('auth/'+mode,dict(name=name,password=password))
             if code not in (200,201): return {'error':data.get('error','Не удалось войти')}
             session.write_bytes(win32crypt.CryptProtectData(data['token'].encode(),'MilVisuals',None,None,None,1))
-            local.unlink(missing_ok=True)
             return {'name':data['user']['name']}
         except Exception:
-            return {'error':'Не удалось подключить профиль. Проверь интернет или выбери локальный режим.'}
+            return {'error':'Не удалось подключить профиль. Проверь подключение к интернету.'}
     def profile(self):
         return read()
     def status(self):
@@ -88,11 +118,15 @@ class Api:
         finally: self.lock.release()
     def launch(self):
         if not self.lock.acquire(False): return False
-        self.state=dict(status='Подготовка игры',pct=None)
+        self.state=dict(status='Проверка аккаунта',pct=None)
         threading.Thread(target=self._run,daemon=True).start()
         return True
     def _run(self):
         try:
+            session=self.account('restore')
+            if not session.get('name'):
+                self.state=dict(status='Войдите в MilVisuals',pct=None,login=True,error=session.get('error'))
+                return
             data=read()
             v=data['version']
             if v not in VERSIONS: raise ValueError()
@@ -107,13 +141,17 @@ class Api:
                 if total>0: self.state=dict(status='Файлы игры',pct=min(100,round(100*n/total)))
             def status(s):
                 label='Установка Java' if 'java runtime' in s.lower() else 'Загрузка файлов'
-                self.state=dict(status=label,pct=None)
-            marker=folder/'.installed'
-            if not marker.exists() or data.get('repair'):
-                mc.install.install_minecraft_version(v,folder,callback=dict(setMax=maximum,setProgress=progress,setStatus=status))
+                if not s.startswith('Download ') or not total: self.state=dict(status=label,pct=None)
+            library=shared_directory()
+            marker=library/('.ready-'+v)
+            jar=library/'versions'/v/(v+'.jar')
+            if (not marker.exists() and not (library==folder and (folder/'.installed').exists())) or not jar.exists() or data.get('repair'):
+                mc.install.install_minecraft_version(v,library,callback=dict(setMax=maximum,setProgress=progress,setStatus=status))
+                if not jar.is_file(): raise FileNotFoundError(jar)
                 marker.touch()
+            install_menu(folder,v)
             self.state=dict(status='Запуск Minecraft',pct=None)
-            cmd=mc.command.get_minecraft_command(v,folder,dict(username=data['name'],uuid=offline_id(data['name']),token='0',jvmArguments=['-Xmx%dG'%data['ram']]))
+            cmd=mc.command.get_minecraft_command(v,library,dict(gameDirectory=str(folder),username=data['name'],uuid=offline_id(data['name']),token='0',jvmArguments=['-Xmx%dG'%data['ram']]))
             with (ROOT/'game.log').open('w') as log:
                 process=subprocess.Popen(cmd,cwd=folder,stdout=log,stderr=log,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
                 self.state=dict(status='Игра запущена',pct=None)

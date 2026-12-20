@@ -17,9 +17,9 @@ function modal(show){
  if(show)mode(false)
 }
 function accept(result){
- if(!result.name&&!result.local){modal(true);if(result.error)message.textContent=result.error;return}
+ if(!result.name){modal(true);if(result.error)message.textContent=result.error;return}
  authName=result.name||''
- identity.textContent=authName?'MilVisuals · '+authName:'Локальный режим'
+ identity.textContent=authName?'MilVisuals · '+authName:'Аккаунт MilVisuals'
  changeAccount.textContent=authName?'Выйти из аккаунта':'Войти или зарегистрироваться'
  if(authName){nick.value=authName;refresh()}
  authBox.reset();modal(false);tab(false)
@@ -29,17 +29,16 @@ async function connect(){
  mini.onclick=()=>api.minimize()
  quit.onclick=()=>api.close_app()
  modal(true)
- accept(await api.account('restore'))
+ const saved=await api.account('restore');if(!authName)accept(saved)
 }
 signUp.onclick=()=>mode(true);signIn.onclick=()=>mode(false)
-localMode.onclick=async()=>{if(api)accept(await api.account('local'));else accept({local:true})}
 changeAccount.onclick=async()=>{
- if(authName&&api){await api.account('logout');authName='';nick.value='';refresh()}
+ if(api)await api.account('logout');else localStorage.removeItem('milvisuals_auth_token');authName='';nick.value='';refresh()
  modal(true)
 }
 authBox.onsubmit=async e=>{
  e.preventDefault()
- submitLogin.disabled=localMode.disabled=signIn.disabled=signUp.disabled=true
+ submitLogin.disabled=signIn.disabled=signUp.disabled=true
  message.textContent='Подключение…'
  try{
  const action=registering?'register':'login'
@@ -55,9 +54,9 @@ authBox.onsubmit=async e=>{
  if(result.error)message.textContent=result.error
  else accept(result)
  }catch{message.textContent='Сервис временно недоступен'}
- finally{secret.value='';submitLogin.disabled=localMode.disabled=signIn.disabled=signUp.disabled=false}
+ finally{secret.value='';submitLogin.disabled=signIn.disabled=signUp.disabled=false}
 }
-if(location.search.includes('welcome'))modal(true)
+modal(true)
 const ctx=sky.getContext('2d')
 const stars=Array.from({length:370},()=>[Math.random()-.5,Math.random()-.5,Math.random(),Math.random()])
 let mx=0,my=0,x=0,y=0,prev=0

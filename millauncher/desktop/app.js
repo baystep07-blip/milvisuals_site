@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id)
-let api,busy=false
+let api,busy=false,handledLogin=false
 function closeMenu(){menu.hidden=true;pick.setAttribute('aria-expanded','false')}
 function tab(s){closeMenu();front.hidden=s;settings.hidden=!s;homeBtn.classList.toggle('active',!s);settingsBtn.classList.toggle('active',s)}
 homeBtn.onclick=()=>tab(false)
@@ -35,11 +35,12 @@ profile(JSON.parse(localStorage.spaceProfile||'{}'))
 play.onclick=async()=>{
  if(busy)return
  if(!api){statusText.textContent='Запуск доступен в приложении MilLauncher';return}
- if(await save())await api.launch()
+ if(await save()){busy=true;handledLogin=false;await api.launch()}
 }
 async function poll(){
  const s=await api.status()
- if(busy&&!s.busy)profile(await api.profile())
+ if(s.login&&welcome.hidden&&!handledLogin){handledLogin=true;authName='';accept({error:s.error||'Сессия истекла. Войдите снова.'})}
+ else if(busy&&!s.busy)profile(await api.profile())
  busy=s.busy
  for(const el of [play,pick,done,nick,ram,changeAccount])el.disabled=busy
  statusText.textContent=s.status+(s.pct==null?'':' · '+s.pct+'%')
