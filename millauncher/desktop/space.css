@@ -112,3 +112,25 @@ article:hover{border-color:#ffffff70}
 @keyframes liftIn{from{opacity:0;transform:translateY(12px)}}
 .still main:before,.still #welcome:before,.still .orbit,.still .orbit:before,.still .hero .word:before,.calm *:after,.calm *:before{animation:none!important}
 @media(max-height:660px){.effects{gap:9px}}
+aside{position:relative;isolation:isolate;overflow:hidden;--light:225 225 225;background:radial-gradient(ellipse 130% 52% at 0 4%,rgb(var(--light)/.105),transparent),linear-gradient(165deg,#101012,#070708 72%);border-color:rgb(var(--light)/.18)}
+.nebula aside{--light:159 146 255}
+aside header{border:0;margin:0 0 1.6em;padding-bottom:0;letter-spacing:-.04em}
+.rail{--step:3.65em;display:grid;position:relative;gap:6px;padding:5px;background:#03030664;border-radius:22px;border:1px solid #fff1;box-shadow:inset 0 2px 8px #0003}
+.rail i{pointer-events:none;position:absolute;inset:5px 5px auto;height:var(--step);border-radius:17px;background:radial-gradient(ellipse at 0 50%,rgb(var(--light)/.36),transparent 85%),linear-gradient(118deg,#ffffff17,#ffffff08);border:1px solid rgb(var(--light)/.36);box-shadow:0 5px 16px #0005,inset 0 1px #fff2,0 0 25px rgb(var(--light)/.1);transition:transform .44s cubic-bezier(.2,.83,.2,1.08)}
+.rail:has(#settingsBtn.active) i{transform:translateY(calc(var(--step) + 6px))}
+.rail i:before{content:'';position:absolute;left:-1px;top:29%;height:42%;width:3px;border-radius:12px;background:white;box-shadow:0 0 10px 2px rgb(var(--light))}
+.rail i:after{content:'✦';position:absolute;top:50%;right:9%;transform:translateY(-50%);font-size:.85em;color:#fff;text-shadow:0 0 10px rgb(var(--light))}
+aside .rail button,body aside .rail button.active{font-size:1em;margin:0;padding:0 1em;gap:.85em;height:var(--step);border:0;border-radius:17px;background:transparent;box-shadow:none;transition:color .26s,background .26s,transform .26s}
+.rail button.active:before{display:none}
+.rail button:not(.active):hover{background:#ffffff0c;color:white;transform:translateX(2px)}
+.rail button svg{width:1.4em;height:1.4em}
+.rail .active svg{filter:drop-shadow(0 0 6px rgb(var(--light)/.8))}
+.satellite{position:absolute;inset:auto 0 0;pointer-events:none;height:53%;overflow:hidden;background:radial-gradient(ellipse 90% 55% at 40% 90%,rgb(var(--light)/.26),transparent),url(space.png) 68% top/auto 180%;mask-image:linear-gradient(transparent,#000 52%);z-index:-1}
+.satellite div{position:absolute;width:148%;aspect-ratio:2;bottom:4%;left:-34%;background:url(cards.png) center bottom/100% 202%;mix-blend-mode:screen;animation:satelliteRise 12s ease-in-out infinite alternate}
+.nebula .satellite div{filter:sepia(.45) hue-rotate(208deg) saturate(2.7)}
+.satellite:before{content:'';position:absolute;inset:3% -20% 20% 40%;border:1px solid rgb(var(--light)/.35);border-radius:50%;transform:rotate(30deg)}
+.satellite:after{content:'✦';position:absolute;left:32%;top:44%;color:white;text-shadow:0 0 12px white;animation:breath 2s infinite alternate}
+@keyframes satelliteRise{to{transform:translateY(-8%) rotate(-6deg)}}
+.still .satellite *,.still .satellite:after{animation:none}
+@media(min-width:621px) and (max-width:1050px){aside{padding-inline:6px}.rail{--step:49px}.rail i:after{display:none}aside .rail button,body aside .rail button.active{padding:0}.satellite div{width:260%;left:-90%}}
+@media(max-width:620px){.satellite,.rail i:after{display:none}.rail{display:flex;--step:39px;padding:3px}.rail i{inset:3px auto auto 3px;width:var(--step)}.rail:has(#settingsBtn.active) i{transform:translateX(calc(var(--step) + 6px))}aside .rail button,body aside .rail button.active{width:var(--step);padding:0}aside header{margin:0 auto 0 0}}
