@@ -906,9 +906,9 @@ body:before{opacity:.07;background-size:88px 88px;mask-image:linear-gradient(tra
 
 /* Cosmic violet theme across the public site. */
 :root{--base:#080710;--card:#14111f;--line:#37304d;--white:#f9f7ff;--muted:#bbb4cc;--green:#b7a4ff;accent-color:#b7a4ff}
-body{background:linear-gradient(180deg,#070711e8,#090714f5 650px,#080710),url(assets/cosmic-sky.png) center top/100% auto no-repeat fixed,#080710}
-.home .cover{background:linear-gradient(90deg,#060711ee 0%,#090716c9 42%,#0b092438 100%),url(assets/cosmic-sky.png) center/cover no-repeat!important}
-.hero::before{background-image:url(assets/cosmic-sky.png)}
+body{background:linear-gradient(180deg,#070711e8,#090714f5 650px,#080710),url(assets/cosmic-sky.webp) center top/100% auto no-repeat fixed,#080710}
+.home .cover{background:linear-gradient(90deg,#060711ee 0%,#090716c9 42%,#0b092438 100%),url(assets/cosmic-sky.webp) center/cover no-repeat!important}
+.hero::before{background-image:url(assets/cosmic-sky.webp)}
 .hero::after{background:linear-gradient(90deg,#080710eb,#080710b5 40%,#08071024),linear-gradient(0deg,#080710,transparent 55%)}
 .button,.home .header,.home-footer,.home .module-intro{border-color:#a98fff38;background-color:#151220d9}
 .button:hover,.home .header nav a:hover{border-color:#aa95e5;background-color:#29213d}
@@ -917,3 +917,19 @@ body{background:linear-gradient(180deg,#070711e8,#090714f5 650px,#080710),url(as
 .home .module-intro{background:radial-gradient(ellipse at 76% 76%,#6b4e9d38,transparent 65%),#12101d}
 .home .profile-carousel .profile-ticker-card{background:linear-gradient(100deg,#201a31,#11101b)!important}
 @media(max-width:700px){body{background-size:auto 650px}.home .cover{background-position:60% center!important}}
+
+/* Violet surfaces and lightweight rendering. */
+body{background:linear-gradient(180deg,#080712d9 0%,#0d0a1a 720px,#080710 1300px),url(assets/cosmic-sky.webp) center top/100% auto no-repeat,#080710}
+.header,.home .header{background:#100e1beF;border-color:#76639c55;backdrop-filter:none}
+.home .cover{background:linear-gradient(90deg,#070711e8 0%,#0b0921b5 42%,#100b2b20 100%),url(assets/cosmic-sky.webp) center/cover no-repeat!important}
+.home .cover h1 span,.home .tag i,.home .release-tease-version{color:#d6c6ff!important}
+.home .cover-card,.home .highlights,.home #community,.home .catalog a,.home .module-layout,.home .module-intro,.home-footer,.news-card,.plan-card{background-color:#151122!important;border-color:#8e76c244!important}
+.home .cover-card,.home .highlights,.home .release-tease,.home-footer,.home .home-quickstart span{backdrop-filter:none}
+.home .tag,.home .home-quickstart span,.home .release-tease,.home .module-tabs button,.home .catalog a,.home .cover-card-feature{border-color:#937dc055;color:#d7c9f2}
+.home .cta .silver,.home .header>.silver,.home .module-tabs button[aria-selected=true],.home .module-tabs button.active{background:#d1c3ff;color:#161020;border-color:#d1c3ff}
+.home .cta a:not(.silver),.home .header nav a,.home .cover-card-link{color:#e5dbff}
+.home .cover-card-head,.home .module-intro-kicker,.home .module-browser-heading>span{color:#b5a4d7}
+.home .highlights svg,.home .footer-connect .telegram-button svg{color:#c5b5ff}
+.home .module-laptop::before{filter:none}
+.home .footer-connect .telegram-button{background:#251d37;border-color:#8973b35e;color:#eee8ff}
+@media(max-width:700px){body{background-size:auto 620px}.home .cover{background-position:62% center!important}.home .header nav{backdrop-filter:none}}
