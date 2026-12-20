@@ -1,0 +1,41 @@
+name: MilLauncher Android
+on:
+  workflow_dispatch:
+  push:
+    branches: [mil-android]
+    paths: ['millauncher/zalith/**', '.github/workflows/mil-android.yml']
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: millauncher
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ZalithLauncher/ZalithLauncher2
+          ref: a82ffd63b77cac3803132b953c574f49bc32d793
+          path: engine
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android
+      - run: cargo install cargo-ndk --version 4.1.2 --locked
+      - run: |
+          python3 millauncher/zalith/install.py engine
+          cd engine
+          export ANDROID_NDK_HOME=$(ls -d "$ANDROID_HOME"/ndk/* | sort -V | tail -1)
+          bash gradlew ZalithLauncher:assembleDebug -Darch=arm64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MilLauncher-arm64
+          path: engine/ZalithLauncher/build/outputs/apk/debug/*.apk
+          if-no-files-found: error

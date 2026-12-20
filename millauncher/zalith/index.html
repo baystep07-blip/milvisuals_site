@@ -1,0 +1,66 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name=theme-color content="#09090a"><meta name=apple-mobile-web-app-capable content=yes><title>MilLauncher</title><link rel=manifest href="manifest.webmanifest"><link rel=apple-touch-icon href="icon.png"><link rel=icon href="mark.svg">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{background:#09090a;color:#fcfcfc;font:15px -apple-system,BlinkMacSystemFont,Arial,sans-serif;margin:0}main{margin:auto;max-width:510px;padding:calc(13px + env(safe-area-inset-top)) 20px calc(30px + env(safe-area-inset-bottom))}
+header,.row,button,a{display:flex;align-items:center}header{font-size:20px;letter-spacing:-.8px;gap:6px;font-weight:750;margin-bottom:14px}header img{width:45px;margin-left:-7px}header span{color:#aaa;font-weight:400}button,a{cursor:pointer;text-decoration:none;font:inherit;font-weight:600;color:inherit;justify-content:center;border:1px solid #343438;background:#18181b;min-height:49px;border-radius:15px;gap:9px;padding:10px 12px}button:active,a:active{transform:scale(.98)}button:focus-visible,a:focus-visible{outline:2px solid white}header button{margin-left:auto;border-radius:50%;width:38px;min-height:38px;padding:0;font:600 17px Georgia}
+.hero{position:relative;border-radius:24px;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 78% 30%,#52535a,#1c1c20 45%,#101012 87%);height:clamp(178px,27vh,240px);border:1px solid #414145;padding:20px;display:flex;justify-content:flex-end;flex-direction:column}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2}.hero img{position:absolute;width:53%;right:-1%;top:0;transform:rotate(-12deg);filter:drop-shadow(0 0 15px #ffffff47);z-index:-1}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(35deg,#050506eb,transparent 68%);z-index:-1}
+small{font-size:10px;letter-spacing:2px;color:#ccc;text-transform:uppercase;font-weight:700}h1{margin:7px 0 3px;font-size:40px;letter-spacing:-1.8px}p{margin:8px 0;color:#b5b5bb;line-height:1.48;font-size:13px}.hero p{margin:0;color:#ddd}
+.row{justify-content:space-between;gap:8px}h2{font-size:17px;margin:22px 0 13px;letter-spacing:-.45px}
+select{background:#161618;border:1px solid #333;color:silver;font-size:13px;border-radius:12px;padding:7px}
+#versions button,.hands button{flex:1;font-size:15px;white-space:nowrap}button.on{background:#f0f0f1;color:#0e0e0f;border-color:white}
+.action{background:linear-gradient(110deg,#b9babf 0%,#fdfdfd 39%,#d0d1d5);color:#0c0c10;border-color:white;min-height:56px;font-size:16px;box-shadow:0 7px 29px #ffffff10}
+a,main>button{width:100%;margin:12px 0}a[hidden],button[hidden],section[hidden],div[hidden]{display:none}
+.action:after{content:'';width:7px;height:7px;border-top:2px solid;border-right:2px solid;transform:rotate(45deg)}.detail{display:block;color:#a6a6ac;text-align:center;font-size:12px;line-height:1.5}
+#controls{width:100%;justify-content:space-between;min-height:70px;text-align:left;margin:20px 0;padding:14px 16px;background:linear-gradient(115deg,#202023,#101012)}#controls b{font-size:15px}#controls span{font-size:12px;color:#aaa;display:block;margin-top:5px;font-weight:400}
+#controls svg{width:32px;margin-right:4px}#controls i{margin-left:auto;font:26px Arial;color:#bbb}
+#guide{border-top:1px solid #333;padding-bottom:12px}#guide p{font-size:14px}
+#layout{aspect-ratio:2.04;margin:16px 0;border:1px solid #444;border-radius:19px;background:radial-gradient(#2b2b2e 1px,transparent 1px) 0 0/12px 12px,#101012;position:relative}
+#layout b{position:absolute;width:10%;aspect-ratio:1;display:grid;place-items:center;background:#313137;border:1px solid #787880;border-radius:100%;transform:translate(-50%,-50%);font:600 11px Arial}#layout b:active{background:white;color:black}#layout .joy{width:19%;background:radial-gradient(circle,#ddd 30%,#353538 32%,#111 75%)}
+#layout:before{position:absolute;content:'+';top:44%;left:49%;color:#aaa}
+footer{text-align:center;color:#888;font-size:11px;line-height:1.5}#return{margin:8px 0;font-size:14px}#hint{color:#dfdfdf}#android{background:#f4f4f5;color:#111;font-size:15px;border:none}#android[hidden]{display:none}
+@media(min-width:740px) and (orientation:landscape){main{max-width:940px}#home{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}.hero{grid-row:1/6;height:100%;min-height:280px}.hero img{width:75%}#home[hidden]{display:none}#controlPage,#guide{max-width:540px;margin:auto}}
+</style>
+<main><header><img src=mark.svg alt=""><div>Mil<span>Launcher</span></div><button id=help aria-label="Справка">?</button></header><div style="color:#bbb;font-size:13px;text-align:center">Неофициальная модификация ZalithLauncher 2</div><a id=android href="MilLauncher.apk" download>Скачать MilLauncher для Android</a>
+<section id=home><div class=hero><canvas width=900 height=540></canvas><img src=mark.svg alt=""><small>Java Edition</small><h1>Fabric</h1><p id=build></p></div>
+<div class=row><h2>Версия игры</h2><select id=platform aria-label="Платформа"><option>Android</option><option value=iOS>iPhone</option></select></div>
+<div id=versions class=row><button>1.21.4</button><button>1.21.11</button><button>26.3</button></div>
+<div><a class=action id=install></a><span class=detail id=note></span></div>
+<button id=controls><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 8h12q5 0 7 13t-9 0h-8Q1 34 3 21T10 8Z"/><path d="M8 15h7m-3.5-3.5v7M22 13v2m3 1v2"/></svg><div><b>Сенсорное управление</b><span id=hand></span></div><i>›</i></button>
+<div><a id=launch></a></div></section>
+<section hidden id=controlPage><button id=return>← Назад</button><h2>Ведущая рука</h2><div class="row hands"><button id=right>Правая</button><button id=left>Левая</button></div><div id=layout></div><p>Джойстик отвечает за движение. Центр экрана свободен для поворота камеры. Кнопки бега и приседания работают как переключатели.</p><a id=map class=action></a><p id=mapnote></p></section>
+<p id=hint role=status></p><section hidden id=guide><h2>Как запустить игру</h2><p id=instructions></p><p>Нужна собственная лицензия Minecraft Java Edition. Вход выполняется в игровом лаунчере. MilLauncher не запрашивает пароль.</p><p>Для версий 1.21.4 и 1.21.11 потребуется Java 21. Для 26.3 нужна Java 25 и совместимый графический драйвер. Поддержка зависит от устройства и версии лаунчера.</p><p id=webtip>На iPhone открой страницу в Safari, нажми «Поделиться» и выбери «На экран Домой».</p></section>
+<footer>MilLauncher · Fabric Loader 0.20.1<br>Независимый проект. Не связан с Mojang или Microsoft.</footer></main>
+<script>window.Mil={open:()=>location.href='mil://open',send:n=>location.href='mil://send/'+n};
+const $=id=>document.getElementById(id),native=!!window.Mil,store=localStorage
+let version=store.version||'1.21.11',left=store.hand==='L'
+$('platform').value=native?'Android':store.platform||(/iPhone|iPad/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1?'iOS':'Android')
+$('platform').disabled=native;$('android').hidden=native;$('webtip').hidden=native
+function file(id,name,text){
+ let a=$(id);a.textContent=text;a.href=name;a.download=name;a.onclick=e=>{if(native){e.preventDefault();setTimeout(()=>Mil.send(name),40)}$('guide').hidden=false;$('hint').textContent='Дальнейшие шаги — в инструкции ниже.'}}
+function draw(){
+ let ios=$('platform').value==='iOS',hand=left?'L':'R'
+ $('android').hidden=native||ios; $('build').textContent=version+'   ·   Java '+(version==='26.3'?25:21)
+ for(let b of $('versions').children){b.classList.toggle('on',b.textContent===version);b.onclick=()=>{store.version=version=b.textContent;draw()}}
+ $('hand').textContent=(left?'Левая':'Правая')+' рука  ·  8 кнопок'
+ $('right').classList.toggle('on',!left);$('left').classList.toggle('on',left)
+ $('layout').replaceChildren()
+ for(let [x,y,s] of [[6,10,'×'],[92,10,'E'],[9,37,'Бег'],[24,73,'⇩'],[78,75,'Удар'],[89,51,'Блок'],[91,79,'↑'],[16,10,'T'],[12,69,'']]){
+ let b=document.createElement('b');b.style.left=(left?100-x:x)+'%';b.style.top=y+'%';b.textContent=s;if(!s)b.className='joy';$('layout').append(b)}
+ file('install','Mil-'+version+(ios?'.zip':'.mrpack'),native?'Установить Fabric':ios?'Скачать профиль Fabric':'Скачать сборку .mrpack')
+ file('map',(ios?'iOS':'Android')+'-'+hand+'.json',native?'Установить раскладку':'Скачать раскладку')
+ $('note').textContent=(ios?'Для Amethyst на iPhone':'Встроенный Zalith 2')+(version==='26.3'?' · Проверь поддержку Java 25':'')
+ $('instructions').textContent='Нажми «Установить Fabric» и подтверди импорт. Затем выбери аккаунт и установленный профиль в игровом меню. Для повторного запуска нажми «Играть · Аккаунты».'
+ $('mapnote').textContent=ios?'Помести JSON в папку controlmap Amethyst и выбери его в настройках управления.':'Выбери Mil '+hand+' в настройках управления Zalith после импорта JSON.'
+ let a=$('launch');a.textContent=ios?'Открыть Amethyst':native?'Играть · Аккаунты':'Получить Zalith 2';a.href=ios?'amethyst://':'https://github.com/ZalithLauncher/ZalithLauncher2/releases/latest';a.onclick=e=>{if(native){e.preventDefault();Mil.open()}else if(ios)$('guide').hidden=false}
+ $('hint').textContent=''
+}
+$('platform').onchange=()=>{store.platform=$('platform').value;draw()}
+for(let s of ['left','right'])$(s).onclick=()=>{left=s==='left';store.hand=left?'L':'R';draw()}
+function page(b){$('home').hidden=b;$('controlPage').hidden=!b;$('guide').hidden=true;$('hint').textContent='';scrollTo(0,0)}
+$('controls').onclick=()=>page(true);$('return').onclick=()=>page(false)
+$('help').onclick=()=>{$('guide').hidden=!$('guide').hidden;if(!$('guide').hidden)$('guide').scrollIntoView({behavior:'smooth'})}
+let c=document.querySelector('canvas').getContext('2d')
+for(let i=0;i<350;i++){c.fillStyle='rgba(255,255,255,'+Math.random()*.7+')';c.fillRect(Math.random()*900,Math.random()*540,2,2)}
+for(let j=0;j<4;j++){let h=315+j*60;for(let x=0;x<920;x+=14){let y=Math.round((h+55*Math.sin(x*.009+j*2)+20*Math.sin(x*.03)+Math.random()*20)/12)*12;c.fillStyle=['#606065','#46464a','#2d2d31','#171719'][j];c.fillRect(x,y,15,540);c.fillStyle='#ffffff27';c.fillRect(x,y,14,3)}}
+draw();if(!native&&'serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js')
+</script></html>
