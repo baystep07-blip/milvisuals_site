@@ -29,3 +29,27 @@ assets.mkdir(parents=True,exist_ok=True)
 shutil.copy(here/'index.html',assets)
 for f in ['mark.svg','Android-L.json','Android-R.json','Mil-1.21.4.mrpack','Mil-1.21.11.mrpack','Mil-26.3.mrpack']:
     shutil.copy(here.parent/'app'/f,assets)
+ui=main/'java/com/movtery/zalithlauncher/ui'
+edit(ui/'activities/SplashActivity.kt','val forward = Intent(this, MainActivity::class.java).apply {',
+    '''val offline = intent.getBooleanExtra("mil.offline", false)
+        val forward = Intent(this, MainActivity::class.java).apply {
+            putExtra("mil.offline", offline)''')
+activity=ui/'activities/MainActivity.kt'
+edit(activity,'override fun onNewIntent(intent: Intent) {','''private fun openMilAccount(request: Intent) {
+        if (!request.getBooleanExtra("mil.offline", false)) return
+        request.removeExtra("mil.offline")
+        screenBackStackModel.mainScreen.navigateTo(
+            screenKey = NormalNavKey.AccountManager(com.movtery.zalithlauncher.ui.screens.content.FirstLoginMenu.MIL_LOCAL)
+        )
+    }
+
+    override fun onNewIntent(intent: Intent) {''')
+edit(activity,'super.onNewIntent(intent)','super.onNewIntent(intent)\n        openMilAccount(intent)')
+edit(activity,'val isImporting = handleImportIfNeeded(intent)','''val isImporting = handleImportIfNeeded(intent)
+        if (savedInstanceState == null) openMilAccount(intent)''')
+accounts=ui/'screens/content/AccountManageScreen.kt'
+edit(accounts,'enum class FirstLoginMenu {','enum class FirstLoginMenu {\n    MIL_LOCAL,')
+edit(accounts,'FirstLoginMenu.NONE -> {}','''FirstLoginMenu.MIL_LOCAL -> {
+                actions.onIntent(AccountManageIntent.UpdateLocalLoginOp(LocalLoginOperation.Edit))
+            }
+            FirstLoginMenu.NONE -> {}''')

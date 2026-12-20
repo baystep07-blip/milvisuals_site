@@ -25,9 +25,10 @@ public final class MilHome extends Activity {
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri link = request.getUrl();
                 if (request.isForMainFrame() && "mil".equals(link.getScheme())) {
-                    if ("open".equals(link.getHost())) {
+                    if ("open".equals(link.getHost()) || "offline".equals(link.getHost())) {
                         startActivity(new Intent().setClassName(MilHome.this,
-                            "com.movtery.zalithlauncher.ui.activities.SplashActivity"));
+                            "com.movtery.zalithlauncher.ui.activities.SplashActivity")
+                            .putExtra("mil.offline", "offline".equals(link.getHost())));
                     } else if ("send".equals(link.getHost())) send(link.getLastPathSegment());
                 }
                 return true;

@@ -20,16 +20,16 @@ a,main>button{width:100%;margin:12px 0}a[hidden],button[hidden],section[hidden],
 footer{text-align:center;color:#888;font-size:11px;line-height:1.5}#return{margin:8px 0;font-size:14px}#hint{color:#dfdfdf}#android{background:#f4f4f5;color:#111;font-size:15px;border:none}#android[hidden]{display:none}
 @media(min-width:740px) and (orientation:landscape){main{max-width:940px}#home{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}.hero{grid-row:1/6;height:100%;min-height:280px}.hero img{width:75%}#home[hidden]{display:none}#controlPage,#guide{max-width:540px;margin:auto}}
 </style>
-<main><header><img src=mark.svg alt=""><div>Mil<span>Launcher</span></div><button id=help aria-label="Справка">?</button></header><div style="color:#bbb;font-size:13px;text-align:center">Неофициальная модификация ZalithLauncher 2</div><a id=android href="MilLauncher.apk" download>Скачать MilLauncher для Android</a>
+<main><header><img src=mark.svg alt=""><div>Mil<span>Launcher</span></div><button id=help aria-label="Справка">?</button></header><a id=android href="MilLauncher.apk" download>Скачать MilLauncher для Android</a>
 <section id=home><div class=hero><canvas width=900 height=540></canvas><img src=mark.svg alt=""><small>Java Edition</small><h1>Fabric</h1><p id=build></p></div>
 <div class=row><h2>Версия игры</h2><select id=platform aria-label="Платформа"><option>Android</option><option value=iOS>iPhone</option></select></div>
 <div id=versions class=row><button>1.21.4</button><button>1.21.11</button><button>26.3</button></div>
 <div><a class=action id=install></a><span class=detail id=note></span></div>
 <button id=controls><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 8h12q5 0 7 13t-9 0h-8Q1 34 3 21T10 8Z"/><path d="M8 15h7m-3.5-3.5v7M22 13v2m3 1v2"/></svg><div><b>Сенсорное управление</b><span id=hand></span></div><i>›</i></button>
-<div><a id=launch></a></div></section>
+<div style="display:flex;gap:10px"><a href="mil://offline" style="flex:1.45;font-size:14px">Офлайн-аккаунт</a><a id=launch style="flex:1">Играть</a></div></section>
 <section hidden id=controlPage><button id=return>← Назад</button><h2>Ведущая рука</h2><div class="row hands"><button id=right>Правая</button><button id=left>Левая</button></div><div id=layout></div><p>Джойстик отвечает за движение. Центр экрана свободен для поворота камеры. Кнопки бега и приседания работают как переключатели.</p><a id=map class=action></a><p id=mapnote></p></section>
 <p id=hint role=status></p><section hidden id=guide><h2>Как запустить игру</h2><p id=instructions></p><p>Нужна собственная лицензия Minecraft Java Edition. Вход выполняется в игровом лаунчере. MilLauncher не запрашивает пароль.</p><p>Для версий 1.21.4 и 1.21.11 потребуется Java 21. Для 26.3 нужна Java 25 и совместимый графический драйвер. Поддержка зависит от устройства и версии лаунчера.</p><p id=webtip>На iPhone открой страницу в Safari, нажми «Поделиться» и выбери «На экран Домой».</p></section>
-<footer>MilLauncher · Fabric Loader 0.20.1<br>Независимый проект. Не связан с Mojang или Microsoft.</footer></main>
+<footer><strong style="display:block;color:#eee;font-size:13px;margin:12px auto">Неофициальная модификация ZalithLauncher 2</strong>MilLauncher · Fabric Loader 0.20.1<br>Независимый проект. Не связан с Mojang или Microsoft.</footer></main>
 <script>window.Mil={open:()=>location.href='mil://open',send:n=>location.href='mil://send/'+n};
 const $=id=>document.getElementById(id),native=!!window.Mil,store=localStorage
 let version=store.version||'1.21.11',left=store.hand==='L'
@@ -48,10 +48,10 @@ function draw(){
  let b=document.createElement('b');b.style.left=(left?100-x:x)+'%';b.style.top=y+'%';b.textContent=s;if(!s)b.className='joy';$('layout').append(b)}
  file('install','Mil-'+version+(ios?'.zip':'.mrpack'),native?'Установить Fabric':ios?'Скачать профиль Fabric':'Скачать сборку .mrpack')
  file('map',(ios?'iOS':'Android')+'-'+hand+'.json',native?'Установить раскладку':'Скачать раскладку')
- $('note').textContent=(ios?'Для Amethyst на iPhone':'Встроенный Zalith 2')+(version==='26.3'?' · Проверь поддержку Java 25':'')
- $('instructions').textContent='Нажми «Установить Fabric» и подтверди импорт. Затем выбери аккаунт и установленный профиль в игровом меню. Для повторного запуска нажми «Играть · Аккаунты».'
+ $('note').textContent=(ios?'Для Amethyst на iPhone':'Для первого запуска нужен интернет')+(version==='26.3'?' · Проверь поддержку Java 25':'')
+ $('instructions').textContent='Нажми «Установить Fabric» и подтверди импорт. Для локальной игры нажми «Офлайн-аккаунт», введи ник и сохрани его. Затем выбери аккаунт и установленный профиль в игровом меню. Для повторного запуска нажми «Играть».'
  $('mapnote').textContent=ios?'Помести JSON в папку controlmap Amethyst и выбери его в настройках управления.':'Выбери Mil '+hand+' в настройках управления Zalith после импорта JSON.'
- let a=$('launch');a.textContent=ios?'Открыть Amethyst':native?'Играть · Аккаунты':'Получить Zalith 2';a.href=ios?'amethyst://':'https://github.com/ZalithLauncher/ZalithLauncher2/releases/latest';a.onclick=e=>{if(native){e.preventDefault();Mil.open()}else if(ios)$('guide').hidden=false}
+ let a=$('launch');a.textContent=ios?'Открыть Amethyst':native?'Играть':'Получить Zalith 2';a.href=ios?'amethyst://':'https://github.com/ZalithLauncher/ZalithLauncher2/releases/latest';a.onclick=e=>{if(native){e.preventDefault();Mil.open()}else if(ios)$('guide').hidden=false}
  $('hint').textContent=''
 }
 $('platform').onchange=()=>{store.platform=$('platform').value;draw()}
