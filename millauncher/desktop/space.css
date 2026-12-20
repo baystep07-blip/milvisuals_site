@@ -39,3 +39,27 @@ footer{grid-template-columns:1fr 1.45fr 1.35fr 1fr;padding:10px}
 .hero p{margin:.5em 0}
 section{gap:1em}
 }
+aside button{padding:.88em 1.05em;font-size:.94em;border-radius:14px;gap:.9em}
+aside button svg{width:1.28em;height:1.28em}
+aside header{font-size:1.04em}
+#play{font-size:1.13em;padding:.7em .45em;border-radius:15px}
+#pick{font-size:.9em;padding:.92em .84em;border-radius:13px}
+#who{font-size:.93em}
+#chrome button{width:30px;height:30px}
+#done,#folder,#changeAccount,#authBox button{font-size:.88em;padding:.62em .78em}
+footer{background:linear-gradient(116deg,#1b1c1ecf,#08090bec 50%,#151619cf);border-color:#ffffff28;padding:1.12em 1.5em;grid-template-columns:1.03fr 1.38fr 1.7fr 1.03fr}
+.hero h1{font-weight:800;letter-spacing:-.035em;line-height:1.06;margin:.46em 0 .48em;background:linear-gradient(175deg,#fff 30%,#ececec 55%,#949494 92%);background-clip:text;filter:drop-shadow(0 3px 12px #0008)}
+.hero p{font-size:1.06em;border-color:#fffa}
+.hero header{font-size:1.08em}
+.hero header small{letter-spacing:.3em}
+.hero header small:after{content:'';display:inline-block;vertical-align:middle;margin-left:1em;width:5em;height:1px;background:linear-gradient(90deg,#fff9,transparent)}
+.word{font-weight:700;letter-spacing:.035em}
+.word:after{position:absolute;top:22%;right:-23%;width:3.4em;height:.72em;border-bottom:1px solid #fffd;border-radius:50%;text-align:right;line-height:.2;transform:rotate(-12deg);filter:drop-shadow(0 0 4px #fff)}
+article{border-color:#ffffff30;border-radius:19px;min-height:clamp(106px,9.6vw,170px);background:linear-gradient(125deg,#232426bd,#090a0cdb)}
+article:first-child:before{border-radius:10px;box-shadow:inset 0 0 0 1px #ffffff30,0 5px 20px #0005}
+article:last-child:before{mask-image:linear-gradient(90deg,transparent,#000 24%,#000 90%,transparent)}
+.line{font-size:1.05em}
+#statusText{font-weight:600;letter-spacing:.01em}
+#statusText:has(+progress[hidden]):before{content:'';display:inline-block;background:#eee;width:6px;height:6px;border-radius:50%;margin-right:.65em;vertical-align:middle;box-shadow:0 0 9px #fff9}
+@media(max-width:970px){footer{padding:10px;gap:10px}aside button{padding:.88em .7em}#pick{font-size:12px;padding:.9em .6em}.word{right:16%}}
+@media(max-width:740px){footer{grid-template-columns:1fr 1.35fr}.word:after{display:none}.hero header{display:none}}
