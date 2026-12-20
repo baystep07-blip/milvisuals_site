@@ -63,3 +63,14 @@ article:last-child:before{mask-image:linear-gradient(90deg,transparent,#000 24%,
 #statusText:has(+progress[hidden]):before{content:'';display:inline-block;background:#eee;width:6px;height:6px;border-radius:50%;margin-right:.65em;vertical-align:middle;box-shadow:0 0 9px #fff9}
 @media(max-width:970px){footer{padding:10px;gap:10px}aside button{padding:.88em .7em}#pick{font-size:12px;padding:.9em .6em}.word{right:16%}}
 @media(max-width:740px){footer{grid-template-columns:1fr 1.35fr}.word:after{display:none}.hero header{display:none}}
+.hero h1{background:none;color:white;font-size:clamp(34px,4.45vw,84px);line-height:1.09;letter-spacing:-.047em;margin:.38em 0 .34em}
+.hero h1 span{display:block}
+#phrase{height:1.24em;white-space:nowrap;width:56%;color:transparent;background:linear-gradient(113deg,#aaa 2%,#fafafa 29%,#c5c5c5 52%,#fff 70%,#aaa);background-clip:text;background-size:170% 100%;transform-origin:left center;display:flex;align-items:center}
+#phrase.enter{animation:reveal .75s cubic-bezier(.2,.7,.2,1) both, glint 3.8s linear both}
+#phrase.exit{animation:leave .34s ease-in both}
+@keyframes reveal{from{opacity:0;filter:blur(8px);transform:translateY(11px)}to{opacity:1;filter:blur(0);transform:none}}
+@keyframes leave{to{opacity:0;filter:blur(6px);transform:translateY(-8px)}}
+@keyframes glint{from{background-position:0 0}to{background-position:100% 0}}
+.hero .shine{width:10em;background:linear-gradient(90deg,#fff1,#fff 16%,#ffffff55 47%,transparent);height:1px;position:relative}
+.shine:before{position:absolute;content:'✦';left:16%;top:50%;transform:translate(-50%,-50%);font-size:.85em;color:white}
+@media(max-width:740px){#phrase{width:100%}}

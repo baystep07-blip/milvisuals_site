@@ -90,3 +90,26 @@ function render(t){
  }
 }
 requestAnimationFrame(render)
+const phrases=['Твой взгляд.','Твой стиль.','Запах дождя.','Качество в деталях.','Твои правила.','Твоя история.']
+let phraseIndex=0
+const line=$('phrase')
+function fitLine(){
+ const size=parseFloat(getComputedStyle(line.parentElement).fontSize)
+ line.style.height=(size*1.24)+'px'
+ line.style.fontSize=size+'px'
+ if(line.scrollWidth>line.clientWidth&&line.clientWidth)line.style.fontSize=(size*line.clientWidth/line.scrollWidth*.98)+'px'
+}
+new ResizeObserver(fitLine).observe(line.parentElement)
+document.fonts.ready.then(fitLine)
+function setPhrase(i){
+ phraseIndex=i
+ line.textContent=phrases[i]
+ fitLine()
+ line.className='enter'
+}
+setInterval(()=>{
+ if(document.hidden||!welcome.hidden||front.hidden)return
+ if(calm.checked){if(phraseIndex)setPhrase(0);return}
+ line.className='exit'
+ setTimeout(()=>setPhrase((phraseIndex+1)%phrases.length),350)
+},4300)
