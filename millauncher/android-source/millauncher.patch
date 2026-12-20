@@ -1,0 +1,351 @@
+diff --git a/app_pojavlauncher/build.gradle b/app_pojavlauncher/build.gradle
+index ad49819..6b5b4b0 100644
+--- a/app_pojavlauncher/build.gradle
++++ b/app_pojavlauncher/build.gradle
+@@ -105,7 +105,7 @@ android {
+     }
+ 
+     defaultConfig {
+-        applicationId "org.angelauramc.amethyst"
++        applicationId "xyz.milvisuals.millauncher"
+         minSdkVersion 21
+         targetSdkVersion 34
+         versionCode 10000000
+@@ -126,12 +126,12 @@ android {
+             minifyEnabled false
+             shrinkResources false
+             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+-            signingConfig signingConfigs.customDebug
+-            resValue "string", "app_name", "Amethyst (Debug)"
+-            resValue "string", "app_short_name", "Amethyst (Debug)"
+-            resValue 'string', 'application_package', 'org.angelauramc.amethyst.debug'
+-            resValue 'string', 'storageProviderAuthorities', 'org.angelauramc.amethyst.scoped.gamefolder.debug'
+-            resValue 'string', 'shareProviderAuthority', 'org.angelauramc.amethyst.scoped.controlfolder.debug'
++            signingConfig signingConfigs.debug
++            resValue "string", "app_name", "MilLauncher Preview"
++            resValue "string", "app_short_name", "MilLauncher Preview"
++            resValue 'string', 'application_package', 'xyz.milvisuals.millauncher.debug'
++            resValue 'string', 'storageProviderAuthorities', 'xyz.milvisuals.millauncher.scoped.gamefolder.debug'
++            resValue 'string', 'shareProviderAuthority', 'xyz.milvisuals.millauncher.scoped.controlfolder.debug'
+         }
+         proguard {
+             initWith debug
+@@ -151,10 +151,10 @@ android {
+             // defaultConfig already set
+             // multiDexEnabled = true
+             // debuggable = true
+-            resValue "string", "app_name", "Amethyst"
+-            resValue "string", "app_short_name", "Amethyst"
+-            resValue 'string', 'storageProviderAuthorities', 'org.angelauramc.amethyst.scoped.gamefolder'
+-            resValue 'string', 'application_package', 'org.angelauramc.amethyst'
++            resValue "string", "app_name", "MilLauncher"
++            resValue "string", "app_short_name", "MilLauncher"
++            resValue 'string', 'storageProviderAuthorities', 'xyz.milvisuals.millauncher.scoped.gamefolder'
++            resValue 'string', 'application_package', 'xyz.milvisuals.millauncher'
+         }
+         gplay {
+             initWith release
+diff --git a/app_pojavlauncher/src/main/AndroidManifest.xml b/app_pojavlauncher/src/main/AndroidManifest.xml
+index 9af22d2..04233fa 100644
+--- a/app_pojavlauncher/src/main/AndroidManifest.xml
++++ b/app_pojavlauncher/src/main/AndroidManifest.xml
+@@ -28,8 +28,8 @@
+         android:allowNativeHeapPointerTagging="false"
+         android:appCategory="game"
+         android:hasFragileUserData="true"
+-        android:icon="@mipmap/ic_launcher"
+-        android:roundIcon="@mipmap/ic_launcher_round"
++        android:icon="@drawable/mil_launcher_icon"
++        android:roundIcon="@drawable/mil_launcher_icon"
+         android:isGame="true"
+         android:label="@string/app_name"
+         android:process=":launcher"
+diff --git a/app_pojavlauncher/src/main/res/drawable/mil_progress_panel.xml b/app_pojavlauncher/src/main/res/drawable/mil_progress_panel.xml
+new file mode 100644
+index 0000000..e310c46
+--- /dev/null
++++ b/app_pojavlauncher/src/main/res/drawable/mil_progress_panel.xml
+@@ -0,0 +1,6 @@
++<?xml version="1.0" encoding="utf-8"?>
++<shape xmlns:android="http://schemas.android.com/apk/res/android">
++    <gradient android:angle="270" android:startColor="#292929" android:endColor="#161616" />
++    <corners android:radius="20dp" />
++    <stroke android:width="1dp" android:color="#464646" />
++</shape>
+diff --git a/app_pojavlauncher/src/main/res/layout/view_progress.xml b/app_pojavlauncher/src/main/res/layout/view_progress.xml
+index 2e79482..f7b9f85 100644
+--- a/app_pojavlauncher/src/main/res/layout/view_progress.xml
++++ b/app_pojavlauncher/src/main/res/layout/view_progress.xml
+@@ -6,6 +6,8 @@
+     xmlns:tools="http://schemas.android.com/tools"
+     android:layout_width="match_parent"
+     android:layout_height="match_parent"
++    android:background="@drawable/mil_progress_panel"
++    android:padding="12dp"
+ 
+ 
+     >
+@@ -13,6 +15,7 @@
+ 
+     <ProgressBar
+         android:id="@+id/progress_generic_progressbar"
++        android:indeterminateTint="#EEEEEE"
+         android:layout_width="@dimen/_40sdp"
+         android:layout_height="@dimen/_30sdp"
+         app:layout_constraintBottom_toBottomOf="parent"
+@@ -23,6 +26,8 @@
+         android:layout_width="0dp"
+         android:layout_height="0dp"
+         android:gravity="center"
++        android:accessibilityLiveRegion="polite"
++        android:textStyle="bold"
+         android:textSize="@dimen/_12ssp"
+         android:textColor="@android:color/white"
+         android:paddingEnd="@dimen/_40sdp"
+diff --git a/app_pojavlauncher/src/main/res/values-cs/strings.xml b/app_pojavlauncher/src/main/res/values-cs/strings.xml
+index 58cea48..382c710 100644
+--- a/app_pojavlauncher/src/main/res/values-cs/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-cs/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">Amethyst</string>
++    <string name="app_name">MilLauncher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-de/strings.xml b/app_pojavlauncher/src/main/res/values-de/strings.xml
+index b009728..fdf0147 100644
+--- a/app_pojavlauncher/src/main/res/values-de/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-de/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">Amethyst</string>
++    <string name="app_name">MilLauncher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-fr/strings.xml b/app_pojavlauncher/src/main/res/values-fr/strings.xml
+index 3733aae..19dc85c 100644
+--- a/app_pojavlauncher/src/main/res/values-fr/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-fr/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">Amethyst</string>
++    <string name="app_name">MilLauncher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-hu/strings.xml b/app_pojavlauncher/src/main/res/values-hu/strings.xml
+index 4aa1dd0..069f8c9 100644
+--- a/app_pojavlauncher/src/main/res/values-hu/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-hu/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">Ametiszt</string>
++    <string name="app_name">MilLauncher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-in/strings.xml b/app_pojavlauncher/src/main/res/values-in/strings.xml
+index b5820df..539ccef 100644
+--- a/app_pojavlauncher/src/main/res/values-in/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-in/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">Amethyst</string>
++    <string name="app_name">MilLauncher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-it/strings.xml b/app_pojavlauncher/src/main/res/values-it/strings.xml
+index 0de787c..83e40f4 100644
+--- a/app_pojavlauncher/src/main/res/values-it/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-it/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">Amethyst</string>
++    <string name="app_name">MilLauncher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-iw/strings.xml b/app_pojavlauncher/src/main/res/values-iw/strings.xml
+index 30efa9d..d13b977 100644
+--- a/app_pojavlauncher/src/main/res/values-iw/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-iw/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">Amethyst</string>
++    <string name="app_name">MilLauncher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-ja/strings.xml b/app_pojavlauncher/src/main/res/values-ja/strings.xml
+index 94ebb19..2ce9566 100644
+--- a/app_pojavlauncher/src/main/res/values-ja/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-ja/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">Amethyst</string>
++    <string name="app_name">MilLauncher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-ko/strings.xml b/app_pojavlauncher/src/main/res/values-ko/strings.xml
+index 8b5fc75..d32b2c2 100644
+--- a/app_pojavlauncher/src/main/res/values-ko/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-ko/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">Amethyst</string>
++    <string name="app_name">MilLauncher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-lt/strings.xml b/app_pojavlauncher/src/main/res/values-lt/strings.xml
+index 4feacf4..7f8255a 100644
+--- a/app_pojavlauncher/src/main/res/values-lt/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-lt/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">Ametistas</string>
++    <string name="app_name">MilLauncher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-ms/strings.xml b/app_pojavlauncher/src/main/res/values-ms/strings.xml
+index 435f596..2d7bfb9 100644
+--- a/app_pojavlauncher/src/main/res/values-ms/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-ms/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">Amethyst</string>
++    <string name="app_name">MilLauncher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-pl/strings.xml b/app_pojavlauncher/src/main/res/values-pl/strings.xml
+index 4d5fef7..84f6a0a 100644
+--- a/app_pojavlauncher/src/main/res/values-pl/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-pl/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">Amethyst</string>
++    <string name="app_name">MilLauncher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-ru/strings.xml b/app_pojavlauncher/src/main/res/values-ru/strings.xml
+index 90e3823..5584254 100644
+--- a/app_pojavlauncher/src/main/res/values-ru/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-ru/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">Amethyst</string>
++    <string name="app_name">MilLauncher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-tr/strings.xml b/app_pojavlauncher/src/main/res/values-tr/strings.xml
+index ab7b707..d87daac 100644
+--- a/app_pojavlauncher/src/main/res/values-tr/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-tr/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">Amethyst</string>
++    <string name="app_name">MilLauncher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-uk/strings.xml b/app_pojavlauncher/src/main/res/values-uk/strings.xml
+index 133ae17..b695ae4 100644
+--- a/app_pojavlauncher/src/main/res/values-uk/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-uk/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">Amethyst</string>
++    <string name="app_name">MilLauncher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-vi/strings.xml b/app_pojavlauncher/src/main/res/values-vi/strings.xml
+index f367f2e..14b5749 100644
+--- a/app_pojavlauncher/src/main/res/values-vi/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-vi/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">Amethyst</string>
++    <string name="app_name">MilLauncher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-zh-rCN/strings.xml b/app_pojavlauncher/src/main/res/values-zh-rCN/strings.xml
+index 191ddea..47ff6dd 100644
+--- a/app_pojavlauncher/src/main/res/values-zh-rCN/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-zh-rCN/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">Amethyst</string>
++    <string name="app_name">MilLauncher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-zh-rTW/strings.xml b/app_pojavlauncher/src/main/res/values-zh-rTW/strings.xml
+index 97d3de0..aaef055 100644
+--- a/app_pojavlauncher/src/main/res/values-zh-rTW/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-zh-rTW/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">Amethyst</string>
++    <string name="app_name">MilLauncher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values/strings.xml b/app_pojavlauncher/src/main/res/values/strings.xml
+index e378211..40301b5 100644
+--- a/app_pojavlauncher/src/main/res/values/strings.xml
++++ b/app_pojavlauncher/src/main/res/values/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name" translatable="false">Amethyst</string>
++    <string name="app_name" translatable="false">MilLauncher</string>
+ 
+     <!-- Action bar part -->
+ 
