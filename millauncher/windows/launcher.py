@@ -52,7 +52,7 @@ def glass_profile(library,version):
 def install_menu(folder,version):
     import zipfile,shutil
     assets=Path(sys._MEIPASS) if getattr(sys,'frozen',False) else Path(__file__).parent
-    target=folder/'resourcepacks'/('MilVisuals-Space-v4.zip' if version=='26.2' else 'MilVisuals-Space-v2.zip')
+    target=folder/'resourcepacks'/('MilVisuals-Space-v5.zip' if version=='26.2' else 'MilVisuals-Space-v2.zip')
     if target.exists() and version!='26.2': return
     target.parent.mkdir(exist_ok=True)
     tmp=target.with_suffix('.tmp')
@@ -72,7 +72,7 @@ def install_menu(folder,version):
     idx=next((i for i,line in enumerate(lines) if line.startswith('resourcePacks:')),len(lines))
     if idx==len(lines): lines.append('resourcePacks:["vanilla"]')
     packs=json.loads(lines[idx].split(':',1)[1])
-    packs=[p for p in packs if p not in ('file/MilVisuals-Space-v1.zip','file/MilVisuals-Space-v2.zip','file/MilVisuals-Space-v3.zip')]
+    packs=[p for p in packs if p not in ('file/MilVisuals-Space-v1.zip','file/MilVisuals-Space-v2.zip','file/MilVisuals-Space-v3.zip','file/MilVisuals-Space-v4.zip')]
     if 'file/'+target.name not in packs: packs.append('file/'+target.name)
     lines[idx]='resourcePacks:'+json.dumps(packs,ensure_ascii=False,separators=(',',':'))
     temp=folder/'options.mil.tmp'
