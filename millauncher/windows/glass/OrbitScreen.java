@@ -20,12 +20,13 @@ public final class OrbitScreen extends Screen {
  private static final Map<String,Identifier> art=new HashMap<>();
  private final List<Integer> pins=new ArrayList<>();
  private final Path file=Path.of("milvisuals-favorites.txt");
+ private final double[] lit=new double[18];
  private final double[] glow=new double[6];
  private long frame=System.nanoTime(),changed=frame;
  private static Identifier id(String key){return Identifier.fromNamespaceAndPath("milspace","textures/"+key+".png");}
  public OrbitScreen(){
   super(Component.literal("MilVisuals"));
-  for(int i=0;i<18;i++) initial[i]=state(i,false);
+  for(int i=0;i<18;i++){initial[i]=state(i,false);lit[i]=initial[i]?1:0;}
   try{
    if(Files.exists(file))for(String line:Files.readAllLines(file)){
     int n=Integer.parseInt(line);
@@ -143,6 +144,10 @@ public final class OrbitScreen extends Screen {
   int alpha=(int)(255*t*t*(3-2*t));
   draw(g,"panel"+page,0,0,1152,640,alpha);
   long now=System.nanoTime();
+  for(int layer=0;layer<3;layer++){
+   double pulse=.26+.22*Math.sin((now-opened)*1e-9*(1.1+.43*layer)+layer*2);
+   draw(g,"stars"+layer,0,0,1152,640,(int)(pulse*alpha));
+  }
   double step=1-Math.exp(-(now-frame)/80000000.);
   frame=now;
   if(!search&&query.isEmpty())draw(g,"hint",466,28,206,28,alpha);
@@ -156,9 +161,12 @@ public final class OrbitScreen extends Screen {
    if(a==0)continue;
    double dx=(x-left())/scale()-l,dy=(y-top())/scale()-r;
    glow[i]+=((i==expanded||dx>=0&&dx<292&&dy>=0&&dy<119?1:0)-glow[i])*step;
-   draw(g,"tile"+k,l,r,292,119,a);
+   boolean enabled=state(k,false);
+   lit[k]+=((enabled?1:0)-lit[k])*step;
+   if(lit[k]<.995)draw(g,"tile"+k,l,r,292,119,a);
+   if(lit[k]>.005)draw(g,"tilelit"+k,l,r,292,119,(int)Math.round(a*lit[k]));
    if(glow[i]>.01)draw(g,"tilefocus",l,r,292,119,(int)(a*glow[i]));
-   draw(g,state(k,false)?"switch1":"switch0",l+234,r+20,40,22,a);
+   draw(g,enabled?"switch1":"switch0",l+234,r+20,40,22,a);
    if(i==expanded){
     draw(g,pins.contains(k)?"detail1":"detail0",l,r+127,292,118,a);
     int x0=left()+px(l),y0=top()+px(r+245);
