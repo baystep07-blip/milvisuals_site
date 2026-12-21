@@ -3,16 +3,137 @@ package mil.space;
 import static mil.space.Modules.*;
 import static mil.space.Ui.*;
 
+import java.util.*;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.*;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 
 public final class OrbitScreen extends Screen {
   private static int tab;
   private String selected;
   private final long opened = System.nanoTime();
-  private final float[] hover = new float[8];
+  private final float[] hover = new float[12];
+  private final float[] light = new float[31];
+  private long frame = System.nanoTime();
+  private boolean search;
+  private String query = "";
+  private static final Map<String, Identifier> art = new HashMap<>();
+  private static final List<String> names = new ArrayList<>();
+
+  static {
+    names.addAll(List.of(groups[0]));
+    names.addAll(List.of("Custom Hand", "3D Hands"));
+    names.addAll(List.of(groups[3]).subList(0, 6));
+    names.addAll(List.of(groups[2]));
+    names.addAll(List.of("Hotbar", "Aspect Ratio", "Kill Effect", "Hit Sounds", "Totem Sound"));
+    names.addAll(List.of(groups[5]));
+  }
+
+  private List<Integer> visible() {
+    var items = new ArrayList<Integer>();
+    for (int i = 0; i < names.size(); i++) {
+      String name = names.get(i);
+      if ((tab == 3 ? on("pin." + name) : (i < 12 ? 0 : i < 19 ? 1 : 2) == tab)
+          && name.toLowerCase(Locale.ROOT).contains(query)) items.add(i);
+    }
+    return items;
+  }
+
+  private void draw(GuiGraphicsExtractor g, String key, int x, int y, int w, int h, int alpha) {
+    var id =
+        art.computeIfAbsent(
+            key, k -> Identifier.fromNamespaceAndPath("milspace", "textures/" + k + ".png"));
+    g.blit(RenderPipelines.GUI_TEXTURED, id, x, y, 0, 0, w, h, w, h, (alpha << 24) | 0xffffff);
+  }
+
+  @Override
+  public boolean charTyped(CharacterEvent event) {
+    if (!search) return false;
+    String next = query + event.codepointAsString().toLowerCase(Locale.ROOT);
+    if (font.width(label(next)) < 130) query = next;
+    return true;
+  }
+
+  private void panel(GuiGraphicsExtractor g, int mx, int my) {
+    scale = Math.min(width / 1280f, height / 730f);
+    left = Math.round((width - 1152 * scale) / 2);
+    top = Math.round((height - 640 * scale) / 2);
+    float x = (mx - left) / scale, y = (my - top) / scale;
+    long now = System.nanoTime();
+    float step = 1 - (float) Math.exp((frame - now) / 85000000.);
+    frame = now;
+    int a = (int) (255 * Math.min(1, (now - opened) / 200000000.));
+    g.pose().pushMatrix();
+    g.pose().translate(left, top).scale(scale);
+    draw(g, "panel" + tab, 0, 0, 1152, 640, a);
+    for (int i = 0; i < 4; i++) {
+      int row = 112 + i * 72;
+      if (i != tab && x >= 12 && x < 184 && y >= row && y < row + 60)
+        draw(g, "tilefocus", 12, row, 172, 60, a);
+    }
+    for (int i = 0; i < 3; i++)
+      draw(g, "stars" + i, 0, 0, 1152, 640, (int) (a * (.24 + .18 * Math.sin(now * 1e-9 + i * 2))));
+    if (query.isEmpty() && !search) draw(g, "hint", 466, 28, 206, 28, a);
+    else {
+      g.pose().pushMatrix();
+      g.pose().scale(2);
+      text(g, query + (search ? "_" : ""), 233, 16, -1);
+      g.pose().popMatrix();
+    }
+    var items = visible();
+    if (items.isEmpty()) draw(g, "none", 452, 292, 280, 36, a);
+    for (int i = 0; i < items.size(); i++) {
+      int k = items.get(i), l = 224 + i % 3 * 304, r = 108 + i / 3 * 130;
+      boolean hit = x >= l && x < l + 292 && y >= r && y < r + 119;
+      boolean active = on(names.get(k));
+      hover[i] += ((hit ? 1 : 0) - hover[i]) * step;
+      light[k] += ((active ? 1 : 0) - light[k]) * step;
+      if (light[k] < .99) draw(g, "tile" + k, l, r, 292, 119, a);
+      if (light[k] > .01) draw(g, "tilelit" + k, l, r, 292, 119, (int) (light[k] * a));
+      if (hover[i] > .01) draw(g, "tilefocus", l, r, 292, 119, (int) (hover[i] * a));
+      draw(g, active ? "switch1" : "switch0", l + 234, r + 20, 40, 22, a);
+    }
+    draw(g, "tilefocus", 12, 421, 172, 54, a);
+    g.pose().scale(2);
+    text(g, "Редактор HUD", 16, 220, -1);
+    g.pose().popMatrix();
+  }
+
+  private boolean clickPanel(MouseButtonEvent e) {
+    double x = (e.x() - left) / scale, y = (e.y() - top) / scale;
+    search = x >= 412 && x <= 740 && y >= 19 && y <= 61;
+    if (search) return true;
+    if (x > 1080 && x <= 1152 && y >= 0 && y < 80) onClose();
+    if (x >= 12 && x < 184) {
+      if (y >= 421 && y < 475) edit = true;
+      if (y >= 112 && y < 400 && (y - 112) % 72 < 60) {
+        tab = (int) (y - 112) / 72;
+        query = "";
+      }
+    }
+    if (x >= 224
+        && x < 1124
+        && y >= 108
+        && y < 628
+        && (x - 224) % 304 < 292
+        && (y - 108) % 130 < 119) {
+      int i = (int) (y - 108) / 130 * 3 + (int) (x - 224) / 304;
+      var list = visible();
+      if (i < list.size()) {
+        String name = names.get(list.get(i));
+        if (e.button() == 1) selected = name;
+        else if (e.button() == 0) {
+          toggle(name);
+          if (name.equals("Enchant Color")) reload = true;
+        }
+      }
+    }
+    return true;
+  }
+
   private float scale;
   private int left, top;
   private boolean edit;
@@ -52,6 +173,10 @@ public final class OrbitScreen extends Screen {
       text(g, "Готово", width / 2 - 16, height - 17, -1);
       return;
     }
+    if (selected == null) {
+      panel(g, mx, my);
+      return;
+    }
     float t = Math.min(1, (System.nanoTime() - opened) / 220000000f);
     scale =
         Math.min(1.35f, Math.min((width - 10) / 430f, (height - 10) / 258f))
@@ -70,39 +195,26 @@ public final class OrbitScreen extends Screen {
     g.pose().pushMatrix();
     g.pose().translate(left, top).scale(scale);
     box(g, 0, 0, 430, 258, 12, 0xff424242);
-    box(g, 1, 1, 428, 256, 11, 0xfa101010);
+    box(g, 1, 1, 428, 256, 11, 0xfa131125);
     logo(g, 12, 11, 20);
     text(g, "MilVisuals", 38, 17, -1);
-    text(g, selected == null ? tabs[tab] : selected, 128, 17, -1);
-    text(g, selected == null ? "×" : "Назад", 388, 17, -1);
-    g.fill(114, 12, 115, 246, 0xff333333);
-    for (int i = 0; i < tabs.length; i++) {
-      int row = 45 + i * 27;
-      if (tab == i || x >= 8 && x < 108 && y >= row && y < row + 24)
-        box(g, 8, row, 99, 24, 6, tab == i ? -1 : 0xff262626);
-      text(g, tabs[i], 17, row + 8, tab == i ? 0xff111111 : 0xffcccccc);
-    }
-    box(g, 8, 224, 99, 24, 6, 0xff292929);
-    text(g, "Редактор HUD", 17, 232, -1);
-    if (selected == null) {
-      for (int i = 0; i < groups[tab].length; i++) {
-        String name = groups[tab][i];
-        int a = 126 + i % 2 * 147, b = 45 + i / 2 * 51;
-        boolean hit = x >= a && x < a + 141 && y >= b && y < b + 45;
-        hover[i] += ((hit ? 1 : 0) - hover[i]) * .23f;
-        box(g, a, b, 141, 45, 8, 0xff1c1c1c + (int) (hover[i] * 17) * 0x010101);
-        text(g, name, a + 9, b + 9, -1);
-        if (tab != 5) text(g, "Параметры  ›", a + 9, b + 26, 0xffaaaaaa);
-        boolean active = on(name);
-        box(g, a + 109, b + 8, 24, 12, 6, active ? -1 : 0xff474747);
-        box(g, a + (active ? 122 : 111), b + 10, 8, 8, 4, active ? 0xff121212 : -1);
-      }
-    } else {
-      Setting[] list = settings(selected);
+    text(g, selected, 128, 17, -1);
+    text(g, "Назад", 380, 17, -1);
+    String favorite =
+        on("pin." + selected)
+            ? "★ Избранное"
+            : names.stream().filter(n -> on("pin." + n)).count() >= 12
+                ? "Лимит 12"
+                : "☆ В избранное";
+    text(g, favorite, 12, 44, -1);
+    text(g, on(selected) ? "Включено" : "Выключено", 12, 70, -1);
+    g.fill(114, 12, 115, 246, 0xff403956);
+    {
+      Setting[] list = tabSettings();
       for (int i = 0; i < list.length; i++) {
         int row = 41 + i * 23;
         Setting s = list[i];
-        box(g, 126, row, 291, 21, 5, y >= row && y < row + 21 ? 0xff303030 : 0xff202020);
+        box(g, 126, row, 291, 21, 5, y >= row && y < row + 21 ? 0xff373353 : 0xff211e39);
         text(g, s.name(), 135, row + 6, 0xffcccccc);
         int v = s.read(owner(i));
         text(g, "‹    " + s.values()[v] + "    ›", 316, row + 6, -1);
@@ -126,35 +238,24 @@ public final class OrbitScreen extends Screen {
       }
       return true;
     }
+    if (selected == null) return clickPanel(e);
     double x = (e.x() - left) / scale, y = (e.y() - top) / scale;
-    if (x >= 378 && x < 424 && y >= 6 && y < 35) {
-      if (selected == null) onClose();
-      else selected = null;
+    if (x >= 367 && y < 34) {
+      selected = null;
       return true;
     }
-    if (x >= 8 && x < 108) {
-      if (y >= 224 && y < 248) {
-        edit = true;
-        return true;
-      }
-      if (y >= 45 && y < 45 + tabs.length * 27) {
-        tab = (int) (y - 45) / 27;
-        selected = null;
-      }
-    } else if (x >= 126 && x < 418) {
-      if (selected == null && y >= 45 && y < 249) {
-        int i = (int) (y - 45) / 51 * 2 + (int) (x - 126) / 147;
-        if (i < groups[tab].length && (x - 126) % 147 < 141 && (y - 45) % 51 < 45) {
-          String name = groups[tab][i];
-          if (tab != 5 && (e.button() == 1 || (y - 45) % 51 >= 23)) selected = name;
-          else {
-            toggle(name);
-            if (name.equals("Enchant Color")) reload = true;
-          }
-        }
-      } else if (selected != null && y >= 41) {
+    if (x >= 4 && x < 111 && y >= 36 && y < 59) {
+      if (on("pin." + selected) || names.stream().filter(n -> on("pin." + n)).count() < 12)
+        toggle("pin." + selected);
+    }
+    if (x >= 4 && x < 111 && y >= 61 && y < 86) {
+      toggle(selected);
+      if (selected.equals("Enchant Color")) reload = true;
+    }
+    if (x >= 126 && x < 418 && y >= 41) {
+      {
         int i = (int) (y - 41) / 23;
-        Setting[] list = settings(selected);
+        Setting[] list = tabSettings();
         if (i < list.length) {
           Setting s = list[i];
           int v =
@@ -195,11 +296,24 @@ public final class OrbitScreen extends Screen {
 
   @Override
   public boolean keyPressed(KeyEvent e) {
+    if (search) {
+      if (e.key() == 259 && !query.isEmpty())
+        query = query.substring(0, query.offsetByCodePoints(query.length(), -1));
+      if (e.key() == 256 || e.key() == 257) {
+        search = false;
+        if (e.key() == 256) query = "";
+      }
+      return true;
+    }
     if (e.key() == 256 && (edit || selected != null)) {
       if (edit) edit = false;
       else selected = null;
       return true;
     }
     return super.keyPressed(e);
+  }
+
+  private Setting[] tabSettings() {
+    return List.of(groups[5]).contains(selected) ? new Setting[0] : settings(selected);
   }
 }

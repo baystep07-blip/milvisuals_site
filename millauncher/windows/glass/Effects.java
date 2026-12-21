@@ -30,7 +30,8 @@ public final class Effects {
   };
   private static final float[][] motion = new float[2][5];
   private static final long[] previous = new long[2];
-  private static float angle, skyMix, weatherMix;
+  private static float angle, weatherMix;
+  static float skyMix;
   private static LivingEntity victim;
   private static int expires;
 

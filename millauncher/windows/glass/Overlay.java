@@ -21,6 +21,7 @@ public final class Overlay {
   private static final int[] xs = {18, 18, 980, 500, 980, 500}, ys = {20, 245, 25, 780, 650, 45};
   private static int last = -1;
   private static float health;
+  private static long lastFrame;
 
   static int hit(double x, double y) {
     for (int i = 5; i >= 0; i--) {
@@ -104,7 +105,7 @@ public final class Overlay {
       r[1] = (g.guiHeight() - r[3]) * get(id + ".y", ys[i], 1000) / 1000;
       g.pose().pushMatrix();
       g.pose().translate(r[0], r[1]).scale(scale);
-      box(g, 0, 0, w, h, 6, 0xe0121212);
+      matte(g, 0, 0, w, h, 193);
       if (i == 1 || i == 2 || rows == 0) text(g, id, 7, 6, -1);
       if (rows > 0)
         switch (i) {
@@ -159,7 +160,13 @@ public final class Overlay {
             text(g, fit(target.getName().getString(), 84), 33, 6, -1);
             text(g, Math.round(target.getHealth()) + " HP", 119, 6, -1);
             float ratio = Math.clamp(target.getHealth() / Math.max(1, target.getMaxHealth()), 0, 1);
-            health = last == target.getId() ? health + .16f * (ratio - health) : ratio;
+            health =
+                last == target.getId()
+                    ? health
+                        + (1 - (float) Math.exp((lastFrame - System.nanoTime()) / 130000000.))
+                            * (ratio - health)
+                    : ratio;
+            lastFrame = System.nanoTime();
             last = target.getId();
             g.fill(33, 20, 152, 23, 0xff494949);
             g.fill(33, 20, 33 + Math.round(119 * health), 23, -1);

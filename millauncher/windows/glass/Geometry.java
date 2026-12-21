@@ -80,6 +80,8 @@ public final class Geometry {
     var game = Minecraft.getInstance();
     var p = game.player;
     if (p == null) return;
+    if (game.level.dimension().equals(net.minecraft.world.level.Level.OVERWORLD))
+      Nebula.sky(stack, collector);
     if (on("Nebula") && choice("Nebula", "Туманность") == 0) Nebula.draw(stack, collector);
     boolean hat = on("China Hat") && !game.options.getCameraType().isFirstPerson();
     if (!hat && trail.isEmpty() && snow.isEmpty()) return;

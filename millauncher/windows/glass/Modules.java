@@ -41,6 +41,7 @@ public final class Modules {
 
   static {
     defaults.add("Watermark");
+    defaults.add("Hotbar");
     if (Files.exists(file))
       try (var in = Files.newInputStream(file)) {
         data.load(in);
@@ -126,9 +127,14 @@ public final class Modules {
             amount("Плавность")
           };
       case "3D Hands" -> new Setting[] {amount("Глубина"), amount("Свет")};
+      case "Hotbar" -> new Setting[] {amount("Матирование"), amount("Плавность")};
       case "Custom World" ->
           new Setting[] {
-            opt("Время", "День", "Закат", "Ночь", "Рассвет"), color, amount("Туман"), amount("Сила")
+            opt("Небо", "Космос", "Сияние", "Затмение", "Рассвет", "Оригинал"),
+            opt("Время", "День", "Закат", "Ночь", "Рассвет"),
+            color,
+            amount("Туман"),
+            amount("Сила")
           };
       case "Weather" ->
           new Setting[] {

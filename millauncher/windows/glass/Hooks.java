@@ -29,6 +29,42 @@ import org.spongepowered.asm.mixin.injection.callback.*;
 
 @Mixin(Hud.class)
 abstract class HudHook {
+  @Unique private float milSlot;
+  @Unique private long milFrame;
+
+  @Redirect(
+      method = "extractItemHotbar",
+      at =
+          @At(
+              value = "INVOKE",
+              target =
+                  "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V"))
+  private void milBar(
+      GuiGraphicsExtractor g,
+      com.mojang.blaze3d.pipeline.RenderPipeline pipe,
+      Identifier sprite,
+      int x,
+      int y,
+      int w,
+      int h) {
+    String path = sprite.getPath();
+    if (!on("Hotbar") || !path.startsWith("hud/hotbar") || path.contains("attack")) {
+      g.blitSprite(pipe, sprite, x, y, w, h);
+      return;
+    }
+    if (path.equals("hud/hotbar_selection")) {
+      long t = System.nanoTime();
+      float duration = strength("Hotbar", "Плавность") * 150000000;
+      milSlot =
+          duration == 0
+              ? x
+              : milSlot + (x - milSlot) * (1 - (float) Math.exp((milFrame - t) / duration));
+      milFrame = t;
+      Ui.box(g, Math.round(milSlot) + 1, y + 1, 22, 22, 5, 0x66c6cfff);
+      Ui.box(g, Math.round(milSlot) + 6, y + 20, 12, 2, 1, 0xfff0edff);
+    } else Ui.matte(g, x, y, w, h, (int) (114 + 120 * strength("Hotbar", "Матирование")));
+  }
+
   @Inject(method = "extractRenderState", at = @At("TAIL"))
   private void draw(GuiGraphicsExtractor g, DeltaTracker d, CallbackInfo ci) {
     var gui = Minecraft.getInstance().gui;

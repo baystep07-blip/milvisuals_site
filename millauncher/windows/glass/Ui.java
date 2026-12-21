@@ -6,10 +6,10 @@ import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.*;
 import net.minecraft.resources.Identifier;
 
-final class Ui {
+public final class Ui {
   static final Identifier LOGO = Identifier.fromNamespaceAndPath("milspace", "textures/logo.png");
   static final FontDescription FONT =
-      new FontDescription.Resource(Identifier.fromNamespaceAndPath("milspace", "onest"));
+      new FontDescription.Resource(Identifier.fromNamespaceAndPath("milspace", "manrope"));
 
   static Component label(String text) {
     return Component.literal(text).withStyle(s -> s.withFont(FONT));
@@ -23,7 +23,13 @@ final class Ui {
     g.blit(RenderPipelines.GUI_TEXTURED, LOGO, x, y, 0, 0, size, size, size, size, -1);
   }
 
-  static void box(GuiGraphicsExtractor g, int x, int y, int w, int h, int r, int c) {
+  public static void matte(GuiGraphicsExtractor g, int x, int y, int w, int h, int alpha) {
+    box(g, x, y, w, h, 6, 0x44afbadc);
+    box(g, x + 1, y + 1, w - 2, h - 2, 5, (alpha << 24) | 0x10101a);
+    g.fill(x + 6, y + 1, x + w - 6, y + 2, 0x22ffffff);
+  }
+
+  public static void box(GuiGraphicsExtractor g, int x, int y, int w, int h, int r, int c) {
     g.fill(x, y + r, x + w, y + h - r, c);
     for (int i = 0; i < r; i++) {
       int edge = (int) Math.round(r - Math.sqrt(r * r - Math.pow(r - i - .5, 2)));
