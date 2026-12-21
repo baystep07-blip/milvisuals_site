@@ -146,11 +146,11 @@ class Api:
         target.mkdir(parents=True,exist_ok=True)
         os.startfile(str(target))
         return True
-    def configure(self,name,version,ram):
+    def configure(self,name,version,ram,minimize_game=False):
         if not self.lock.acquire(False): return False
         try:
             if not re.fullmatch('[A-Za-z0-9_]{3,16}',name) or version not in VERSIONS or ram not in [2,3,4,6,8]: return False
-            save(dict(read(),name=name,version=version,ram=ram))
+            save(dict(read(),name=name,version=version,ram=ram,minimize_game=bool(minimize_game)))
             return True
         finally: self.lock.release()
     def launch(self):
@@ -195,6 +195,21 @@ class Api:
                 process=subprocess.Popen(cmd,cwd=folder,stdout=log,stderr=log,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
                 self.state=dict(status='Игра запущена',pct=None)
                 start=int(time.time()*1000)
+                if data.get('minimize_game'):
+                    try:
+                        import win32gui, win32process
+                        def collect(hwnd, found):
+                            if win32gui.IsWindowVisible(hwnd) and win32process.GetWindowThreadProcessId(hwnd)[1]==process.pid and win32gui.GetClassName(hwnd).startswith('GLFW'):
+                                found.append(hwnd)
+                        while process.poll() is None:
+                            found=[]
+                            win32gui.EnumWindows(collect, found)
+                            if found:
+                                window.minimize()
+                                break
+                            time.sleep(.4)
+                    except Exception:
+                        (ROOT/'window.log').write_text(traceback.format_exc(),'utf8')
                 code=process.wait()
             if code: raise RuntimeError('Minecraft exit '+str(code))
             stamp,world=last_world(folder)

@@ -134,3 +134,8 @@ aside .rail button,body aside .rail button.active{font-size:1em;margin:0;padding
 .still .satellite *,.still .satellite:after{animation:none}
 @media(min-width:621px) and (max-width:1050px){aside{padding-inline:6px}.rail{--step:49px}.rail i:after{display:none}aside .rail button,body aside .rail button.active{padding:0}.satellite div{width:260%;left:-90%}}
 @media(max-width:620px){.satellite,.rail i:after{display:none}.rail{display:flex;--step:39px;padding:3px}.rail i{inset:3px auto auto 3px;width:var(--step)}.rail:has(#settingsBtn.active) i{transform:translateX(calc(var(--step) + 6px))}aside .rail button,body aside .rail button.active{width:var(--step);padding:0}aside header{margin:0 auto 0 0}}
+
+#settings .autoHide{gap:12px;cursor:pointer;line-height:1.25;padding-block:6px;border-top:1px solid #ffffff18}
+#hideOnPlay{flex:none;transition:background .2s}
+#hideOnPlay:checked{background:linear-gradient(105deg,#88a8ff,#ba9ae9)}
+#hideOnPlay:focus-visible{outline:2px solid white;outline-offset:3px}

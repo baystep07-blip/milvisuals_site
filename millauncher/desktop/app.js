@@ -12,6 +12,7 @@ function refresh(){
  for(const b of menu.children)b.classList.toggle('selected',b.dataset.v===version.value)
 }
 function profile(d){
+ $('hideOnPlay').checked=!!d.minimize_game
  nick.value=d.name||'';version.value=d.version||'26.2';ram.value=d.ram||4
  if(d.last)last.textContent=(d.world||'Minecraft '+d.played)+' · '+new Date(d.last).toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'})
  refresh()
@@ -19,8 +20,8 @@ function profile(d){
 async function save(){
  const n=nick.value.trim()
  if(!/^[a-z0-9_]{3,16}$/i.test(n)){tab(true);info.textContent='Введи от 3 до 16 латинских букв, цифр или _';nick.focus();return false}
- if(api){if(!await api.configure(n,version.value,+ram.value))return false}
- else localStorage.spaceProfile=JSON.stringify({name:n,version:version.value,ram:ram.value})
+ if(api){if(!await api.configure(n,version.value,+ram.value,$('hideOnPlay').checked))return false}
+ else localStorage.spaceProfile=JSON.stringify({name:n,version:version.value,ram:ram.value,minimize_game:$('hideOnPlay').checked})
  refresh();tab(false);return true
 }
 done.onclick=save
@@ -42,7 +43,7 @@ async function poll(){
  if(s.login&&welcome.hidden&&!handledLogin){handledLogin=true;authName='';accept({error:s.error||'Сессия истекла. Войдите снова.'})}
  else if(busy&&!s.busy)profile(await api.profile())
  busy=s.busy
- for(const el of [play,pick,done,nick,ram,changeAccount])el.disabled=busy
+ for(const el of [play,pick,done,nick,ram,changeAccount,$('hideOnPlay')])el.disabled=busy
  statusText.textContent=s.status+(s.pct==null?'':' · '+s.pct+'%')
  bar.hidden=s.pct==null;bar.value=s.pct||0
  setTimeout(poll,350)
