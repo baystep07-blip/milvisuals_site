@@ -7,7 +7,7 @@ html body main :is(h1,h2,h3){letter-spacing:-.04em!important;text-wrap:balance}
 html body:not(.home) main h1,html .home main h2{background:none!important;color:white!important;-webkit-text-fill-color:white!important;text-shadow:none!important}
 html .home main h2{font-size:clamp(26px,3vw,40px)!important;line-height:1.15;margin-bottom:20px}
 html .home main h2:after{display:none}
-.home .intro{background:linear-gradient(90deg,#080a10 1%,#080a10c9 32%,transparent 72%),linear-gradient(transparent 72%,#090b11),url(/assets/cosmic-sky.webp) center 48%/cover;padding:clamp(60px,7vw,122px) 0}
+.home .intro{background:linear-gradient(90deg,#080a10 1%,#080a10c9 32%,transparent 72%),linear-gradient(transparent 72%,#090b11),url(/assets/cosmic-sky.webp) center 48%/cover no-repeat;padding:clamp(60px,7vw,122px) 0}
 .intro small,.devices small,.phone small{font-size:12px;letter-spacing:.16em;font-weight:600;color:#aebffc}
 html body.home .intro h1{font-size:clamp(36px,5.4vw,83px)!important;line-height:1.03;font-weight:660;margin:20px 0;letter-spacing:-.055em!important}
 .intro em{font-style:normal;color:#c6cbff}
@@ -41,7 +41,8 @@ html body.phone{margin:0;background:linear-gradient(#090b1133,#090b11 560px),url
 .phone .language-options{display:flex;gap:8px}
 @media(max-width:760px){
 .devices{flex-direction:column}
-.home .intro{padding:136px 0 30px;background:linear-gradient(0deg,#090b11 15%,#090b11bf 58%,transparent),url(/assets/cosmic-sky.webp) right top/auto 340px no-repeat}
+.home .intro{--sky-height:clamp(170px,50vw,300px);padding:var(--sky-height) 0 30px;background:#090b11;position:relative;isolation:isolate}
+.home .intro::before{content:"";position:absolute;inset:0 0 auto;height:calc(var(--sky-height) + 1px);z-index:-1;pointer-events:none;background:linear-gradient(180deg,transparent 40%,#090b11 99%),url(/assets/cosmic-sky.webp) center top/cover no-repeat}
 .intro p{max-width:36ch}
 .actions{gap:9px}
 .actions a{width:100%;box-sizing:border-box}
