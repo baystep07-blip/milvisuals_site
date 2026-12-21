@@ -59,7 +59,7 @@ def install_menu(folder,version):
     if version=='26.2':
         with zipfile.ZipFile(assets/'glass'/'modern.jar') as source,zipfile.ZipFile(tmp,'w',8) as out:
             for item in source.namelist():
-                if item.startswith('assets/milspace/textures/'):
+                if item.startswith('assets/milspace/'):
                     out.writestr(item,source.read(item))
     else: shutil.copyfile(assets/'menu.zip',tmp)
     fmt={'1.21.4':46,'1.21.11':75,'26.2':88}[version]
