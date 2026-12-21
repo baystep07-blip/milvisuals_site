@@ -7,7 +7,7 @@ def edit(path,old,new):
     text=path.read_text()
     assert old in text,old
     path.write_text(text.replace(old,new,1))
-for key,value in [('launcher_name','MilLauncher'),('launcher_app_name','MilLauncher'),('launcher_short_name','Mil'),('launcher_version_name','2.9.3-mil1'),('url_home','https://milvisuals.xyz/millauncher/')]:
+for key,value in [('launcher_name','MilLauncher'),('launcher_app_name','MilLauncher'),('launcher_short_name','Mil'),('launcher_version_name','2.9.3-mil2'),('url_home','https://milvisuals.xyz/millauncher/')]:
     p=app/'gradle.properties'
     p.write_text(re.sub('^'+key+'=.*$',key+'='+value,p.read_text(),flags=re.M))
 build=app/'build.gradle.kts'
@@ -53,3 +53,22 @@ edit(accounts,'FirstLoginMenu.NONE -> {}','''FirstLoginMenu.MIL_LOCAL -> {
                 actions.onIntent(AccountManageIntent.UpdateLocalLoginOp(LocalLoginOperation.Edit))
             }
             FirstLoginMenu.NONE -> {}''')
+
+for asset in ['cosmic-sky.webp','manrope.ttf','manrope-OFL.txt']:
+    shutil.copy(here/asset,assets)
+shutil.copy(here/'cosmic-sky.webp',main/'res/drawable-nodpi/mil_orbit.webp')
+for screen in ['EmptyLoadingScreen.kt','splash/WelcomeScreen.kt']:
+    edit(ui/'screens'/screen,'R.drawable.img_launcher','R.drawable.mil_icon')
+edit(ui/'screens/EmptyLoadingScreen.kt','        Column(','''        Image(
+            painter = painterResource(R.drawable.mil_orbit),
+            contentDescription = null,
+            contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+            modifier = Modifier.fillMaxSize()
+        )
+        Column(''')
+edit(ui/'screens/EmptyLoadingScreen.kt','Modifier.size(58.dp)','Modifier.size(84.dp)')
+settings=ui.parent/'setting/LauncherSettings.kt'
+edit(settings,'''if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) ColorThemeType.DYNAMIC
+        else ColorThemeType.EMBERMIRE''','ColorThemeType.CUSTOM')
+edit(settings,'Color.Blue.toArgb()','Color(0xFF9982FF).toArgb()')
+edit(settings,'DarkMode.FollowSystem','DarkMode.Enable')
