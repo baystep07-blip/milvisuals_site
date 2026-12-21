@@ -1,4 +1,4 @@
-name: Publish MilLauncher 2.9.3-mil1
+name: Publish MilLauncher 2.9.3-mil2
 on:
   push:
     branches: [main]
@@ -13,7 +13,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: 50635502876
+          run-id: 50722420122
           name: MilLauncher-arm64
           path: apk
       - env:
@@ -27,5 +27,9 @@ jobs:
           grep "name='xyz.milvisuals.milgame.v2.debug'" info.txt
           unzip -p MilLauncher-arm64.apk assets/mil/index.html > home.html
           grep -q 'mil://offline' home.html
+          grep -q 'Твой мир' home.html
+          unzip -tq MilLauncher-arm64.apk assets/mil/cosmic-sky.webp assets/mil/manrope.ttf
+          unzip -Z1 MilLauncher-arm64.apk > entries.txt
+          grep 'mil_icon.png' entries.txt
           sha256sum MilLauncher-arm64.apk > SHA256SUMS
-          gh release create mil-android-1 MilLauncher-arm64.apk SHA256SUMS --repo "$GITHUB_REPOSITORY" --target fbac7ae2f38fb70e20de05fddb483c6ace68f4d9 --prerelease --title 'MilLauncher · Android ARM64' --notes 'Неофициальная модификация ZalithLauncher 2.9.3. Офлайн-аккаунты. Вход Microsoft не настроен. Сборка для проверки на телефоне. Код и GPL-3.0 в millauncher/zalith.'
+          gh release create mil-android-2 MilLauncher-arm64.apk SHA256SUMS --repo "$GITHUB_REPOSITORY" --target 64615177c5777c0768ec441d229b6d6a8101f458 --prerelease --title 'MilLauncher · Android ARM64 · Orbit' --notes 'Неофициальная модификация ZalithLauncher 2.9.3. Офлайн-аккаунты. Вход Microsoft не настроен. Сборка для проверки на телефоне. Код и GPL-3.0 в millauncher/zalith.'
