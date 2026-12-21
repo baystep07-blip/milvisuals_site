@@ -1,0 +1,51 @@
+@font-face{font-family:Onest;src:url(/assets/onest.ttf) format("truetype");font-weight:100 900;font-display:swap}
+html body,body :is(h1,h2,h3,p,a,button,span,strong,input,select,textarea,small,summary){font-family:Onest,system-ui,sans-serif!important}
+html body,html body.home{background:#090b11;color:#f7f8fc;--panel:#10131c;--line:#292e3b;--muted:#b2b9ca;--card:#11141d}
+html body .header,html body.home .header{background:#090b11fa!important;border-color:#252936!important;box-shadow:none!important}
+body .header nav a{letter-spacing:0;font-weight:500}
+html body main :is(h1,h2,h3){letter-spacing:-.04em!important;text-wrap:balance}
+html body:not(.home) main h1,html .home main h2{background:none!important;color:white!important;-webkit-text-fill-color:white!important;text-shadow:none!important}
+html .home main h2{font-size:clamp(26px,3vw,40px)!important;line-height:1.15;margin-bottom:20px}
+html .home main h2:after{display:none}
+.home .intro{background:linear-gradient(90deg,#080a10 1%,#080a10c9 32%,transparent 72%),linear-gradient(transparent 72%,#090b11),url(/assets/cosmic-sky.webp) center 48%/cover;padding:clamp(60px,7vw,122px) 0}
+.intro small,.devices small,.phone small{font-size:12px;letter-spacing:.16em;font-weight:600;color:#aebffc}
+html body.home .intro h1{font-size:clamp(36px,5.4vw,83px)!important;line-height:1.03;font-weight:660;margin:20px 0;letter-spacing:-.055em!important}
+.intro em{font-style:normal;color:#c6cbff}
+.intro p,.devices p,.phone p,.phone li{color:#c1c7d6;font-size:16px;line-height:1.6;margin:0 0 22px;max-width:49ch}
+.intro p{font-size:clamp(16px,1.4vw,20px);max-width:min(46ch,48%)}
+.actions,.devices,.switch{display:flex;gap:14px}
+.actions{flex-wrap:wrap;margin-top:30px}
+a.go,a.sub,.phone button{display:inline-flex;align-items:center;justify-content:center;padding:0 22px;min-height:50px;border:1px solid #ffffff38;border-radius:13px;background:#151823;color:white;font-size:15px;font-weight:600;cursor:pointer;text-decoration:none;transition:.2s}
+a.go,.phone button[aria-pressed=true]{background:#f3f5ff;color:#10121b}
+a.go:after,.devices a:after{content:" ↗";margin-left:12px}
+a.go:hover,a.sub:hover,.phone button:hover{background:#c7ceff;color:#10121b}
+.devices article,.phone section{flex:1;background:linear-gradient(125deg,#171b28,#101219);border:1px solid #ffffff17;border-radius:22px;padding:clamp(21px,3vw,42px);display:flex;flex-direction:column}
+html .home .devices h2,.phone h2{font-size:29px!important;margin:12px 0}
+.devices a,.phone section a:not(.go){color:#bbcbff;font-weight:550;margin-top:auto}
+.devices a:hover,.phone section a:hover{text-decoration:underline}
+.home :is(#products,#modules,#visuals,#plans,#community){margin-block:70px}
+html body.home :is(.catalog>a,.module-browser,.plan,.feature-card),html body:not(.home) main article{background:#11141d!important;border-color:#292e3b!important;box-shadow:none!important}
+html body.phone{margin:0;background:linear-gradient(#090b1133,#090b11 560px),url(/assets/cosmic-sky.webp) center top/auto 560px no-repeat,#090b11;min-height:100vh}
+.phone main,.phone .language-picker{width:min(610px,90%);margin:auto;padding:28px 0}
+.phone .back{display:flex;gap:10px;align-items:center;color:white;text-decoration:none;font-weight:600}
+.phone h1{font-size:clamp(34px,6vw,54px);margin:55px 0 22px}
+.phone .switch{gap:8px;margin-bottom:12px}
+.phone .switch button{flex:1;padding:0}
+.phone section[hidden]{display:none}
+.phone ol{padding-left:22px;margin:26px 0 8px}
+.phone li{margin-bottom:12px}
+.phone details{padding:18px 0;border-bottom:1px solid #282b35}
+.phone summary{cursor:pointer}
+.phone details p{margin:12px 0 0}
+.phone .language-label,.phone .language-options button span{display:none}
+.phone .language-options{display:flex;gap:8px}
+@media(max-width:760px){
+.devices{flex-direction:column}
+.home .intro{padding:136px 0 30px;background:linear-gradient(0deg,#090b11 15%,#090b11bf 58%,transparent),url(/assets/cosmic-sky.webp) right top/auto 340px no-repeat}
+.intro p{max-width:36ch}
+.actions{gap:9px}
+.actions a{width:100%;box-sizing:border-box}
+.home :is(#products,#modules,#visuals,#plans,#community){margin-block:42px}
+}
+html body.home main#main>section{order:0!important;scroll-margin-top:110px}
+html body.home #download article{order:0!important}

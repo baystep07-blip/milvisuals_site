@@ -20,7 +20,7 @@
       if (event.key === "Escape") setOpen(false);
     });
     document.addEventListener("click", event => {
-      if (window.matchMedia("(max-width: 780px)").matches && !header.contains(event.target)) setOpen(false);
+      if (!header.contains(event.target)) setOpen(false);
     });
   });
 })();
