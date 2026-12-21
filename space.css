@@ -1,0 +1,31 @@
+:root{--sky:#8bdfff;--rose:#ffabdd;--iris:#bba5ff;--line:#373054;--base:#06060b;--card:#111025;--muted:#c9c4df;--spectrum:linear-gradient(110deg,#88e3ff,#b6a2ff 48%,#ffaddf);--panel:linear-gradient(125deg,#1d1a38,#101021 68%,#1a1024)}
+html body{background:radial-gradient(ellipse 82% 660px at 100% 0,#29154a,transparent),linear-gradient(#080812,#050509);color:white}
+body.home{background:radial-gradient(ellipse 75% 650px at 0 38%,#101936,transparent),radial-gradient(ellipse 65% 900px at 95% 76%,#251031,transparent),#050509}
+::selection{background:#61459f;color:white}
+body .header,body.home .header{background:#070710fa;border-color:#352951;backdrop-filter:none}
+.brand .orbit-name{display:inline-flex;align-items:center;gap:5px;color:white!important;white-space:nowrap}
+.orbit-name b,.home .cover h1 span,body:not(.home) main h1,.home .release-tease-version,.plan-price,.home .section-head h2,.home .module-intro h2{background:var(--spectrum)!important;background-clip:text!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important;width:fit-content;padding-right:.06em}
+.header nav,.home .header nav[data-mobile-open=true],body .header nav[data-mobile-open=true]{background:#111024!important;border-color:#39315a!important;backdrop-filter:none!important}
+body .header nav a:is(:hover,[aria-current=page],.active),body .module-tabs button[aria-selected=true],.profile-modes button.active,.support-nav.active{background:linear-gradient(120deg,#263860,#432859)!important;color:white!important;border-color:#8873cc!important}
+body.home .cover{background:linear-gradient(90deg,#04040af5,transparent 76%),linear-gradient(0deg,#050509,transparent 22%),url(assets/cosmic-sky.webp) 56% center/cover!important;padding:clamp(46px,6vw,96px) 0 80px}
+.home .cover-inner{grid-template-columns:100%;gap:52px}
+.home .cover-copy{max-width:660px}
+.home .cover h1{line-height:1.04;letter-spacing:-.065em}
+.home .cover .tag,.module-kicker,.home .module-intro-kicker,.plan-kicker,.home .cover-card-head,.news-dates,.detail-number,.release-eyebrow{color:var(--sky)!important}
+.home .cover-copy>p,.home .module-intro-copy p,.home .highlights small,.home .cover-card-feature small{color:var(--muted)}
+.home .cover-card{display:grid;grid-template-columns:repeat(4,1fr);max-width:none;width:100%;gap:14px;padding:18px 24px;backdrop-filter:none}
+.home .cover-card-head,.home .cover-card-link{grid-column:1/-1;padding:0}
+.home .cover-card-feature{padding:10px 0;gap:10px;border:0}
+.home .cover-card-feature>span:first-child,.home .release-tease-mark,.home .highlights>div:nth-child(even) svg,.plan-info-link,.home .module-intro-copy>a{color:var(--rose)!important}
+.home .highlights svg,.footer a:hover,.home .catalog a svg,.home .cover-card-link,.module-copy a{color:var(--sky)!important}
+body :is(.cover-card,.release-tease,.catalog a,.highlights,#community,.module-browser,.module-layout,.module-intro,.module-aside,.plan-card,.news-card,.detail-card,.detail-note,.detail-callout,.faq-group,details,.guide-steps li,.profile-panel,.profile-card,.auth-panel,.media-card,.support-main,.support-sidebar,.support-hero,.quiet-panel,.release-bottom,.home-footer,dialog),.home .profile-carousel .profile-ticker-card{background:var(--panel)!important;border-color:#7863ae66!important;border-radius:20px;box-shadow:inset 0 1px #ffffff09!important}
+body .plan-featured,.home .module-intro{background:radial-gradient(ellipse at 90% 0,#523061,transparent 62%),linear-gradient(120deg,#182949,#170e27)!important;border-color:#a586fa!important}
+body :is(input:not([type=checkbox],[type=radio],[type=range]),textarea,select,.module-tabs,.home-quickstart span,.button,.cta a,.support-button,.menu-toggle,.profile-modes,.avatar-picker){background:#100f21!important;border-color:#504676!important;color:#ebe7ff!important}
+body :is(.silver,.button.primary,.support-button.primary,.profile-save,button[type=submit],.cover-copy a[href="/millauncher/"],.cta a.silver){background:var(--spectrum)!important;color:#0a0815!important;border-color:transparent!important;box-shadow:0 5px 24px #9073ff26!important}
+body :is(button,a):focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+body :is(.button,.silver,.cta a,.catalog a,.support-button):hover{border-color:var(--sky)!important;filter:brightness(1.12)}
+@media(max-width:980px){.home .cover-card{grid-template-columns:repeat(2,1fr)}.brand .orbit-name{font-size:14px}.header .brand{gap:4px}}
+@media(max-width:700px){body.home .cover{background:linear-gradient(180deg,#08071422,#06060bd9 310px,#050509 520px),url(assets/cosmic-sky.webp) 60% top/auto 440px no-repeat,#050509!important;padding-top:70px}.home .cover-inner{gap:24px}.home .cover h1{font-size:clamp(42px,12vw,72px);text-shadow:none}.home .cover-card{padding:16px;gap:8px}.home .cover-card-feature{display:flex;flex-wrap:wrap;font-size:13px}.home .cover-card-feature>span{display:none}.home .cover-card-feature b{font-size:14px}.home .cover-card-feature small{font-size:11px}.header .orbit-name{display:grid;gap:0;line-height:1.05}.header .orbit-name b{font-size:11px;letter-spacing:.1em;text-transform:uppercase}}
+.header::after,.footer::before{background:linear-gradient(90deg,transparent,#83dfff88,#ba98ff88,#ffa9df88,transparent)}
+.cover-copy [aria-hidden=true],.cover-card-feature>span,.release-tease-mark,.cover-card-link span{font-family:Arial,sans-serif!important}
+@media(max-width:700px){.home .cover .tag{text-shadow:0 1px 5px black}.home .cover-copy>a,.home .cover-copy>div>a{font-size:13px!important}}

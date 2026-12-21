@@ -1,0 +1,6 @@
+html body{background:radial-gradient(ellipse at 90% 0,#322259,transparent 55%),#070710;color:#faf9ff}
+body .hero,body .art{background:linear-gradient(100deg,#070719ca,#13102355),url(/assets/cosmic-sky.webp) center/cover;border-color:#675587}
+body .hero canvas,body .hero>img{display:none}
+body :is(.action,button.on,#launch,.tabs .active,a[href*="arm64.apk"]){background:linear-gradient(110deg,#91e3ff,#bfaaff,#ffb2df)!important;color:#100a1f!important}
+body :is(button,select,#controls,.tabs,.spec,details){background:#19162e;border-color:#50416e;color:#efebff}
+body h2,body .brand span,body header span{color:#c6b5ff}
