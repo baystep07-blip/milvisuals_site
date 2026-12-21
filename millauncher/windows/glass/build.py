@@ -16,7 +16,7 @@ for modern in [False,True]:
                 for f in (root/'art').glob('*.png'):
                     if f.name.startswith('b') and f.name[1].isdigit() and int(f.name[1])>2:continue
                     z.write(f,'assets/milspace/textures/'+f.name)
-                    if f.name.startswith(('b','panel','switch','tile','pin','empty')):
+                    if f.name.startswith(('b','panel','switch','tile','pin','empty','detail','hint','none')):
                         z.writestr('assets/milspace/textures/'+f.name+'.mcmeta','{"texture":{"blur":true,"clamp":true}}')
             z.writestr('fabric.mod.json',json.dumps(dict(schemaVersion=1,id='milspace',version='2.0.0',name='MilVisuals Glass',environment='client',mixins=['milspace.json'])))
             z.writestr('milspace.json',json.dumps(dict(required=True,package='mil.space.mixin',compatibilityLevel='JAVA_17',client=['Glass','Keys'] if modern else ['Glass'],injectors={'defaultRequire':1})))
