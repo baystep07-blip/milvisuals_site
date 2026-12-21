@@ -137,8 +137,14 @@ class Api:
         return read()
     def status(self):
         return dict(self.state,busy=self.lock.locked())
-    def folder(self):
-        os.startfile(str(ROOT))
+    def folder(self,place='root',version=None):
+        if place not in ('root','screenshots','saves'): return False
+        v=version or read().get('version') or VERSIONS[0]
+        if v not in VERSIONS: return False
+        target=ROOT if place=='root' else ROOT/v/place
+        target.mkdir(parents=True,exist_ok=True)
+        os.startfile(str(target))
+        return True
     def configure(self,name,version,ram):
         if not self.lock.acquire(False): return False
         try:
@@ -200,7 +206,7 @@ class Api:
 if __name__=='__main__':
     import webview
     api=Api()
-    window=webview.create_window('MilLauncher',str(Path(sys._MEIPASS)/'millauncher/desktop/index.html' if getattr(sys,'frozen',False) else Path(__file__).resolve().parents[1]/'desktop/index.html'),js_api=api,width=1120,height=680,frameless=True,easy_drag=False,min_size=(790,510),background_color='#090909')
+    window=webview.create_window('MilLauncher',str(Path(sys._MEIPASS)/'millauncher/desktop/index.html' if getattr(sys,'frozen',False) else Path(__file__).resolve().parents[1]/'desktop/index.html'),js_api=api,width=1120,height=680,frameless=True,easy_drag=False,min_size=(790,510),background_color='#070810')
     def round_frame():
         from System import Action
         from System.Drawing import Region

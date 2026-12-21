@@ -133,3 +133,45 @@ for(const card of document.querySelectorAll('article')){
  })
  card.addEventListener('pointerleave',()=>card.style.transform='')
 }
+// Wait for the native session and first complete frame before revealing the UI.
+async function startDesktop(){
+ const splash=$('boot')
+ const sky=new Image()
+ sky.src='space.png'
+ const assets=Promise.allSettled([sky.decode(),document.fonts.ready,...Array.from(document.images,img=>img.decode())])
+ async function openPlace(place){
+  try{if(!await api.folder(place,version.value))throw Error()}catch{info.textContent='Не удалось открыть папку'}
+ }
+ const slow=setTimeout(()=>$('bootText').textContent='Проверяем вход в MilVisuals…',1800)
+ try{
+  api=window.pywebview.api
+  $('places').hidden=false
+  folder.onclick=()=>openPlace('root')
+  $('worlds').onclick=()=>openPlace('saves')
+  $('shots').onclick=()=>openPlace('screenshots')
+  await Promise.all([api.profile().then(profile),assets])
+  poll()
+  await connect()
+ }catch{
+  modal(true)
+  message.textContent='Не удалось восстановить профиль. Войдите снова.'
+ }finally{
+  clearTimeout(slow)
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   splash.classList.add('out')
+   setTimeout(()=>splash.remove(),350)
+  }))
+ }
+}
+if(window.pywebview?.api?.profile)startDesktop()
+else window.addEventListener('pywebviewready',startDesktop,{once:true})
+if(!window.pywebview&&!['localhost','127.0.0.1'].includes(location.hostname)&&location.protocol.startsWith('http'))$('boot').remove()
+setTimeout(()=>{
+ if(!api && $('boot')){
+  $('bootText').textContent='Нет связи с лаунчером'
+  const retry=document.createElement('button')
+  retry.textContent='Повторить'
+  retry.onclick=()=>location.reload()
+  $('bootText').append(retry)
+ }
+},15000)

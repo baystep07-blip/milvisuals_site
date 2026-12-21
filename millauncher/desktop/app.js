@@ -47,9 +47,4 @@ async function poll(){
  bar.hidden=s.pct==null;bar.value=s.pct||0
  setTimeout(poll,350)
 }
-window.addEventListener('pywebviewready',async()=>{
- api=window.pywebview.api
- folder.hidden=false;folder.onclick=()=>api.folder()
- profile(await api.profile());poll();connect()
-})
 fetch('https://piston-meta.mojang.com/mc/game/version_manifest_v2.json').then(r=>r.json()).then(d=>{news.textContent='Последний релиз Minecraft Java · '+d.latest.release}).catch(()=>{})
