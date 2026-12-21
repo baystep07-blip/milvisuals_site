@@ -29,7 +29,16 @@ public final class Menu {
             else if(!key.equals("title.credits")&&!key.isEmpty()&&!key.contains("copyright")) tools.add(item);
         }
         if(!buttons.keySet().containsAll(Arrays.asList(keys)))return;
-        if(!mapped){CanvasMenu.layout(screen,buttons,tools);return;}
+        if(!mapped){
+            CanvasMenu.layout(screen,buttons,tools);
+            for(Object item:items){
+                if(widget.isInstance(item) && item!=buttons.get(keys[0]) && item!=buttons.get(keys[1]) && item!=buttons.get(keys[3])){
+                    widget.getField("visible").setBoolean(item,false);
+                    widget.getField("active").setBoolean(item,false);
+                }
+            }
+            return;
+        }
         int half=Math.min(142,Math.max(106,width/4)),gap=6;
         int h=Math.min(27,Math.max(18,(height-126)/3));
         int left=width/2-half-gap/2;

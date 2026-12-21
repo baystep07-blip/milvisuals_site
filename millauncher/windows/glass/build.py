@@ -10,6 +10,8 @@ for modern in [False,True]:
         with zipfile.ZipFile(root/('modern.jar' if modern else 'legacy.jar'),'w',8) as z:
             for p in Path(tmp).rglob('*.class'):z.write(p,p.relative_to(tmp))
             if modern:
-                for f in (root/'art').glob('*.png'):z.write(f,'assets/milspace/textures/'+f.name)
+                for f in (root/'art').glob('*.png'):
+                    if f.name.startswith('b') and f.name[1].isdigit() and int(f.name[1])>2:continue
+                    z.write(f,'assets/milspace/textures/'+f.name)
             z.writestr('fabric.mod.json',json.dumps(dict(schemaVersion=1,id='milspace',version='2.0.0',name='MilVisuals Glass',environment='client',mixins=['milspace.json'])))
             z.writestr('milspace.json',json.dumps(dict(required=True,package='mil.space.mixin',compatibilityLevel='JAVA_17',client=['Glass'],injectors={'defaultRequire':1})))
