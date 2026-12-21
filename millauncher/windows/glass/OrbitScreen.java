@@ -21,6 +21,7 @@ public final class OrbitScreen extends Screen {
  private final List<Integer> pins=new ArrayList<>();
  private final Path file=Path.of("milvisuals-favorites.txt");
  private final double[] lit=new double[18];
+ private final double[] tabLight=new double[4];
  private final double[] glow=new double[6];
  private long frame=System.nanoTime(),changed=frame;
  private static Identifier id(String key){return Identifier.fromNamespaceAndPath("milspace","textures/"+key+".png");}
@@ -96,7 +97,7 @@ public final class OrbitScreen extends Screen {
   search=x>=412&&x<=740&&y>=19&&y<=61;
   if(search)return true;
   if(x>1080&&y<80&&y>=0&&x<=1152){onClose();return true;}
-  for(int i=0;i<4;i++)if(x>=0&&x<196&&y>=112+i*72&&y<172+i*72){
+  for(int i=0;i<4;i++)if(x>=12&&x<184&&y>=112+i*72&&y<172+i*72){
    page=i;query="";refresh();return true;
   }
   for(int n=0;n<6;n++){
@@ -150,6 +151,12 @@ public final class OrbitScreen extends Screen {
   }
   double step=1-Math.exp(-(now-frame)/80000000.);
   frame=now;
+  double tabX=(x-left())/scale(),tabY=(y-top())/scale();
+  for(int i=0;i<4;i++){
+   boolean over=i!=page&&tabX>=12&&tabX<184&&tabY>=112+72*i&&tabY<172+72*i;
+   tabLight[i]+=((over?1:0)-tabLight[i])*step;
+   if(tabLight[i]>.02)draw(g,"tilefocus",12,112+72*i,172,60,(int)(alpha*.74*tabLight[i]));
+  }
   if(!search&&query.isEmpty())draw(g,"hint",466,28,206,28,alpha);
   else g.text(client.font,query+(search?"_":""),left()+px(466),top()+px(40)-4,0xffffffff,false);
   if(item(0)<0)draw(g,query.isEmpty()?"empty":"none",452,292,query.isEmpty()?500:280,36,alpha);
