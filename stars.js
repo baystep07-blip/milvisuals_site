@@ -53,36 +53,3 @@ if (snowLayer) {
   }
   snowLayer.append(snowFragment);
 }
-
-const musicPanel = document.querySelector('.audio-only-player');
-if (musicPanel) {
-  const tracks = [{"id":"6MtUSSf9h4s2lKkkkXdu5J","title":"ДИНАСТИЯ","artist":"VILLIAN, madk1d"},{"id":"7dTk8nSbpuzQZin017phnY","title":"КИС Ю","artist":"NEXTIME, Даник"},{"id":"2O9gTMtQz4mSnn0z58o5x5","title":"ЗНАК","artist":"Toxi$, Дора"}];
-  const screen = musicPanel.querySelector('[data-music-screen]');
-  const stop = musicPanel.querySelector('[data-music-stop]');
-  const buttons = [...musicPanel.querySelectorAll('[data-music-index]')];
-  function selectTrack(index) {
-    const track = tracks[index];
-    if (!track) return;
-    const frame = document.createElement('iframe');
-    frame.title = track.title + ' — ' + track.artist + ' · аудио';
-    frame.src = 'https://open.spotify.com/embed/track/' + track.id + '?utm_source=generator&theme=0';
-    frame.width = '100%';
-    frame.height = '80';
-    frame.setAttribute('frameborder', '0');
-    frame.allow = 'autoplay; clipboard-write; encrypted-media; picture-in-picture';
-    screen.replaceChildren(frame);
-    buttons.forEach((button, position) => button.setAttribute('aria-pressed', String(position === index)));
-    stop.disabled = false;
-    stop.textContent = 'Выключить';
-  }
-  buttons.forEach((button, index) => button.addEventListener('click', () => selectTrack(index)));
-  stop.addEventListener('click', () => {
-    screen.replaceChildren();
-    const message = document.createElement('span');
-    message.className = 'audio-stopped';
-    message.textContent = 'Музыка выключена. Выбери трек, чтобы включить.';
-    screen.append(message);
-    buttons.forEach(button => button.setAttribute('aria-pressed', 'false'));
-    stop.disabled = true;
-  });
-}

@@ -224,7 +224,7 @@ fieldset{border:1px solid var(--line);border-radius:12px;min-width:0}
 }
 
 
-/* Restrained winter details and a real, click-to-load music player. */
+/* Winter details and moving skies. */
 .festive-mark{position:relative;display:inline-flex;flex-shrink:0;width:38px;height:38px}
 .santa-hat{position:absolute;width:44px;height:34px;left:2px;top:-18px;transform:rotate(-13deg);pointer-events:none;filter:drop-shadow(0 2px 3px #0005)}
 .home .bar{border-bottom-color:#ffffff30}
@@ -242,38 +242,11 @@ fieldset{border:1px solid var(--line);border-radius:12px;min-width:0}
 .sky-meteor-second{left:61%;top:32%;animation-delay:8s;animation-duration:24s}
 @keyframes meteorPass{0%,83%,100%{opacity:0;transform:translate3d(0,0,0) rotate(-28deg)}85%{opacity:.75}92%{opacity:0;transform:translate3d(-340px,175px,0) rotate(-28deg)}}
 .home[data-scene=dusk] .sky-meteor{display:none}
-.winter-player{position:absolute;z-index:2;right:7%;top:clamp(238px,28svh,335px);width:320px;padding:17px;border:1px solid #ffffff29;border-radius:20px;background:#0b0d17bc;backdrop-filter:blur(14px);box-shadow:0 14px 45px #0002}
-.music-heading{display:grid;gap:5px;margin-bottom:13px}
-.music-edition{color:#c7c9d3;font-size:9px;letter-spacing:.16em}
-.music-heading>strong{font:520 15px/1.5 Unbounded,Onest,sans-serif;letter-spacing:-.04em}
-.music-heading>button{justify-self:start;border:0;background:transparent;color:#d2d3db;font:inherit;font-size:11px;padding:5px 0}
-.music-screen{width:100%;height:200px;overflow:hidden;border-radius:12px;background:radial-gradient(ellipse at 65% 15%,#42465755,transparent 70%),#10121a}
-.music-screen iframe{display:block;width:100%;height:200px;border:0}
-.music-start{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;height:100%;border:1px solid #ffffff13;border-radius:12px;background:transparent;color:#fff;font-size:13px}
-.music-start small{color:#b6b8c6;font-size:10px}
-.music-play-icon{display:grid;place-items:center;width:48px;height:48px;border:1px solid #ffffff40;border-radius:50%;padding-left:3px}
-.music-start:hover{background:#ffffff08}
-.music-tracks{display:grid;gap:3px;margin-top:12px}
-.music-tracks button{width:100%;display:flex;align-items:center;text-align:left;gap:10px;border:0;border-radius:9px;background:transparent;color:#fff;padding:9px 8px}
-.music-tracks button:hover,.music-tracks [aria-pressed=true]{background:#ffffff12}
-.track-number{font-size:10px;color:#9396a7;font-variant-numeric:tabular-nums}
-.music-tracks strong{display:block;font-size:12px;font-weight:550}.music-tracks small{display:block;font-size:9px;color:#b8bac7;margin-top:2px}
-.track-play{margin-left:auto;color:#d6d7df;font-size:18px}
-.music-external{display:block;text-align:right;font-size:10px;color:#b4b7c4;margin-top:10px}
-@media(min-width:761px) and (max-width:1100px){.winter-player{right:5%;width:290px}.home .lead{max-width:58%}.home .lead h1{font-size:7vw}}
-@media(max-width:760px){.festive-mark{width:31px;height:31px}.santa-hat{width:37px;height:29px;top:-14px}.winter-player{top:192px;right:5%;width:min(320px,90%);padding:14px}.home .landing{padding-top:600px}.music-heading>strong{font-size:14px}}
+
+.brand .santa-hat{width:54px;height:48px;top:-24px;left:-3px;object-fit:contain}
+@media(max-width:760px){
+ .home .bar{padding-top:27px}
+ .brand .santa-hat{width:44px;height:39px;top:-20px;left:-2px}
+ .home .landing{padding-top:270px}
+}
 @media(prefers-reduced-motion:reduce){.winter-snow i,.sky-scene,.ink svg,.sky-meteor{animation:none}.winter-snow{display:none}.sky-scene{transform:none}}
-
-/* Audio-only layout; compact height never exposes music-video content. */
-.audio-only-player .music-screen{height:80px;margin-top:14px;background:#15161b;border-radius:12px}
-.audio-only-player .music-screen iframe{height:80px;min-height:80px;display:block}
-.audio-only-player .music-tracks{margin-top:6px}
-.audio-footer{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:12px;color:#bfc1cc;font-size:10px}
-.audio-footer button{border:0;background:transparent;color:#dedee5;font:inherit;padding:7px 0;min-height:30px}
-.audio-footer button:disabled{opacity:.45;cursor:default}
-.audio-stopped{display:flex;align-items:center;height:80px;padding:15px;color:#c7c8d3;font-size:12px}
-.santa-hat{width:54px;height:48px;left:-1px;top:-29px;object-fit:contain;filter:drop-shadow(0 4px 3px #0008);transform:rotate(-10deg)}
-@media(max-width:760px){.santa-hat{width:46px;height:40px;top:-23px}.home .landing{padding-top:440px}.audio-only-player{width:min(320px,90%)}}
-
-.brand .santa-hat{width:54px;height:48px;top:-24px;left:-3px}
-@media(max-width:760px){.home .bar{padding-top:27px}.brand .santa-hat{width:44px;height:39px;top:-20px;left:-2px}}
