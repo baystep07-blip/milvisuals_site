@@ -357,3 +357,33 @@ async function restoreSession() {
 setMode(mode);
 restoreSession();
 
+
+async function loadPublicProfiles() {
+  const container = document.getElementById("people");
+  try {
+    const response = await fetch(api + "/api/profiles/highlights");
+    if (!response.ok) throw new Error();
+    const {profiles} = await response.json();
+    if (!profiles.length) container.textContent = "No public profiles yet.";
+    for (const member of profiles) {
+      const row = document.createElement("div");
+      const avatar = document.createElement("img");
+      avatar.alt = "";
+      avatar.loading = "lazy";
+      avatar.onerror = () => {
+        avatar.onerror = null;
+        avatar.src = "/assets/avatars/mil.png";
+      };
+      avatar.src = member.avatar === "custom"
+        ? api + "/api/profiles/public-avatar/" + encodeURIComponent(member.name)
+        : "/assets/avatars/" + encodeURIComponent(member.avatar || "mil") + ".png";
+      const name = document.createElement("strong");
+      name.textContent = member.displayName || member.name;
+      row.append(avatar, name);
+      container.append(row);
+    }
+  } catch {
+    container.textContent = "Could not load profiles.";
+  }
+}
+loadPublicProfiles();

@@ -1,28 +1,27 @@
 <!doctype html>
 <html lang="en">
 <head>
-
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080808">
-  <title>Profile · Space MilVisuals</title>
-  <link rel="stylesheet" href="style.css?v=41">
-  <link rel="stylesheet" href="profile-editor.css?v=4">
-  <meta name="milvisuals-api" content="https://milvisuals-support.baystep07.workers.dev">
-  <script src="profile.js?v=9" defer></script>
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=1">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=1">
-<link rel="stylesheet" href="/space.css?v=1"><link rel="stylesheet" href="/studio.css"></head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="header wrap">
-    <a class="brand" href="home.html" aria-label="Space MilVisuals, home"><img src="assets/mark.svg?v=2" alt="" width="40" height="37"><span class="orbit-name" translate="no"><b>Space</b> MilVisuals</span></a>
-<nav aria-label="Site sections" data-mobile-open="false"><a href="features.html">Features</a><a href="cosmetics.html">Cosmetics</a><a href="guide.html">Installation</a><a href="support/">Help</a><a href="/news.html">News</a></nav>
-    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
-    <a class="button small" href="profile.html" aria-current="page">Profile</a>
-  </header>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080910">
+<title>Profile · MilVisuals</title>
+<link rel="icon" href="/assets/mark.svg">
+<link rel="preload" href="/assets/onest.ttf" as="font" type="font/ttf" crossorigin>
+<meta name="milvisuals-api" content="https://milvisuals-support.baystep07.workers.dev">
+<link rel="stylesheet" href="/profile-editor.css?v=4">
+<link rel="stylesheet" href="/main.css?v=1">
+<script src="/language.js?v=6" defer></script>
+<script src="/profile.js?v=10" defer></script>
+</head>
+<body class="profile">
+<header class="bar wrap">
+<a class="brand" href="/home.html"><img src="/assets/mark.svg" alt="" width="38" height="38">MilVisuals</a>
+<nav><a href="/home.html">Home</a>
+<a href="/faq.html">FAQ</a>
+<a href="/support/">Support</a>
+<a href="/profile.html" aria-current="page">Profile</a>
+</nav>
+</header>
   <main id="main" class="wrap subpage profile-page">
     <script>
       if (new URLSearchParams(location.search).get('from') === 'millauncher') {
@@ -119,17 +118,9 @@
           <button class="button primary" id="profile-submit" type="submit">Login</button>
         </form>
       </section>
-      <section class="profile-download" aria-label="Launcher">
-        <div><h2>MilLauncher</h2><p id="download-status">Download is temporarily unavailable.</p></div>
-        <a class="button primary" href="home.html#download">Download temporarily unavailable</a>
-      </section>
       <noscript>JavaScript is required to log into your profile.</noscript>
     </div>
-  </main>
-  <footer class="footer wrap"><a class="brand" href="home.html"><span class="orbit-name" translate="no"><b>Space</b> MilVisuals</span></a><nav class="footer-links" aria-label="More links"><a href="news.html">News</a><a href="faq.html">FAQ</a><a href="home.html#download">Download</a></nav><a href="https://t.me/MilVisuals">Telegram · @MilVisuals</a></footer>
-  <p class="site-credit wrap">MilVisuals is not affiliated with Mojang Studios or Microsoft.</p>
-  <script src="/language.js?v=4" defer></script>
-  <script src="/menu.js?v=4" defer></script>
+<aside class="people"><h2>Public profiles</h2><div id="people" aria-live="polite"></div></aside></main>
+<footer class="wrap"><span>© MilVisuals</span><a href="/rules.html">Rules</a><a href="https://t.me/MilVisuals">Telegram</a></footer>
 </body>
 </html>
-

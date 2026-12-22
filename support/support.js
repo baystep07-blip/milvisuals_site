@@ -6,7 +6,7 @@ const panels=[...document.querySelectorAll('[data-panel]')];
 const nav=[...document.querySelectorAll('[data-view]')];
 const statusNames={open:'Открыто',ai_processing:'ИИ обрабатывает обращение',waiting_admin:'Ожидает администратора',in_progress:'В процессе решения',resolved:'Решено',closed:'Закрыто'};
 const priorityNames={critical:'Критическая',normal:'Нормальная',low:'Низкая'};
-let token=sessionStorage.getItem('milvisuals_auth_token')||'',user=null,authMode='login',currentTicket=null,knowledge=[],editingArticleId=null,refreshTimer=null;
+let token=localStorage.getItem('milvisuals_auth_token')||sessionStorage.getItem('milvisuals_auth_token')||'',user=null,authMode='login',currentTicket=null,knowledge=[],editingArticleId=null,refreshTimer=null;
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
 function alertText(message){const box=$('#support-alert');box.textContent=message;box.hidden=!message}
 function show(view){if(view!=='detail'&&refreshTimer){clearTimeout(refreshTimer);refreshTimer=null;currentTicket=null}panels.forEach(p=>p.hidden=p.dataset.panel!==view);nav.forEach(n=>n.classList.toggle('active',n.dataset.view===view||view==='detail'&&n.dataset.view==='mine'));if(view==='mine')loadMine();if(view==='knowledge')loadKnowledge();if(view==='admin')loadAdmin();}
