@@ -253,7 +253,7 @@ function drawCrop() {
   const minX = crop.width - width, minY = crop.height - height;
   session.cropOffset.x = Math.min(0, Math.max(minX, session.cropOffset.x));
   session.cropOffset.y = Math.min(0, Math.max(minY, session.cropOffset.y));
-  cropContext.fillStyle = "#101410";
+  cropContext.fillStyle = "#10111a";
   cropContext.fillRect(0, 0, crop.width, crop.height);
   cropContext.drawImage(image, (crop.width - width) / 2 + session.cropOffset.x, (crop.height - height) / 2 + session.cropOffset.y, width, height);
 }

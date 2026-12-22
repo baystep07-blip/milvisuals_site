@@ -1,6 +1,6 @@
 (() => {
   const storageKey = "milvisuals-language";
-  const root = new URL("language-map.json?v=7", document.currentScript.src);
+  const root = new URL("language-map.json?v=8", document.currentScript.src);
   const labels = {en: "English", ru: "Русский", kk: "Қазақша"};
   const codes = {en: "EN", ru: "RU", kk: "KZ"};
   let translations = null;

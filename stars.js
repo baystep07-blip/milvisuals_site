@@ -11,3 +11,19 @@ for (let i = 0; i < 64; i++) {
   });
   sky.append(star);
 }
+
+const scenes = [...document.querySelectorAll('.sky-choice button')];
+function selectScene(scene) {
+  if (!scenes.some(button => button.dataset.sky === scene)) return;
+  document.body.dataset.scene = scene;
+  for (const button of scenes) {
+    button.setAttribute('aria-pressed', String(button.dataset.sky === scene));
+  }
+}
+for (const button of scenes) {
+  button.addEventListener('click', () => {
+    selectScene(button.dataset.sky);
+    try { localStorage.setItem('mil-sky', button.dataset.sky); } catch {}
+  });
+}
+try { selectScene(localStorage.getItem('mil-sky')); } catch {}

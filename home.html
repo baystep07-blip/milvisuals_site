@@ -9,8 +9,8 @@
 <link rel="icon" href="/assets/mark.svg">
 <link rel="preload" href="/assets/onest.ttf" as="font" type="font/ttf" crossorigin>
 <meta name="description" content="MilVisuals for Minecraft Java 26.2. Customize skies, particles and HUD. Download MilLauncher for Windows or mobile.">
-<link rel="stylesheet" href="/main.css?v=2">
-<script src="/language.js?v=7" defer></script>
+<link rel="stylesheet" href="/main.css?v=3">
+<script src="/language.js?v=8" defer></script>
 
 </head>
 <body class="home">
@@ -24,7 +24,17 @@
 </nav>
 </header>
 <div class="stars" aria-hidden="true"></div>
-<script src="/stars.js" defer></script>
+<div class="ink" aria-hidden="true">
+<svg class="spark" viewBox="0 0 118 92"><path d="M6 59Q42 45 49 8L51 40 92 22 60 53 76 83 46 62 20 83 33 58Z M87 50l17-10m-18 20 24-4M12 41l9 1"/></svg>
+<svg class="halo" viewBox="0 0 114 98"><path d="M26 45C8 104 99 97 86 37 76 9 35 15 26 45ZM43 42l-2 10m25-13-2 10M38 63q16 17 37-7M18 30C-9 22 83-5 94 9 104 21 7 37 11 27M91 71l10 7m-15 1 5 12"/></svg>
+<svg class="streak" viewBox="0 0 156 60"><path d="M6 41Q63 11 148 8L49 44Q105 27 135 33M114 46l18-3m10-1 2-1"/></svg>
+</div>
+<div class="sky-choice wrap" role="group" aria-label="Sky">
+<button data-sky="space" aria-pressed="true">Cosmos</button>
+<button data-sky="orbit" aria-pressed="false">Orbit</button>
+<button data-sky="dusk" aria-pressed="false">Dusk</button>
+</div>
+<script src="/stars.js?v=2"></script>
 <main class="wrap landing" id="download">
 <div class="lead">
 <div class="version">Minecraft Java <span>26.2</span></div>

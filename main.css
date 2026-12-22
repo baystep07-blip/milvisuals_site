@@ -131,3 +131,29 @@ fieldset{border:1px solid var(--line);border-radius:12px;min-width:0}
  .offers h2{margin-bottom:12px}
 }
 @media(max-width:760px){.actions .paused{width:100%;min-height:49px}}
+.profile,.support{background:radial-gradient(ellipse at 82% 0%,#25223f,transparent 45%),#090a10;--white:#fafaff}
+.profile .profile-card,.support .support-main,.people,.support .support-sidebar{background:linear-gradient(145deg,#ffffff06,transparent 45%),#10111bf7;box-shadow:0 16px 48px #0002}
+.profile input:autofill,.support input:autofill{box-shadow:0 0 0 80px #10111b inset;-webkit-text-fill-color:white}
+.home{position:relative}
+.home[data-scene="orbit"]:before{background-image:linear-gradient(0deg,#070810,transparent 27%,transparent 74%,#070810aa),url(/assets/orbit.webp)}
+.home[data-scene="dusk"]:before{background-image:linear-gradient(0deg,#070810,transparent 28%,transparent 76%,#07081077),radial-gradient(ellipse at 68% 64%,#ff8147b8,transparent 44%),url(/assets/orbit.webp);background-blend-mode:normal,screen,normal}
+.sky-choice{position:absolute;right:5%;top:clamp(122px,16svh,170px);display:flex;width:fit-content;gap:3px;border:1px solid #ffffff2b;border-radius:24px;padding:4px;background:#090a13ce;box-shadow:0 5px 24px #0003}
+.sky-choice button{border:0;background:transparent;color:#ddddea;padding:9px 14px;border-radius:20px;font:520 14px Onest}
+.sky-choice button:hover{background:#ffffff18}
+.sky-choice [aria-pressed=true]{background:#efefff;color:#151522}
+@media(max-width:760px){
+ .sky-choice{top:141px;right:auto;left:5%;padding:2px}
+ .sky-choice button{font-size:12px;padding:9px 11px}
+ .home[data-scene="orbit"]:before,.home[data-scene="dusk"]:before{mask-image:linear-gradient(transparent,#000 20%,#000 68%,transparent)}
+}
+.home[data-scene="dusk"]:before{background-size:cover;background-position:center}
+.ink{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.ink svg{position:absolute;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:4;filter:drop-shadow(0 2px 4px #07071188)}
+.spark{width:clamp(48px,6vw,96px);right:34%;top:28%;color:#c2b6ff;transform:rotate(-14deg)}
+.halo{width:clamp(54px,6vw,94px);right:7%;top:61%;color:#ffbfe8;transform:rotate(9deg)}
+.streak{width:clamp(70px,8vw,130px);right:23%;top:73%;color:#b0dbff;transform:rotate(-5deg)}
+@media(max-width:760px){
+ .spark{width:40px;top:152px;right:9%}
+ .halo{width:46px;top:clamp(225px,61vw,315px);right:10%}
+ .streak{width:60px;top:210px;right:auto;left:8%}
+}
