@@ -3,6 +3,7 @@
 <head>
 <meta name="google" content="notranslate">
 <meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080910">
 <title>Support · MilVisuals</title>
@@ -38,7 +39,7 @@
       <section class="support-main">
         <div class="support-alert" id="support-alert" role="status" hidden></div>
         <section data-panel="new"><div class="support-section-head"><h2>New request</h2></div>
-          <div id="auth-panel" class="auth-panel" hidden><h3>Login to profile</h3><p>Sign in to send a request.</p><form id="auth-form"><label>Nickname<input name="name" autocomplete="username" required minlength="3" maxlength="16"></label><label>Password<input name="password" type="password" autocomplete="current-password" required minlength="12"></label><div class="auth-actions"><button class="support-button" type="submit" id="auth-submit">Login</button><button class="support-button subtle" type="button" id="auth-mode">Create profile</button></div></form><p id="auth-error" class="form-error" role="alert"></p></div>
+          <div id="auth-panel" class="auth-panel" hidden><h3>Login to profile</h3><p>Sign in to send a request.</p><form id="auth-form" method="post" action="/support/"><label>Nickname<input name="name" autocomplete="username" required minlength="3" maxlength="16"></label><label>Password<input name="password" type="password" autocomplete="current-password" required minlength="12"></label><div class="auth-actions"><button class="support-button" type="submit" id="auth-submit">Login</button><button class="support-button subtle" type="button" id="auth-mode">Create profile</button></div></form><p id="auth-error" class="form-error" role="alert"></p></div>
           <form id="ticket-form" hidden><fieldset><legend>Priority</legend><div class="priority-grid"><label class="priority-option"><input type="radio" name="priority" value="critical"><span><b>△</b><strong>Critical</strong><small>The client does not start, crashes, serious errors</small></span></label><label class="priority-option"><input type="radio" name="priority" value="normal" checked><span><b>⚑</b><strong>Normal</strong><small>Problems with functions, settings and installation</small></span></label><label class="priority-option"><input type="radio" name="priority" value="low"><span><b>⌄</b><strong>Low</strong><small>General questions and suggestions</small></span></label></div></fieldset>
             <div class="form-grid"><label class="category-field">Problem category<span class="select-shell"><select name="category" required><option value="" selected disabled>Select category</option><option value="launch">Launching the client</option><option value="crash">Crash or error</option><option value="visuals">Visual features</option><option value="installation">Installation</option><option value="account">Account and profile</option><option value="other">Other</option></select></span></label><label>Title of appeal<input name="title" required maxlength="120" placeholder="Briefly describe the problem"></label></div>
             <label>Detailed description<textarea name="description" required maxlength="4000" rows="5" placeholder="What happened? What actions have you already tried?"></textarea></label>
