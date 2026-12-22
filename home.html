@@ -10,11 +10,43 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/onest.ttf" as="font" type="font/ttf" crossorigin>
 <meta name="description" content="MilVisuals for Minecraft Java 26.2. Customize skies, particles and HUD. Download MilLauncher for Windows or mobile.">
-<link rel="stylesheet" href="/main.css?v=11">
+<style>
+.site-loader[hidden]{display:none}
+.site-loader{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:#08090d;color:#f7f7f8;font-family:Onest,system-ui,sans-serif;transition:opacity .65s ease,visibility .65s}
+.loader-content{width:min(260px,76vw);text-align:center}
+.loader-logo{display:block;width:76px;height:76px;margin:0 auto 22px;object-fit:contain}
+.loader-name{font-size:20px;font-weight:600;letter-spacing:-.055em}
+.loader-meta{display:flex;justify-content:space-between;gap:16px;margin-top:35px;color:#aaaeb9;font-size:11px;font-variant-numeric:tabular-nums}
+.loader-track{height:3px;margin-top:11px;overflow:hidden;border-radius:3px;background:#ffffff18}
+.loader-fill{height:100%;width:0;background:#f3f3f5;border-radius:inherit;transition:width .35s ease}
+.site-loader.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+html.is-booting{overflow:hidden}
+html.is-booting .home>:not(.site-loader):not(script){opacity:0!important;pointer-events:none}
+.home>:not(.site-loader):not(script){transition:opacity .7s ease}
+@media(prefers-reduced-motion:reduce){.site-loader,.loader-fill,.home>:not(.site-loader):not(script){transition:none}}
+</style>
+<script>
+document.documentElement.classList.add('is-booting');
+window.milBootFailsafe=setTimeout(function(){
+ document.documentElement.classList.remove('is-booting');
+ var loader=document.getElementById('site-loader');if(loader)loader.remove();
+ document.querySelectorAll('[data-boot-inert]').forEach(function(el){el.inert=false;el.removeAttribute('data-boot-inert')});
+},8000);
+</script>
+<script src="/boot.js?v=1" defer></script>
+<link rel="stylesheet" href="/main.css?v=12">
 <script src="/language.js?v=8" defer></script>
 
 </head>
 <body class="home" data-scene="space">
+<div class="site-loader" id="site-loader" role="status" aria-label="Загрузка MilVisuals" hidden>
+<div class="loader-content">
+<img class="loader-logo" src="/assets/mark.svg" alt="" width="76" height="76" fetchpriority="high">
+<div class="loader-name">MilVisuals</div>
+<div class="loader-meta"><span data-loader-label>Подготовка</span><span data-loader-percent>0%</span></div>
+<div class="loader-track" role="progressbar" aria-label="Загрузка ресурсов сайта" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="loader-fill"></div></div>
+</div></div>
+
 <header class="bar wrap">
 <a class="brand" href="/home.html"><span class="festive-mark"><img src="/assets/mark.svg" alt="" width="38" height="38"><img class="santa-hat" src="/assets/santa-velvet.png" alt="" aria-hidden="true" width="54" height="48"></span>MilVisuals</a>
 <nav><a href="/home.html" aria-current="page">Home</a>

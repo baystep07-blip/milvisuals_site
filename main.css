@@ -243,10 +243,10 @@ fieldset{border:1px solid var(--line);border-radius:12px;min-width:0}
 @keyframes meteorPass{0%,83%,100%{opacity:0;transform:translate3d(0,0,0) rotate(-28deg)}85%{opacity:.75}92%{opacity:0;transform:translate3d(-340px,175px,0) rotate(-28deg)}}
 .home[data-scene=dusk] .sky-meteor{display:none}
 
-.brand .santa-hat{width:54px;height:48px;top:-24px;left:-3px;object-fit:contain}
+.brand .santa-hat{width:27px;height:24px;top:-9px;left:7px;object-fit:contain}
 @media(max-width:760px){
  .home .bar{padding-top:27px}
- .brand .santa-hat{width:44px;height:39px;top:-20px;left:-2px}
+ .brand .santa-hat{width:23px;height:20px;top:-8px;left:5px}
  .home .landing{padding-top:270px}
 }
 @media(prefers-reduced-motion:reduce){.winter-snow i,.sky-scene,.ink svg,.sky-meteor{animation:none}.winter-snow{display:none}.sky-scene{transform:none}}
