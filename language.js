@@ -1,6 +1,6 @@
 (() => {
   const storageKey = "milvisuals-language";
-  const root = new URL("language-map.json?v=6", document.currentScript.src);
+  const root = new URL("language-map.json?v=7", document.currentScript.src);
   const labels = {en: "English", ru: "Русский", kk: "Қазақша"};
   const codes = {en: "EN", ru: "RU", kk: "KZ"};
   let translations = null;
@@ -70,6 +70,7 @@
     picker.innerHTML = `<span class="language-label">Language</span><div class="language-options">${Object.entries(codes).map(([lang, code]) => `<button type="button" data-language-choice="${lang}" aria-pressed="${lang === current}">${code}<span>${labels[lang]}</span></button>`).join("")}</div>`;
     const credit = document.querySelector(".site-credit");
     if (credit) credit.after(picker);
+    else if (document.querySelector(".legal")) document.querySelector(".legal").before(picker);
     else document.body.append(picker);
     picker.addEventListener("click", event => {
       const button = event.target.closest("[data-language-choice]");
