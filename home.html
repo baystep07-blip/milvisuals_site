@@ -72,6 +72,13 @@ window.milBootFailsafe=setTimeout(function(){
  .home .bar nav{flex-wrap:nowrap;justify-content:flex-end}
  .home .bar nav a:first-child{position:static;transform:none}
 }
+@media(max-width:760px){
+ .home .bar{display:block!important;min-height:0!important;height:auto!important;padding:27px 0 12px!important}
+ .home .bar .brand{display:flex;margin-bottom:16px}
+ .home .bar nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px!important;width:100%;height:auto!important;position:static!important;align-items:stretch}
+ .home .bar nav a,.home .bar nav a:last-child{display:flex!important;align-items:center;justify-content:center;position:static!important;inset:auto!important;min-width:0;padding:10px 4px!important;white-space:nowrap;transform:none!important}
+ .home .sky-choice{position:relative!important;top:auto!important;left:auto!important;right:auto!important;margin:12px 0 0 5%!important}
+}
 </style>
 </head>
 <body class="home" data-scene="space">
