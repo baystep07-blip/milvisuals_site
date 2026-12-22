@@ -223,21 +223,43 @@ fieldset{border:1px solid var(--line);border-radius:12px;min-width:0}
  .home .stars i{animation:none}
 }
 
-/* A quiet lyric panel placed in the open part of the sky. */
-.holiday-song{position:absolute;z-index:1;right:9%;top:clamp(245px,32svh,380px);width:300px;padding:20px 22px;border:1px solid #ffffff24;border-radius:18px;background:linear-gradient(135deg,#10121b70,#10121b20);backdrop-filter:blur(12px);color:#fff;animation:songSway 16s ease-in-out infinite;transform-origin:50% 50%}
-.song-heading{display:grid;gap:5px;margin-bottom:17px}
-.song-season{font:500 9px/1.5 Onest,sans-serif;letter-spacing:.22em;color:#d5d7e0}
-.song-heading strong{font:550 20px/1.3 Unbounded,Onest,sans-serif;letter-spacing:-.04em}
-.song-author{font-size:11px;color:#d0d1db}
-.song-verses{position:relative;height:112px}
-.song-verse{position:absolute;inset:0;display:flex;flex-direction:column;gap:5px;opacity:0;visibility:hidden;transform:translateY(9px);transition:opacity 1.1s ease,transform 1.1s ease,visibility 1.1s;font:450 15px/1.45 Onest,sans-serif;letter-spacing:-.01em}
-.song-verse.is-active{opacity:1;visibility:visible;transform:translateY(0)}
-.song-controls{display:flex;align-items:center;gap:12px;margin-top:10px;color:#d1d2dc;font-size:10px}
-.song-controls>span{margin-right:auto;font-variant-numeric:tabular-nums;letter-spacing:.12em}
-.song-controls button{padding:5px 0;min-height:30px;background:none;border:0;color:inherit;font:inherit}
-.song-controls button:hover{color:#fff}
-.holiday-song.is-paused{animation-play-state:paused}
-@keyframes songSway{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-9px) rotate(3deg)}}
-@media(max-width:1100px) and (min-width:761px){.holiday-song{right:6%;width:250px;padding:17px}.song-verse{font-size:13px}.home .lead{max-width:58%}.home .lead h1{font-size:7vw}}
-@media(max-width:760px){.holiday-song{top:190px;right:7%;width:220px;padding:14px 16px;border-radius:15px}.song-heading{gap:3px;margin-bottom:11px}.song-heading strong{font-size:16px}.song-author{font-size:10px}.song-verse{font-size:12px;gap:3px}.song-verses{height:82px}.song-controls{margin-top:7px;font-size:9px}.song-season{font-size:8px}.home .landing{padding-top:305px}}
-@media(prefers-reduced-motion:reduce){.holiday-song{animation:none}.song-verse{transition:none}}
+
+/* Restrained winter details and a real, click-to-load music player. */
+.festive-mark{position:relative;display:inline-flex;flex-shrink:0;width:38px;height:38px}
+.santa-hat{position:absolute;width:44px;height:34px;left:2px;top:-18px;transform:rotate(-13deg);pointer-events:none;filter:drop-shadow(0 2px 3px #0005)}
+.home .bar{border-bottom-color:#ffffff30}
+.winter-snow{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.winter-snow i{position:absolute;top:-12px;left:var(--snow-left);width:var(--snow-size);height:var(--snow-size);border-radius:50%;background:#fff;opacity:0;animation:snowFall var(--snow-time) linear infinite;animation-delay:var(--snow-delay)}
+@keyframes snowFall{0%{transform:translate3d(0,-10px,0);opacity:0}8%{opacity:var(--snow-opacity)}90%{opacity:var(--snow-opacity)}100%{transform:translate3d(var(--snow-drift),105svh,0);opacity:0}}
+.sky-scene{animation:skyDrift 48s ease-in-out infinite;animation-play-state:paused}
+.home[data-scene=space] .sky-cosmos,.home[data-scene=orbit] .sky-orbit,.home[data-scene=dusk] .sky-dusk{animation-play-state:running}
+.sky-dusk{animation-duration:65s}
+@keyframes skyDrift{0%,100%{transform:scale(1.025) translate3d(0,0,0)}50%{transform:scale(1.065) translate3d(-.7%,-.6%,0)}}
+.ink svg{animation:planetFloat 13s ease-in-out infinite}
+.ink .rings{animation-delay:-5s}.ink .luna{animation-delay:-9s}
+@keyframes planetFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(3deg)}}
+.sky-meteor{position:absolute;left:80%;top:12%;width:100px;height:1px;background:linear-gradient(90deg,transparent,#e9efff);opacity:0;transform:rotate(-28deg);animation:meteorPass 18s linear infinite}
+.sky-meteor-second{left:61%;top:32%;animation-delay:8s;animation-duration:24s}
+@keyframes meteorPass{0%,83%,100%{opacity:0;transform:translate3d(0,0,0) rotate(-28deg)}85%{opacity:.75}92%{opacity:0;transform:translate3d(-340px,175px,0) rotate(-28deg)}}
+.home[data-scene=dusk] .sky-meteor{display:none}
+.winter-player{position:absolute;z-index:2;right:7%;top:clamp(238px,28svh,335px);width:320px;padding:17px;border:1px solid #ffffff29;border-radius:20px;background:#0b0d17bc;backdrop-filter:blur(14px);box-shadow:0 14px 45px #0002}
+.music-heading{display:grid;gap:5px;margin-bottom:13px}
+.music-edition{color:#c7c9d3;font-size:9px;letter-spacing:.16em}
+.music-heading>strong{font:520 15px/1.5 Unbounded,Onest,sans-serif;letter-spacing:-.04em}
+.music-heading>button{justify-self:start;border:0;background:transparent;color:#d2d3db;font:inherit;font-size:11px;padding:5px 0}
+.music-screen{width:100%;height:200px;overflow:hidden;border-radius:12px;background:radial-gradient(ellipse at 65% 15%,#42465755,transparent 70%),#10121a}
+.music-screen iframe{display:block;width:100%;height:200px;border:0}
+.music-start{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;height:100%;border:1px solid #ffffff13;border-radius:12px;background:transparent;color:#fff;font-size:13px}
+.music-start small{color:#b6b8c6;font-size:10px}
+.music-play-icon{display:grid;place-items:center;width:48px;height:48px;border:1px solid #ffffff40;border-radius:50%;padding-left:3px}
+.music-start:hover{background:#ffffff08}
+.music-tracks{display:grid;gap:3px;margin-top:12px}
+.music-tracks button{width:100%;display:flex;align-items:center;text-align:left;gap:10px;border:0;border-radius:9px;background:transparent;color:#fff;padding:9px 8px}
+.music-tracks button:hover,.music-tracks [aria-pressed=true]{background:#ffffff12}
+.track-number{font-size:10px;color:#9396a7;font-variant-numeric:tabular-nums}
+.music-tracks strong{display:block;font-size:12px;font-weight:550}.music-tracks small{display:block;font-size:9px;color:#b8bac7;margin-top:2px}
+.track-play{margin-left:auto;color:#d6d7df;font-size:18px}
+.music-external{display:block;text-align:right;font-size:10px;color:#b4b7c4;margin-top:10px}
+@media(min-width:761px) and (max-width:1100px){.winter-player{right:5%;width:290px}.home .lead{max-width:58%}.home .lead h1{font-size:7vw}}
+@media(max-width:760px){.festive-mark{width:31px;height:31px}.santa-hat{width:37px;height:29px;top:-14px}.winter-player{top:192px;right:5%;width:min(320px,90%);padding:14px}.home .landing{padding-top:530px}.music-heading>strong{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.winter-snow i,.sky-scene,.ink svg,.sky-meteor{animation:none}.winter-snow{display:none}.sky-scene{transform:none}}

@@ -37,39 +37,51 @@ for (const button of scenes) {
 }
 try { selectScene(localStorage.getItem('mil-sky')); } catch {}
 
-const holidaySong = document.querySelector('.holiday-song');
-if (holidaySong) {
-  const verses = [...holidaySong.querySelectorAll('[data-song-verse]')];
-  const pauseButton = holidaySong.querySelector('[data-song-pause]');
-  const nextButton = holidaySong.querySelector('[data-song-next]');
-  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let currentVerse = 0;
-  let userPaused = motionPreference.matches;
-  let timer;
-  const renderPause = () => {
-    holidaySong.classList.toggle('is-paused', userPaused);
-    pauseButton.setAttribute('aria-pressed', String(userPaused));
-    pauseButton.setAttribute('aria-label', userPaused ? 'Продолжить смену строк' : 'Приостановить смену строк');
-    pauseButton.textContent = userPaused ? 'Продолжить' : 'Пауза';
+
+const snowLayer = document.querySelector('.winter-snow');
+if (snowLayer) {
+  const snowFragment = document.createDocumentFragment();
+  for (let i = 0; i < (window.matchMedia('(max-width:760px)').matches ? 20 : 34); i++) {
+    const flake = document.createElement('i');
+    flake.style.setProperty('--snow-left', ((i * 37.13) % 100) + '%');
+    flake.style.setProperty('--snow-size', (1.5 + i % 3) + 'px');
+    flake.style.setProperty('--snow-time', (14 + i % 12) + 's');
+    flake.style.setProperty('--snow-delay', (-i * 1.83) + 's');
+    flake.style.setProperty('--snow-drift', (i % 2 ? 45 : -45) + 'px');
+    flake.style.setProperty('--snow-opacity', String(.18 + (i % 4) * .09));
+    snowFragment.append(flake);
+  }
+  snowLayer.append(snowFragment);
+}
+const musicPanel = document.querySelector('.winter-player');
+if (musicPanel) {
+  const tracks = [{"id":"lIxQe1R5hs0","title":"Stateside","artist":"PinkPantheress & Zara Larsson"},{"id":"yiCVIT5q3Uw","title":"Irreplaceable","artist":"Stray Kids"},{"id":"SLW7zmhjPh4","title":"Hot in December","artist":"Kylie Minogue"}];
+  const screen = musicPanel.querySelector('[data-music-screen]');
+  const initialScreen = screen.innerHTML;
+  const stop = musicPanel.querySelector('[data-music-stop]');
+  const external = musicPanel.querySelector('[data-music-external]');
+  const trackButtons = [...musicPanel.querySelectorAll('[data-music-index]')];
+  const startTrack = index => {
+    const track = tracks[index];
+    if (!track) return;
+    const frame = document.createElement('iframe');
+    frame.title = track.artist + ' — ' + track.title;
+    frame.src = 'https://www.youtube.com/embed/' + track.id + '?autoplay=1&playsinline=1&rel=0';
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    screen.replaceChildren(frame);
+    external.href = 'https://www.youtube.com/watch?v=' + track.id;
+    trackButtons.forEach((button, position) => button.setAttribute('aria-pressed', String(position === index)));
+    stop.hidden = false;
   };
-  const showNext = () => {
-    currentVerse = (currentVerse + 1) % verses.length;
-    verses.forEach((verse, index) => {
-      verse.classList.toggle('is-active', index === currentVerse);
-      verse.setAttribute('aria-hidden', String(index !== currentVerse));
-    });
-    holidaySong.querySelector('[data-song-page]').textContent = '0' + (currentVerse + 1) + ' / 02';
-  };
-  const schedule = () => {
-    clearInterval(timer);
-    if (!userPaused && !document.hidden) timer = setInterval(showNext, 10000);
-  };
-  pauseButton.addEventListener('click', () => { userPaused = !userPaused; renderPause(); schedule(); });
-  nextButton.addEventListener('click', () => { showNext(); schedule(); });
-  document.addEventListener('visibilitychange', schedule);
-  motionPreference.addEventListener('change', event => {
-    if (event.matches) { userPaused = true; renderPause(); schedule(); }
+  trackButtons.forEach((button, index) => button.addEventListener('click', () => startTrack(index)));
+  screen.addEventListener('click', event => {
+    if (event.target.closest('[data-music-start]')) startTrack(0);
   });
-  renderPause();
-  schedule();
+  stop.addEventListener('click', () => {
+    screen.innerHTML = initialScreen;
+    stop.hidden = true;
+    trackButtons.forEach(button => button.setAttribute('aria-pressed', 'false'));
+  });
 }

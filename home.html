@@ -10,13 +10,13 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/onest.ttf" as="font" type="font/ttf" crossorigin>
 <meta name="description" content="MilVisuals for Minecraft Java 26.2. Customize skies, particles and HUD. Download MilLauncher for Windows or mobile.">
-<link rel="stylesheet" href="/main.css?v=8">
+<link rel="stylesheet" href="/main.css?v=9">
 <script src="/language.js?v=8" defer></script>
 
 </head>
 <body class="home" data-scene="space">
 <header class="bar wrap">
-<a class="brand" href="/home.html"><img src="/assets/mark.svg" alt="" width="38" height="38">MilVisuals</a>
+<a class="brand" href="/home.html"><span class="festive-mark"><img src="/assets/mark.svg" alt="" width="38" height="38"><svg class="santa-hat" viewBox="0 0 64 48" aria-hidden="true"><path d="M12 33C16 10 32 3 43 9c9 4 9 13 12 16-8-1-13-5-16-10-2 8-2 13 0 19Z" fill="#b52935"/><path d="M15 30C20 15 31 8 40 10c-6 5-12 12-14 22Z" fill="#d4434e"/><path d="M9 31c8-3 23-3 33 0l-1 10c-9-3-23-3-32 0Z" fill="#f4f4f4"/><circle cx="55" cy="25" r="7" fill="#fff"/></svg></span>MilVisuals</a>
 <nav><a href="/home.html" aria-current="page">Home</a>
 <a href="/plans.html">Plans</a>
 <a href="/faq.html">FAQ</a>
@@ -24,8 +24,9 @@
 <a href="/profile.html">Profile</a>
 </nav>
 </header>
-<div class="sky-stage" aria-hidden="true"><div class="sky-scene sky-cosmos"></div><div class="sky-scene sky-orbit"></div><div class="sky-scene sky-dusk"></div></div>
+<div class="sky-stage" aria-hidden="true"><div class="sky-scene sky-cosmos"></div><div class="sky-scene sky-orbit"></div><div class="sky-scene sky-dusk"></div><span class="sky-meteor"></span><span class="sky-meteor sky-meteor-second"></span></div>
 <div class="stars" aria-hidden="true"></div>
+<div class="winter-snow" aria-hidden="true"></div>
 <div class="ink" aria-hidden="true">
 <svg class="bands" viewBox="0 0 120 100">
  <defs><clipPath id="disc"><circle cx="55" cy="51" r="39"/></clipPath>
@@ -64,15 +65,13 @@
 <button data-sky="orbit" aria-pressed="false">Orbit</button>
 <button data-sky="dusk" aria-pressed="false">Dusk</button>
 </div>
-<aside class="holiday-song" aria-label="Jingle Bells lyrics">
-<div class="song-heading"><span class="song-season">WINTER PLAYLIST</span><strong>Jingle Bells</strong><span class="song-author">James Lord Pierpont · 1857</span></div>
-<div class="song-verses" aria-live="off">
-<p class="song-verse is-active" data-song-verse aria-hidden="false"><span>Dashing through the snow,</span><span>In a one-horse open sleigh,</span><span>O'er the fields we go,</span><span>Laughing all the way.</span></p>
-<p class="song-verse" data-song-verse aria-hidden="true"><span>Bells on bobtail ring,</span><span>Making spirits bright,</span><span>What fun it is to ride and sing</span><span>A sleighing song tonight!</span></p>
-</div>
-<div class="song-controls"><span data-song-page>01 / 02</span><button type="button" data-song-next aria-label="Следующие четыре строки">Далее</button><button type="button" data-song-pause aria-pressed="false" aria-label="Приостановить смену строк">Пауза</button></div>
+<aside class="winter-player" aria-label="Музыка">
+<div class="music-heading"><span class="music-edition">MILVISUALS · WINTER 2026</span><strong>Sound of the season</strong><button type="button" data-music-stop hidden>Выключить</button></div>
+<div class="music-screen" data-music-screen><button class="music-start" type="button" data-music-start><span class="music-play-icon" aria-hidden="true">▶</span><span>Включить музыку</span><small>Три трека · звук по нажатию</small></button></div>
+<div class="music-tracks" aria-label="Выбрать трек"><button type="button" data-music-index="0" aria-pressed="false"><span class="track-number">01</span><span><strong>Stateside</strong><small>PinkPantheress &amp; Zara Larsson</small></span><span class="track-play" aria-hidden="true">▷</span></button><button type="button" data-music-index="1" aria-pressed="false"><span class="track-number">02</span><span><strong>Irreplaceable</strong><small>Stray Kids</small></span><span class="track-play" aria-hidden="true">▷</span></button><button type="button" data-music-index="2" aria-pressed="false"><span class="track-number">03</span><span><strong>Hot in December</strong><small>Kylie Minogue</small></span><span class="track-play" aria-hidden="true">▷</span></button></div>
+<a class="music-external" data-music-external href="https://www.youtube.com/watch?v=lIxQe1R5hs0" target="_blank" rel="noopener noreferrer">Открыть на YouTube ↗</a>
 </aside>
-<script src="/stars.js?v=4"></script>
+<script src="/stars.js?v=5"></script>
 <main class="wrap landing" id="download">
 <div class="lead">
 <div class="version">Minecraft Java <span>26.2</span></div>
