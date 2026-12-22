@@ -1,15 +1,24 @@
 const sky = document.querySelector('.stars');
-for (let i = 0; i < 64; i++) {
-  const star = document.createElement('i');
-  const size = i % 8 ? 1.6 : 3;
-  Object.assign(star.style, {
-    left: Math.random() * 96 + '%',
-    top: Math.random() * 96 + '%',
-    width: size + 'px', height: size + 'px',
-    animationDuration: 3 + Math.random() * 5 + 's',
-    animationDelay: -8 * Math.random() + 's'
-  });
-  sky.append(star);
+if (sky) {
+  const fragment = document.createDocumentFragment();
+  const count = window.matchMedia('(max-width: 760px)').matches ? 72 : 144;
+  let seed = 262;
+  const random = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  for (let i = 0; i < count; i++) {
+    const star = document.createElement('i');
+    const bright = i % 17 === 0;
+    const size = bright ? 2.5 : .7 + random() * 1.1;
+    star.className = bright ? 'bright' : '';
+    Object.assign(star.style, {
+      left: random() * 100 + '%', top: random() * 100 + '%',
+      width: size + 'px', height: size + 'px',
+      animationDelay: -random() * 12 + 's'
+    });
+    star.style.setProperty('--star-opacity', String(.3 + random() * .6));
+    star.style.setProperty('--star-duration', 6 + random() * 7 + 's');
+    fragment.append(star);
+  }
+  sky.replaceChildren(fragment);
 }
 
 const scenes = [...document.querySelectorAll('.sky-choice button')];

@@ -182,3 +182,43 @@ fieldset{border:1px solid var(--line);border-radius:12px;min-width:0}
 @media(prefers-reduced-motion:reduce){
  .orbit-layer,.orbit-layer::after,.sky-choice button{transition:none}
 }
+
+/* Three independent sky compositions, with a quiet foreground for the hero. */
+.home{isolation:isolate}
+.home::before{display:none}
+.sky-stage{position:absolute;inset:0 0 auto;height:max(740px,100svh);z-index:-2;overflow:hidden;pointer-events:none;background:#070810}
+.sky-scene{position:absolute;inset:0;opacity:0;transition:opacity .85s cubic-bezier(.2,.65,.3,1);background-size:cover;background-position:center}
+.sky-cosmos{background-image:linear-gradient(0deg,#070810,transparent 32%),linear-gradient(90deg,#05060dd9,transparent 74%),url('/assets/cosmic-sky.png')}
+.sky-orbit{background-image:linear-gradient(0deg,#070810,transparent 38%),linear-gradient(90deg,#050810e6,transparent 78%),url('/assets/orbit.webp')}
+.sky-orbit::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 80% 31%,#8cbded24,transparent 48%);mix-blend-mode:screen}
+.sky-dusk{background-image:linear-gradient(0deg,#070810,transparent 44%),linear-gradient(90deg,#09070ee8,transparent 83%),linear-gradient(0deg,#de82474d,transparent 68%),url('/assets/cosmic-sky.png');background-position:center,center,center,65% center}
+.sky-dusk::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 78% 66%,#ffc99085,transparent 18%),radial-gradient(ellipse at 82% 72%,#ee96564d,transparent 46%);mix-blend-mode:screen}
+.home[data-scene=space] .sky-cosmos,.home[data-scene=orbit] .sky-orbit,.home[data-scene=dusk] .sky-dusk{opacity:1}
+.home .stars{z-index:-1;top:100px;left:0;width:100%;height:calc(min(100svh,1000px) - 180px);overflow:hidden;opacity:.8;transition:opacity .8s}
+.home .stars i{box-shadow:none;opacity:var(--star-opacity,.6);animation:skyTwinkle var(--star-duration,7s) ease-in-out infinite}
+.home .stars i.bright{box-shadow:0 0 7px #dbe9ff88}
+.home[data-scene=dusk] .stars{opacity:.3}
+.home .ink{opacity:.55}
+.home .bar,.home .landing,.home footer,.home .legal,.home .language-picker{position:relative;z-index:1}
+.home .sky-choice{z-index:2}
+.home .lead{max-width:700px}
+.era-announcement{margin:24px 0 20px;display:flex;align-items:baseline;flex-wrap:wrap;column-gap:18px;row-gap:7px}
+.era-announcement strong{font:550 clamp(25px,3.4vw,46px)/1.2 Unbounded,Onest,sans-serif;letter-spacing:-.055em;color:#fff}
+.era-announcement>span{font:600 clamp(16px,1.6vw,21px)/1.4 Onest,sans-serif;color:#ececf2;white-space:nowrap}
+.era-soon{font-weight:420;color:#c0c1cc;margin-left:5px}
+@keyframes skyTwinkle{0%,100%{opacity:var(--star-opacity,.6)}50%{opacity:.18}}
+@media(max-width:760px){
+ .sky-stage{top:124px;height:430px;mask-image:linear-gradient(#000 70%,transparent)}
+ .sky-cosmos,.sky-orbit{background-position:64% center}
+ .sky-dusk{background-position:center,center,center,70% center}
+ .home .stars{top:140px;height:300px}
+ .home .landing{padding-top:270px}
+ .home .era-announcement{margin:20px 0 18px;column-gap:14px}
+ .home .era-announcement strong{font-size:clamp(25px,7vw,36px)}
+ .home .lead p{font-size:17px}
+ .home .ink{opacity:.4}
+}
+@media(prefers-reduced-motion:reduce){
+ .sky-scene,.home .stars{transition:none}
+ .home .stars i{animation:none}
+}

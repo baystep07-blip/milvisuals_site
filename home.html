@@ -10,11 +10,11 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/onest.ttf" as="font" type="font/ttf" crossorigin>
 <meta name="description" content="MilVisuals for Minecraft Java 26.2. Customize skies, particles and HUD. Download MilLauncher for Windows or mobile.">
-<link rel="stylesheet" href="/main.css?v=5">
+<link rel="stylesheet" href="/main.css?v=6">
 <script src="/language.js?v=8" defer></script>
 
 </head>
-<body class="home">
+<body class="home" data-scene="space">
 <header class="bar wrap">
 <a class="brand" href="/home.html"><img src="/assets/mark.svg" alt="" width="38" height="38">MilVisuals</a>
 <nav><a href="/home.html" aria-current="page">Home</a>
@@ -24,7 +24,7 @@
 <a href="/profile.html">Profile</a>
 </nav>
 </header>
-<div class="orbit-layer" aria-hidden="true"></div>
+<div class="sky-stage" aria-hidden="true"><div class="sky-scene sky-cosmos"></div><div class="sky-scene sky-orbit"></div><div class="sky-scene sky-dusk"></div></div>
 <div class="stars" aria-hidden="true"></div>
 <div class="ink" aria-hidden="true">
 <svg class="bands" viewBox="0 0 120 100">
@@ -64,11 +64,12 @@
 <button data-sky="orbit" aria-pressed="false">Orbit</button>
 <button data-sky="dusk" aria-pressed="false">Dusk</button>
 </div>
-<script src="/stars.js?v=2"></script>
+<script src="/stars.js?v=3"></script>
 <main class="wrap landing" id="download">
 <div class="lead">
 <div class="version">Minecraft Java <span>26.2</span></div>
 <h1>MilVisuals</h1>
+<div class="era-announcement" lang="ru"><strong>Новая Эра</strong><span>26.2 <span class="era-soon">уже скоро</span></span></div>
 <p>Visuals and HUD for Minecraft Java Edition.</p>
 <div class="actions">
 <button type="button" class="cta paused" disabled>Windows · Unavailable for now</button>
