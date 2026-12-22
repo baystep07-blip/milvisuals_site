@@ -6,7 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080910">
 <title>MilVisuals · Minecraft Java Edition</title>
-<link rel="icon" href="/assets/mark.svg">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/onest.ttf" as="font" type="font/ttf" crossorigin>
 <meta name="description" content="MilVisuals for Minecraft Java 26.2. Customize skies, particles and HUD. Download MilLauncher for Windows or mobile.">
 <link rel="stylesheet" href="/main.css?v=4">
@@ -28,28 +29,31 @@
 <svg class="bands" viewBox="0 0 120 100">
  <defs><clipPath id="disc"><circle cx="55" cy="51" r="39"/></clipPath>
  <path id="flare" d="M0-30 2-5 10-10 5-2 29 0 5 2 10 10 2 5 0 30-2 5-10 10-5 2-29 0-5-2-10-10-2-5Z"/></defs>
- <g clip-path="url(#disc)" transform="rotate(-10 55 51)" fill="none" stroke-width="8">
- <path stroke="#9feaff" d="M8 8Q51 29 102 8M7 21Q55 42 103 21"/>
- <path stroke="#869dff" d="M8 35Q53 50 105 35M8 48Q51 61 105 48"/>
- <path stroke="#c190ff" d="M7 61Q56 73 104 61M7 74Q56 85 104 74"/>
- <path stroke="#ff9ede" d="M9 86Q56 95 105 86"/></g>
+ <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#adfaff"/><stop offset=".48" stop-color="#889aff"/><stop offset="1" stop-color="#ff9ade"/></linearGradient>
+ <circle cx="55" cy="51" r="39" fill="url(#ice)"/>
+ <g clip-path="url(#disc)" transform="rotate(-12 55 51)" fill="none" stroke="#29205a" stroke-opacity=".75" stroke-width="4">
+ <path d="M8 9Q55 33 102 9M8 21Q55 45 102 21M8 35Q55 57 102 35M8 49Q55 69 102 49M8 63Q55 81 102 63M8 77Q55 91 102 77"/></g>
+ <circle cx="55" cy="51" r="38" fill="none" stroke="#eadfff" stroke-width="2"/>
  <use href="#flare" fill="#ffcd87" transform="translate(102 19) scale(.56)"/>
  <circle cx="10" cy="76" r="4" fill="#ffa4ec"/>
 </svg>
 <svg class="rings" viewBox="0 0 168 112">
  <defs><linearGradient id="blush" x2="0" y2="1"><stop stop-color="#ffe2a0"/><stop offset=".52" stop-color="#ff91ba"/><stop offset="1" stop-color="#b583ff"/></linearGradient></defs>
- <g transform="translate(83 56) rotate(30)">
- <path fill="url(#blush)" d="M-40 9A41 41 0 1 1 40 9Q0 14-40 9M-32 26Q0 30 32 26A41 41 0 0 1-32 26"/>
- <path fill="#ffabd9" d="M-46-13C-130-6-74 15 0 15S130-6 46-13L46-18C203-12 95 24 0 24S-203-12-46-18Z"/>
+ <g transform="translate(84 56) rotate(29)">
+ <ellipse rx="81" ry="18" fill="none" stroke="#d38afd" stroke-width="7"/>
+ <circle r="41" fill="url(#blush)"/>
+ <path d="M-36 17Q0 24 36 17" fill="none" stroke="#582979" stroke-opacity=".65" stroke-width="9"/>
+ <path d="M-81 0A81 18 0 0 0 81 0" fill="none" stroke="#ffbadd" stroke-width="7"/>
  </g>
  <use href="#flare" fill="#b7edff" transform="translate(133 22) rotate(20) scale(.68)"/>
  <use href="#flare" fill="#fff3ae" transform="translate(27 82) scale(.5)"/>
  <circle cx="147" cy="42" r="3" fill="#fd98ce"/>
 </svg>
 <svg class="luna" viewBox="0 0 134 94">
- <path fill="#9de5ff" fill-rule="evenodd" d="M43 16A36 36 0 1 0 99 66Q84 78 64 74Q26 60 43 16M48 58a5 5 0 1 0 10 0 5 5 0 1 0-10 0"/>
- <path d="M49 13A36 36 0 0 1 103 57" stroke="#97cbff" stroke-width="2.4" fill="none"/>
- <circle fill="#bb99ff" cx="58" cy="24" r="8"/><circle fill="#fc9de0" cx="73" cy="34" r="4"/><circle fill="#ffca98" cx="49" cy="46" r="3"/>
+ <radialGradient id="moon" cx=".75" cy=".2" r=".85"><stop stop-color="#d4c6ff"/><stop offset=".72" stop-color="#9482e1"/><stop offset="1" stop-color="#84e5ff"/></radialGradient>
+ <circle cx="67" cy="44" r="36" fill="url(#moon)"/>
+ <path d="M47 14A36 36 0 0 0 94 68A39 39 0 0 1 47 14" fill="#9de5ff"/>
+ <circle fill="#6755b1" cx="58" cy="24" r="8"/><circle fill="#fc9de0" cx="73" cy="34" r="4"/><circle fill="#ffca98" cx="49" cy="46" r="3"/>
  <use href="#flare" fill="#ffc881" transform="translate(16 46) scale(.54)"/>
  <use href="#flare" fill="#fda2ee" transform="translate(114 70) rotate(23) scale(.62)"/>
 </svg>
