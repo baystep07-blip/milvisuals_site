@@ -9,7 +9,7 @@
 <link rel="icon" href="/assets/mark.svg">
 <link rel="preload" href="/assets/onest.ttf" as="font" type="font/ttf" crossorigin>
 <meta name="description" content="MilVisuals for Minecraft Java 26.2. Customize skies, particles and HUD. Download MilLauncher for Windows or mobile.">
-<link rel="stylesheet" href="/main.css?v=3">
+<link rel="stylesheet" href="/main.css?v=4">
 <script src="/language.js?v=8" defer></script>
 
 </head>
@@ -25,9 +25,34 @@
 </header>
 <div class="stars" aria-hidden="true"></div>
 <div class="ink" aria-hidden="true">
-<svg class="spark" viewBox="0 0 118 92"><path d="M6 59Q42 45 49 8L51 40 92 22 60 53 76 83 46 62 20 83 33 58Z M87 50l17-10m-18 20 24-4M12 41l9 1"/></svg>
-<svg class="halo" viewBox="0 0 114 98"><path d="M26 45C8 104 99 97 86 37 76 9 35 15 26 45ZM43 42l-2 10m25-13-2 10M38 63q16 17 37-7M18 30C-9 22 83-5 94 9 104 21 7 37 11 27M91 71l10 7m-15 1 5 12"/></svg>
-<svg class="streak" viewBox="0 0 156 60"><path d="M6 41Q63 11 148 8L49 44Q105 27 135 33M114 46l18-3m10-1 2-1"/></svg>
+<svg class="bands" viewBox="0 0 120 100">
+ <defs><clipPath id="disc"><circle cx="55" cy="51" r="39"/></clipPath>
+ <path id="flare" d="M0-30 2-5 10-10 5-2 29 0 5 2 10 10 2 5 0 30-2 5-10 10-5 2-29 0-5-2-10-10-2-5Z"/></defs>
+ <g clip-path="url(#disc)" transform="rotate(-10 55 51)" fill="none" stroke-width="8">
+ <path stroke="#9feaff" d="M8 8Q51 29 102 8M7 21Q55 42 103 21"/>
+ <path stroke="#869dff" d="M8 35Q53 50 105 35M8 48Q51 61 105 48"/>
+ <path stroke="#c190ff" d="M7 61Q56 73 104 61M7 74Q56 85 104 74"/>
+ <path stroke="#ff9ede" d="M9 86Q56 95 105 86"/></g>
+ <use href="#flare" fill="#ffcd87" transform="translate(102 19) scale(.56)"/>
+ <circle cx="10" cy="76" r="4" fill="#ffa4ec"/>
+</svg>
+<svg class="rings" viewBox="0 0 168 112">
+ <defs><linearGradient id="blush" x2="0" y2="1"><stop stop-color="#ffe2a0"/><stop offset=".52" stop-color="#ff91ba"/><stop offset="1" stop-color="#b583ff"/></linearGradient></defs>
+ <g transform="translate(83 56) rotate(30)">
+ <path fill="url(#blush)" d="M-40 9A41 41 0 1 1 40 9Q0 14-40 9M-32 26Q0 30 32 26A41 41 0 0 1-32 26"/>
+ <path fill="#ffabd9" d="M-46-13C-130-6-74 15 0 15S130-6 46-13L46-18C203-12 95 24 0 24S-203-12-46-18Z"/>
+ </g>
+ <use href="#flare" fill="#b7edff" transform="translate(133 22) rotate(20) scale(.68)"/>
+ <use href="#flare" fill="#fff3ae" transform="translate(27 82) scale(.5)"/>
+ <circle cx="147" cy="42" r="3" fill="#fd98ce"/>
+</svg>
+<svg class="luna" viewBox="0 0 134 94">
+ <path fill="#9de5ff" fill-rule="evenodd" d="M43 16A36 36 0 1 0 99 66Q84 78 64 74Q26 60 43 16M48 58a5 5 0 1 0 10 0 5 5 0 1 0-10 0"/>
+ <path d="M49 13A36 36 0 0 1 103 57" stroke="#97cbff" stroke-width="2.4" fill="none"/>
+ <circle fill="#bb99ff" cx="58" cy="24" r="8"/><circle fill="#fc9de0" cx="73" cy="34" r="4"/><circle fill="#ffca98" cx="49" cy="46" r="3"/>
+ <use href="#flare" fill="#ffc881" transform="translate(16 46) scale(.54)"/>
+ <use href="#flare" fill="#fda2ee" transform="translate(114 70) rotate(23) scale(.62)"/>
+</svg>
 </div>
 <div class="sky-choice wrap" role="group" aria-label="Sky">
 <button data-sky="space" aria-pressed="true">Cosmos</button>

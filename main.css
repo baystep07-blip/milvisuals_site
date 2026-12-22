@@ -148,12 +148,12 @@ fieldset{border:1px solid var(--line);border-radius:12px;min-width:0}
 }
 .home[data-scene="dusk"]:before{background-size:cover;background-position:center}
 .ink{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.ink svg{position:absolute;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:4;filter:drop-shadow(0 2px 4px #07071188)}
-.spark{width:clamp(48px,6vw,96px);right:34%;top:28%;color:#c2b6ff;transform:rotate(-14deg)}
-.halo{width:clamp(54px,6vw,94px);right:7%;top:61%;color:#ffbfe8;transform:rotate(9deg)}
-.streak{width:clamp(70px,8vw,130px);right:23%;top:73%;color:#b0dbff;transform:rotate(-5deg)}
+.ink svg{position:absolute;filter:drop-shadow(0 2px 5px #08061699)}
+.bands{width:clamp(65px,6vw,105px);right:36%;top:24%}
+.rings{width:clamp(102px,10vw,166px);right:6%;top:59%}
+.luna{width:clamp(70px,7vw,110px);right:29%;top:72%}
 @media(max-width:760px){
- .spark{width:40px;top:152px;right:9%}
- .halo{width:46px;top:clamp(225px,61vw,315px);right:10%}
- .streak{width:60px;top:210px;right:auto;left:8%}
+ .bands{width:48px;right:6%;top:145px}
+ .rings{width:76px;right:6%;top:clamp(220px,60vw,310px)}
+ .luna{width:58px;left:8%;top:205px}
 }
