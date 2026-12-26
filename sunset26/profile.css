@@ -1,0 +1,13 @@
+@font-face{font-family:Manrope;src:url(assets/manrope.ttf)}@font-face{font-family:Ink;src:url(assets/signature.ttf)}
+body.profile{--muted:#c7bbb1;--green:#ff8a37;--accent:#ff8632;--card:#15110f;--panel:#141211;--line:#ffffff24;background:linear-gradient(90deg,#090706ed,#160a0270),linear-gradient(transparent 25%,#090909 94%),url(assets/sunset.png) center/cover fixed,#090909;min-height:100vh;color:white;font-family:Manrope,sans-serif}
+body.profile .bar{max-width:none;width:100%;padding:0 6%;min-height:82px;background:#08050366;backdrop-filter:blur(16px)}
+.profile .bar .brand{font:800 23px Manrope;gap:10px;letter-spacing:-1px}.profile .bar nav{color:white;font:650 14px Manrope}.profile .bar a:hover,.profile footer a:hover{color:#ff9244}
+.profile .profile-card,.profile .people,.profile dialog{background:#100e0df2;border:1px solid #ffffff25;border-radius:24px;box-shadow:0 16px 60px #0005;backdrop-filter:blur(18px)}
+.profile .profile-card h1,.profile .people h2{font:750 clamp(26px,3vw,36px) Manrope;letter-spacing:-1px;margin:0 0 6px}
+.profile .profile-page{padding:65px 0}
+.profile .profile-page:before{content:'MilVisuals';grid-column:1/-1;font:clamp(55px,7vw,98px)/1 Ink;color:#fff;transform:rotate(-4deg);width:fit-content;text-shadow:0 5px 20px #0006}
+.profile .profile-modes button[aria-pressed=true],.profile .profile-card .primary{background:linear-gradient(115deg,#ff882f,#fa6009);color:white;border-color:#ffaf71;font-weight:750}
+.profile input:not([type=color]),.profile textarea,.profile select{background-color:#090909;color:white;border-color:#ffffff26}.profile input:focus,.profile textarea:focus{outline-color:#ff731e}
+.profile .profile-modes button,.profile .button,.profile input,.profile label{font-family:Manrope,sans-serif}
+.profile footer,.profile .legal{color:#ddcdbf}
+@media(max-width:940px){body.profile .bar{display:flex;flex-direction:column;align-items:start;padding:15px 5%;gap:12px}.profile .bar nav{display:flex;width:100%;overflow:auto;white-space:nowrap;flex-wrap:nowrap;gap:18px}.profile .profile-page{padding:30px 0;grid-template-columns:100%}}
