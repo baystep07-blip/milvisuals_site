@@ -1,0 +1,25 @@
+name: Publish signed Mivon 2.1
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/mivon21.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eu
+          curl --retry 3 -fsSL "$(cat .github/mivon21/url)" -o model.gguf
+          cat .github/mivon21/start model.gguf .github/mivon21/end > Mivon-Ai.apk
+          echo 'd8e68446b6424f1c4543c96b92299228620530e439a3ce66abf250aef24209a0  Mivon-Ai.apk' | sha256sum -c -
+          bt=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$bt/apksigner" verify Mivon-Ai.apk
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload mivon-2.1 Mivon-Ai.apk
+          gh release edit mivon-2.1 --draft=false --latest=false
