@@ -1,165 +1,37 @@
 <!doctype html>
-<html lang="en" translate="no">
-<head>
-<meta name="google" content="notranslate">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080910">
-<title>MilVisuals · Minecraft Java Edition</title>
-<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/onest.ttf" as="font" type="font/ttf" crossorigin>
-<meta name="description" content="MilVisuals for Minecraft Java 26.2. Customize skies, particles and HUD. Download MilLauncher for Windows or mobile.">
-<style>
-.site-loader[hidden]{display:none}
-.site-loader{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:#08090d;color:#f7f7f8;font-family:Onest,system-ui,sans-serif;transition:opacity .65s ease,visibility .65s}
-.loader-content{width:min(260px,76vw);text-align:center}
-.loader-logo{display:block;width:76px;height:76px;margin:0 auto 22px;object-fit:contain}
-.loader-name{font-size:20px;font-weight:600;letter-spacing:-.055em}
-.loader-meta{display:flex;justify-content:space-between;gap:16px;margin-top:35px;color:#aaaeb9;font-size:11px;font-variant-numeric:tabular-nums}
-.loader-track{height:3px;margin-top:11px;overflow:hidden;border-radius:3px;background:#ffffff18}
-.loader-fill{height:100%;width:0;background:#f3f3f5;border-radius:inherit;transition:width .35s ease}
-.site-loader.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
-html.is-booting{overflow:hidden}
-html.is-booting .home>:not(.site-loader):not(script){opacity:0!important;pointer-events:none}
-.home>:not(.site-loader):not(script){transition:opacity .7s ease}
-@media(prefers-reduced-motion:reduce){.site-loader,.loader-fill,.home>:not(.site-loader):not(script){transition:none}}
-
-.site-loader{overflow:hidden;isolation:isolate}
-.loader-content{position:relative;z-index:1}
-.loader-sky{position:absolute;inset:0;overflow:hidden;pointer-events:none;mask-image:radial-gradient(ellipse 220px 190px at 50% 50%,transparent 10%,#000 85%)}
-.loader-plane{position:absolute;inset:-5%;animation:loaderSkyDrift 50s linear infinite alternate}
-.loader-plane-near{animation-duration:28s;animation-direction:alternate-reverse}
-.loader-star{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:var(--a);animation:loaderTwinkle var(--t) ease-in-out infinite;animation-delay:var(--d)}
-.loader-star-bright::after{content:"";position:absolute;inset:-3px;background:linear-gradient(transparent 43%,#ffffff66 50%,transparent 57%),linear-gradient(90deg,transparent 43%,#ffffff66 50%,transparent 57%)}
-.loader-comet{position:absolute;left:78%;top:22%;width:150px;height:1px;background:linear-gradient(90deg,transparent,#ffffffcc);opacity:0;animation:loaderComet 7s ease-out .15s infinite;transform:rotate(-28deg)}
-.loader-logo{animation:loaderLogoArrive .65s cubic-bezier(.2,.7,.2,1) both}
-@keyframes loaderTwinkle{0%,100%{opacity:var(--a)}50%{opacity:.12}}
-@keyframes loaderSkyDrift{from{transform:translate3d(-1%,-1%,0)}to{transform:translate3d(3%,2%,0)}}
-@keyframes loaderComet{0%{opacity:0;transform:translate3d(0,0,0) rotate(-28deg)}4%{opacity:.8}20%,100%{opacity:0;transform:translate3d(-410px,210px,0) rotate(-28deg)}}
-@keyframes loaderLogoArrive{from{opacity:0;transform:translateY(7px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
-@media(max-width:760px){.loader-star:nth-child(3n){display:none}.loader-comet{left:93%;top:25%;width:95px}}
-@media(prefers-reduced-motion:reduce){.loader-plane,.loader-star,.loader-comet,.loader-logo{animation:none}.loader-comet{display:none}}
-</style>
-<script>
-document.documentElement.classList.add('is-booting');
-window.milBootFailsafe=setTimeout(function(){
- document.documentElement.classList.remove('is-booting');
- var loader=document.getElementById('site-loader');if(loader)loader.remove();
- document.querySelectorAll('[data-boot-inert]').forEach(function(el){el.inert=false;el.removeAttribute('data-boot-inert')});
-},8000);
-</script>
-<script src="/boot.js?v=1" defer></script>
-<link rel="stylesheet" href="/main.css?v=12">
-<script src="/language.js?v=8" defer></script>
-
-<style>
-.newyear{position:relative;z-index:1;width:min(520px,100%);margin:28px 0 0;padding:18px 20px;border:1px solid #ffffff24;border-radius:18px;background:#111219cc;color:#fff}
-.newyear-values[hidden]{display:none}.newyear-label{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:#bdbfc9}.newyear-values{display:flex;align-items:center;gap:clamp(14px,4vw,28px);margin-top:12px}.newyear-unit{display:grid;gap:3px;min-width:44px}.newyear-unit strong{font-size:clamp(23px,5vw,32px);line-height:1;font-weight:650;font-variant-numeric:tabular-nums}.newyear-unit span,.newyear-zone{font-size:12px;color:#a7a8b2}.newyear-zone{display:block;margin-top:12px}
-@media(max-width:760px){.home .bar nav{position:static;display:flex;flex-wrap:wrap;justify-content:flex-start;gap:4px 12px}.home .bar nav a,.home .bar nav a:last-child{position:static;padding:9px 7px;white-space:nowrap}.home .bar nav a:last-child{padding:8px 12px}.newyear{padding:16px}.newyear-values{gap:18px}}
-
-/* Keep navigation and the sky selector in normal flow on small screens. */
-.home .bar nav{min-width:0;align-items:center}
-.home .bar nav a{flex:0 0 auto;white-space:nowrap;transform:none}
-@media(max-width:760px){
- .home .bar{height:auto;min-height:0;align-items:flex-start}
- .home .bar nav{height:auto;width:100%;justify-content:flex-start;gap:4px 12px}
- .home .bar nav a,.home .bar nav a:last-child{position:static;transform:none}
- .home .sky-choice{position:relative;top:auto;right:auto;left:auto;margin:12px 0 0 5%;z-index:2}
-}
-@media(min-width:761px){
- .home .bar{flex-wrap:nowrap}
- .home .bar nav{flex-wrap:nowrap;justify-content:flex-end}
- .home .bar nav a:first-child{position:static;transform:none}
-}
-@media(max-width:760px){
- .home .bar{display:block!important;min-height:0!important;height:auto!important;padding:27px 0 12px!important}
- .home .bar .brand{display:flex;margin-bottom:16px}
- .home .bar nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px!important;width:100%;height:auto!important;position:static!important;align-items:stretch}
- .home .bar nav a,.home .bar nav a:last-child{display:flex!important;align-items:center;justify-content:center;position:static!important;inset:auto!important;min-width:0;padding:10px 4px!important;white-space:nowrap;transform:none!important}
- .home .sky-choice{position:relative!important;top:auto!important;left:auto!important;right:auto!important;margin:12px 0 0 5%!important}
-}
-</style>
-</head>
-<body class="home" data-scene="space">
-<div class="site-loader" id="site-loader" role="status" aria-label="Загрузка MilVisuals" hidden>
-<div class="loader-sky" aria-hidden="true"><div class="loader-plane"><i class="loader-star loader-star-bright" style="--x:9.00%;--y:7.00%;--s:2.5px;--a:0.25;--t:3s;--d:-0.00s"></i><i class="loader-star" style="--x:46.17%;--y:68.73%;--s:1.4px;--a:0.37;--t:4s;--d:-0.73s"></i><i class="loader-star" style="--x:83.34%;--y:30.46%;--s:1.8px;--a:0.49;--t:5s;--d:-1.46s"></i><i class="loader-star" style="--x:20.51%;--y:92.19%;--s:1px;--a:0.61;--t:6s;--d:-2.19s"></i><i class="loader-star" style="--x:57.68%;--y:53.92%;--s:1.4px;--a:0.73;--t:7s;--d:-2.92s"></i><i class="loader-star" style="--x:94.85%;--y:15.65%;--s:1.8px;--a:0.25;--t:3s;--d:-3.65s"></i><i class="loader-star" style="--x:32.02%;--y:77.38%;--s:1px;--a:0.37;--t:4s;--d:-4.38s"></i><i class="loader-star" style="--x:69.19%;--y:39.11%;--s:1.4px;--a:0.49;--t:5s;--d:-5.11s"></i><i class="loader-star" style="--x:6.36%;--y:0.84%;--s:1.8px;--a:0.61;--t:6s;--d:-5.84s"></i><i class="loader-star" style="--x:43.53%;--y:62.57%;--s:1px;--a:0.73;--t:7s;--d:-6.57s"></i><i class="loader-star" style="--x:80.70%;--y:24.30%;--s:1.4px;--a:0.25;--t:3s;--d:-7.30s"></i><i class="loader-star loader-star-bright" style="--x:17.87%;--y:86.03%;--s:2.5px;--a:0.37;--t:4s;--d:-8.03s"></i><i class="loader-star" style="--x:55.04%;--y:47.76%;--s:1px;--a:0.49;--t:5s;--d:-8.76s"></i><i class="loader-star" style="--x:92.21%;--y:9.49%;--s:1.4px;--a:0.61;--t:6s;--d:-9.49s"></i><i class="loader-star" style="--x:29.38%;--y:71.22%;--s:1.8px;--a:0.73;--t:7s;--d:-10.22s"></i><i class="loader-star" style="--x:66.55%;--y:32.95%;--s:1px;--a:0.25;--t:3s;--d:-10.95s"></i><i class="loader-star" style="--x:3.72%;--y:94.68%;--s:1.4px;--a:0.37;--t:4s;--d:-11.68s"></i><i class="loader-star" style="--x:40.89%;--y:56.41%;--s:1.8px;--a:0.49;--t:5s;--d:-12.41s"></i><i class="loader-star" style="--x:78.06%;--y:18.14%;--s:1px;--a:0.61;--t:6s;--d:-13.14s"></i><i class="loader-star" style="--x:15.23%;--y:79.87%;--s:1.4px;--a:0.73;--t:7s;--d:-13.87s"></i><i class="loader-star" style="--x:52.40%;--y:41.60%;--s:1.8px;--a:0.25;--t:3s;--d:-14.60s"></i><i class="loader-star" style="--x:89.57%;--y:3.33%;--s:1px;--a:0.37;--t:4s;--d:-15.33s"></i><i class="loader-star loader-star-bright" style="--x:26.74%;--y:65.06%;--s:2.5px;--a:0.49;--t:5s;--d:-16.06s"></i><i class="loader-star" style="--x:63.91%;--y:26.79%;--s:1.8px;--a:0.61;--t:6s;--d:-16.79s"></i><i class="loader-star" style="--x:1.08%;--y:88.52%;--s:1px;--a:0.73;--t:7s;--d:-17.52s"></i><i class="loader-star" style="--x:38.25%;--y:50.25%;--s:1.4px;--a:0.25;--t:3s;--d:-18.25s"></i><i class="loader-star" style="--x:75.42%;--y:11.98%;--s:1.8px;--a:0.37;--t:4s;--d:-18.98s"></i><i class="loader-star" style="--x:12.59%;--y:73.71%;--s:1px;--a:0.49;--t:5s;--d:-19.71s"></i><i class="loader-star" style="--x:49.76%;--y:35.44%;--s:1.4px;--a:0.61;--t:6s;--d:-20.44s"></i><i class="loader-star" style="--x:86.93%;--y:97.17%;--s:1.8px;--a:0.73;--t:7s;--d:-21.17s"></i><i class="loader-star" style="--x:24.10%;--y:58.90%;--s:1px;--a:0.25;--t:3s;--d:-21.90s"></i><i class="loader-star" style="--x:61.27%;--y:20.63%;--s:1.4px;--a:0.37;--t:4s;--d:-22.63s"></i><i class="loader-star" style="--x:98.44%;--y:82.36%;--s:1.8px;--a:0.49;--t:5s;--d:-23.36s"></i><i class="loader-star loader-star-bright" style="--x:35.61%;--y:44.09%;--s:2.5px;--a:0.61;--t:6s;--d:-24.09s"></i><i class="loader-star" style="--x:72.78%;--y:5.82%;--s:1.4px;--a:0.73;--t:7s;--d:-24.82s"></i><i class="loader-star" style="--x:9.95%;--y:67.55%;--s:1.8px;--a:0.25;--t:3s;--d:-25.55s"></i></div><div class="loader-plane loader-plane-near"><i class="loader-star" style="--x:47.12%;--y:29.28%;--s:1px;--a:0.37;--t:4s;--d:-26.28s"></i><i class="loader-star" style="--x:84.29%;--y:91.01%;--s:1.4px;--a:0.49;--t:5s;--d:-27.01s"></i><i class="loader-star" style="--x:21.46%;--y:52.74%;--s:1.8px;--a:0.61;--t:6s;--d:-27.74s"></i><i class="loader-star" style="--x:58.63%;--y:14.47%;--s:1px;--a:0.73;--t:7s;--d:-28.47s"></i><i class="loader-star" style="--x:95.80%;--y:76.20%;--s:1.4px;--a:0.25;--t:3s;--d:-29.20s"></i><i class="loader-star" style="--x:32.97%;--y:37.93%;--s:1.8px;--a:0.37;--t:4s;--d:-29.93s"></i><i class="loader-star" style="--x:70.14%;--y:99.66%;--s:1px;--a:0.49;--t:5s;--d:-30.66s"></i><i class="loader-star" style="--x:7.31%;--y:61.39%;--s:1.4px;--a:0.61;--t:6s;--d:-31.39s"></i><i class="loader-star loader-star-bright" style="--x:44.48%;--y:23.12%;--s:2.5px;--a:0.73;--t:7s;--d:-32.12s"></i><i class="loader-star" style="--x:81.65%;--y:84.85%;--s:1px;--a:0.25;--t:3s;--d:-32.85s"></i><i class="loader-star" style="--x:18.82%;--y:46.58%;--s:1.4px;--a:0.37;--t:4s;--d:-33.58s"></i><i class="loader-star" style="--x:55.99%;--y:8.31%;--s:1.8px;--a:0.49;--t:5s;--d:-34.31s"></i><i class="loader-star" style="--x:93.16%;--y:70.04%;--s:1px;--a:0.61;--t:6s;--d:-35.04s"></i><i class="loader-star" style="--x:30.33%;--y:31.77%;--s:1.4px;--a:0.73;--t:7s;--d:-35.77s"></i><i class="loader-star" style="--x:67.50%;--y:93.50%;--s:1.8px;--a:0.25;--t:3s;--d:-36.50s"></i><i class="loader-star" style="--x:4.67%;--y:55.23%;--s:1px;--a:0.37;--t:4s;--d:-37.23s"></i><i class="loader-star" style="--x:41.84%;--y:16.96%;--s:1.4px;--a:0.49;--t:5s;--d:-37.96s"></i><i class="loader-star" style="--x:79.01%;--y:78.69%;--s:1.8px;--a:0.61;--t:6s;--d:-38.69s"></i><i class="loader-star" style="--x:16.18%;--y:40.42%;--s:1px;--a:0.73;--t:7s;--d:-39.42s"></i><i class="loader-star loader-star-bright" style="--x:53.35%;--y:2.15%;--s:2.5px;--a:0.25;--t:3s;--d:-40.15s"></i></div><span class="loader-comet"></span></div>
-<div class="loader-content">
-<img class="loader-logo" src="/assets/mark.svg" alt="" width="76" height="76" fetchpriority="high">
-<div class="loader-name">MilVisuals</div>
-<div class="loader-meta"><span data-loader-label>Подготовка</span><span data-loader-percent>0%</span></div>
-<div class="loader-track" role="progressbar" aria-label="Загрузка ресурсов сайта" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="loader-fill"></div></div>
-</div></div>
-
-<header class="bar wrap">
-<a class="brand" href="/home.html"><span class="festive-mark"><img src="/assets/mark.svg" alt="" width="38" height="38"><img class="santa-hat" src="/assets/santa-velvet.png" alt="" aria-hidden="true" width="54" height="48"></span>MilVisuals</a>
-<nav><a href="/home.html" aria-current="page">Home</a>
-<a href="/plans.html">Plans</a>
-<a href="/faq.html">FAQ</a>
-<a href="/support/">Support</a>
-<a href="/profile.html">Profile</a>
-</nav>
-</header>
-<div class="sky-stage" aria-hidden="true"><div class="sky-scene sky-cosmos"></div><div class="sky-scene sky-orbit"></div><div class="sky-scene sky-dusk"></div><span class="sky-meteor"></span><span class="sky-meteor sky-meteor-second"></span></div>
-<div class="stars" aria-hidden="true"></div>
-<div class="winter-snow" aria-hidden="true"></div>
-<div class="ink" aria-hidden="true">
-<svg class="bands" viewBox="0 0 120 100">
- <defs><clipPath id="disc"><circle cx="55" cy="51" r="39"/></clipPath>
- <path id="flare" d="M0-30 2-5 10-10 5-2 29 0 5 2 10 10 2 5 0 30-2 5-10 10-5 2-29 0-5-2-10-10-2-5Z"/></defs>
- <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#adfaff"/><stop offset=".48" stop-color="#889aff"/><stop offset="1" stop-color="#ff9ade"/></linearGradient>
- <circle cx="55" cy="51" r="39" fill="url(#ice)"/>
- <g clip-path="url(#disc)" transform="rotate(-12 55 51)" fill="none" stroke="#29205a" stroke-opacity=".75" stroke-width="4">
- <path d="M8 9Q55 33 102 9M8 21Q55 45 102 21M8 35Q55 57 102 35M8 49Q55 69 102 49M8 63Q55 81 102 63M8 77Q55 91 102 77"/></g>
- <circle cx="55" cy="51" r="38" fill="none" stroke="#eadfff" stroke-width="2"/>
- <use href="#flare" fill="#ffcd87" transform="translate(102 19) scale(.56)"/>
- <circle cx="10" cy="76" r="4" fill="#ffa4ec"/>
-</svg>
-<svg class="rings" viewBox="0 0 168 112">
- <defs><linearGradient id="blush" x2="0" y2="1"><stop stop-color="#ffe2a0"/><stop offset=".52" stop-color="#ff91ba"/><stop offset="1" stop-color="#b583ff"/></linearGradient></defs>
- <g transform="translate(84 56) rotate(29)">
- <ellipse rx="81" ry="18" fill="none" stroke="#d38afd" stroke-width="7"/>
- <circle r="41" fill="url(#blush)"/>
- <path d="M-36 17Q0 24 36 17" fill="none" stroke="#582979" stroke-opacity=".65" stroke-width="9"/>
- <path d="M-81 0A81 18 0 0 0 81 0" fill="none" stroke="#ffbadd" stroke-width="7"/>
- </g>
- <use href="#flare" fill="#b7edff" transform="translate(133 22) rotate(20) scale(.68)"/>
- <use href="#flare" fill="#fff3ae" transform="translate(27 82) scale(.5)"/>
- <circle cx="147" cy="42" r="3" fill="#fd98ce"/>
-</svg>
-<svg class="luna" viewBox="0 0 134 94">
- <radialGradient id="moon" cx=".75" cy=".2" r=".85"><stop stop-color="#d4c6ff"/><stop offset=".72" stop-color="#9482e1"/><stop offset="1" stop-color="#84e5ff"/></radialGradient>
- <circle cx="67" cy="44" r="36" fill="url(#moon)"/>
- <path d="M47 14A36 36 0 0 0 94 68A39 39 0 0 1 47 14" fill="#9de5ff"/>
- <circle fill="#6755b1" cx="58" cy="24" r="8"/><circle fill="#fc9de0" cx="73" cy="34" r="4"/><circle fill="#ffca98" cx="49" cy="46" r="3"/>
- <use href="#flare" fill="#ffc881" transform="translate(16 46) scale(.54)"/>
- <use href="#flare" fill="#fda2ee" transform="translate(114 70) rotate(23) scale(.62)"/>
-</svg>
-</div>
-<div class="sky-choice wrap" role="group" aria-label="Sky">
-<button data-sky="space" aria-pressed="true">Cosmos</button>
-<button data-sky="orbit" aria-pressed="false">Orbit</button>
-<button data-sky="dusk" aria-pressed="false">Dusk</button>
-</div>
-<script src="/stars.js?v=7"></script>
-<main class="wrap landing" id="download">
-<div class="lead">
-<div class="version">Minecraft Java <span>26.2</span></div>
-<h1>MilVisuals</h1>
-<div class="era-announcement" lang="ru"><strong>Новая Эра</strong><span>26.2 <span class="era-soon">уже скоро</span></span></div>
-<p>Visuals and HUD for Minecraft Java Edition.</p>
-<div class="actions">
-<button type="button" class="cta paused" disabled>Windows · Unavailable for now</button>
-<a class="secondary" href="/millauncher/">Mobile</a>
-</div>
-<p class="hint">Open the in-game menu with Right Shift.</p>
-<section class="newyear" lang="ru" aria-labelledby="newyear-title"><div class="newyear-label" id="newyear-title">До Нового года 2027</div><div class="newyear-values" id="newyear-values" aria-label="До Нового года"><div class="newyear-unit"><strong data-ny="days">—</strong><span>дней</span></div><div class="newyear-unit"><strong data-ny="hours">—</strong><span>часов</span></div><div class="newyear-unit"><strong data-ny="minutes">—</strong><span>минут</span></div><div class="newyear-unit"><strong data-ny="seconds">—</strong><span>секунд</span></div></div><span class="newyear-zone">По московскому времени</span></section>
-<script>
-(function(){var target=Date.parse('2027-01-01T00:00:00+03:00'), title=document.getElementById('newyear-title'), values=document.getElementById('newyear-values');function update(){var seconds=Math.max(0,Math.floor((target-Date.now())/1000));if(seconds===0){title.textContent='С Новым годом!';values.hidden=true;clearInterval(timer);return}var v={days:Math.floor(seconds/86400),hours:Math.floor(seconds%86400/3600),minutes:Math.floor(seconds%3600/60),seconds:seconds%60};Object.keys(v).forEach(function(k){values.querySelector('[data-ny="'+k+'"]').textContent=String(v[k]).padStart(2,'0')})}var timer=setInterval(update,1000);update()})();
-</script>
-</div>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0908"><title>MilVisuals 26.2 — скоро</title>
+<link rel="icon" href="sunset26/assets/mark.svg"><link rel="preload" href="sunset26/assets/signature.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="sunset26/style.css">
+<script defer src="sunset26/catalog.js"></script><script defer src="sunset26/app.js"></script></head>
+<body>
+<header><div class="wrap top"><a href="#home" class="brand"><img src="sunset26/assets/mark.svg" alt="">MilVisuals</a>
+<nav id="nav"><a href="#home">Главная</a><a href="#gui">Интерфейс</a><a href="#plans">Тарифы</a><a href="#news">Новости</a><a href="#support">Поддержка</a></nav>
+<div class="right"><a class="profile glass" href="/profile.html"><i data-i="user"></i>Профили</a><button id="menu" aria-label="Меню" aria-expanded="false"><i data-i="menu"></i></button></div></div></header>
+<main id="home">
+<section class="hero"><div class="light"></div><div id="sparks"></div>
+<div class="wrap intro"><div class="over"><span class="badge"><b></b>Скоро</span><span class="eyebrow">Minecraft Java Edition</span></div>
+<h1>MilVisuals<span>26.2<svg viewBox="0 0 210 36"><path d="M1 31Q85 -5 208 5Q93 6 14 35L23 29Z M36 32Q123 6 192 9Q101 13 36 32Z"/></svg></span></h1>
+<p>Настрой Minecraft под себя — от первых частиц<br class="desktop"> до последней детали HUD.</p>
+<div class="actions"><a class="primary" href="#gui"><i data-i="grid"></i>Открыть GUI</a><a href="https://t.me/milvisuals" class="glass" target="_blank" rel="noopener"><i data-i="plane"></i>Telegram</a></div>
+</div><div class="wrap horizon"><a href="#gui"><i data-i="mouse"></i>Листай вниз</a><span><i data-i="sun"></i> <em>Sunset</em></span></div></section>
+<section class="wrap block" id="gui"><div class="heading"><div><div class="eyebrow line">Интерактивное демо</div><h2>Попробуй <em>GUI</em></h2></div><p>Включай модули и меняй настройки.<br>Изменения сохраняются в этом браузере.</p></div>
+<div id="client"><div id="bar"><div class="brand"><img src="sunset26/assets/mark.svg" alt="">MilVisuals</div><label class="search"><i data-i="search"></i><input id="search" placeholder="Поиск модулей…" aria-label="Поиск модулей"><kbd>/</kbd></label><div class="tools"><button data-tab="11" title="Избранное"><i data-i="star"></i></button><button data-tab="10" title="Настройки"><i data-i="gear"></i></button><button id="expand" title="Развернуть"><i data-i="expand"></i></button><button id="close" title="Закрыть GUI"><i data-i="close"></i></button></div></div>
+<div id="layout"><aside id="side"></aside><div id="content"></div></div></div>
+<div id="reopen" hidden><button class="primary"><i data-i="grid"></i>Открыть GUI</button></div>
+<div class="hint"><span><kbd>ПКМ</kbd> Свернуть настройки</span><span><kbd>СКМ</kbd> Назначить клавишу</span><button id="reset"><i data-i="reset"></i> Сбросить демо</button></div></section>
+<section id="plans" class="wrap block"><div class="heading"><div><div class="eyebrow line">Тарифы</div><h2>Выбери <em>свой</em> доступ</h2></div></div><div class="offers">
+<article><div class="planIcon"><i data-i="box"></i></div><h3>Free</h3><p>Для знакомства с MilVisuals</p><strong>Бесплатно</strong><ul><li>Визуальные эффекты</li><li>Настройки HUD</li><li>Доступ к MilLauncher</li></ul><a href="#gui" class="glass">Попробовать GUI <i data-i="arrow"></i></a></article>
+<article class="premium"><div class="planIcon"><i data-i="crown"></i></div><em>Premium</em><h3>Premium</h3><p>Для тех, кто поддерживает проект</p><strong>100 <i data-i="star"></i> <small>/ 30 дней</small></strong><ul><li>Всё, что входит в Free</li><li>Значок Premium в профиле</li><li>Значок Premium в лаунчере</li></ul><a href="https://t.me/milesadminoplata" target="_blank" rel="noopener" class="primary">Узнать о Premium <i data-i="arrow"></i></a></article>
+<article><div class="planIcon"><i data-i="video"></i></div><h3>Media</h3><p>Для авторов видео и стримов</p><strong>По заявке</strong><ul><li>Все возможности Premium</li><li>Значок Media</li><li>Бесплатно после одобрения</li></ul><a class="glass" href="#support">Подать заявку <i data-i="arrow"></i></a></article>
+</div></section>
+<section class="wrap block" id="news"><div class="heading"><div><div class="eyebrow line">Новости</div><h2>Что нового в <em>MilVisuals</em></h2></div></div><div class="newsgrid">
+<article><span class="badge">Анонс</span><h3>MilVisuals 26.2 уже на подходе</h3><p>Новый интерфейс, эффекты и косметику можно попробовать на сайте ещё до выхода версии.</p><a href="#gui">Изучить интерфейс <i data-i="arrow"></i></a></article>
+<article><span class="badge">Эффекты</span><h3>Шесть новых стилей Target Glow</h3><p>Птицы, сканирование, карты, стеклянные следы, пыль и металлические орбиты Argent.</p><button id="checkGlow">Перейти к модулю <i data-i="arrow"></i></button></article></div></section>
+<section class="wrap block" id="support"><div class="heading"><div><div class="eyebrow line">Поддержка</div><h2>Есть вопросы?</h2></div><a class="glass" href="https://milvisuals.xyz/support/" target="_blank" rel="noopener">Написать в поддержку <i data-i="arrow"></i></a></div>
+<details><summary>Когда выйдет MilVisuals 26.2?</summary><p>Точной даты пока нет. Анонс появится в новостях и Telegram.</p></details>
+<details><summary>Перенесутся ли мои настройки в игру?</summary><p>Настройки демо сохраняются только в этом браузере. В разделе «Конфиги» можно сохранить несколько вариантов и переключаться между ними.</p></details>
+<details><summary>Как получить Media?</summary><p>Оставь заявку в поддержке. Укажи ник и добавь ссылку на канал с примерами видео или стримов.</p><a href="https://milvisuals.xyz/support/" target="_blank" rel="noopener">Открыть поддержку ↗</a></details></section>
 </main>
-<footer class="wrap" style="flex-wrap:wrap"><span>© MilVisuals</span><a href="/rules.html">Rules</a><a href="/terms.html">Условия пользования</a><a href="https://t.me/milvisuals" target="_blank" rel="noopener noreferrer" aria-label="MilVisuals on Telegram" title="Telegram" style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;color:#fff"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M21.94 4.65c.3-1.23-.47-1.71-1.35-1.38L2.15 10.38c-1.26.5-1.24 1.2-.22 1.52l4.72 1.47 1.83 5.55c.23.64.12.9.78.9.51 0 .74-.24 1.02-.51l2.27-2.21 4.72 3.49c.87.48 1.5.23 1.72-.81L21.94 4.65ZM7.39 13.03l10.65-6.72c.53-.32 1.02-.15.62.2l-8.79 7.93-.34 3.63-2.14-5.04Z"/></svg></a></footer>
-<small class="wrap legal">MilVisuals is not affiliated with Mojang or Microsoft.</small>
-</body>
-</html>
+<footer><div class="wrap"><div class="foot"><a class="brand" href="#home"><img src="sunset26/assets/mark.svg" alt="">MilVisuals</a><a target="_blank" rel="noopener" href="https://t.me/milvisuals"><i data-i="plane"></i> Telegram</a><button data-doc="terms">Условия</button><button data-doc="rules">Правила</button><a href="#home" class="up" aria-label="Наверх">↑</a></div><div class="foot sub"><span>© MilVisuals</span><span>MilVisuals не связан с Mojang и Microsoft.</span></div></div></footer>
+<dialog><button id="dismiss" aria-label="Закрыть"><i data-i="close"></i></button><div id="modal"></div></dialog><div id="toast" role="status"></div>
+</body></html>
+
