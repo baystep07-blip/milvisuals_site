@@ -1,11 +1,48 @@
-<!doctype html>
-<html lang="ru">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ошибка 105</title>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MilVisuals — визуалы для Minecraft</title><link rel="icon" href="mil-motion-v1/logo.webp">
 <style>
-body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#080808;color:#fafafa}
-h1{margin:0;font:600 clamp(32px,7vw,92px)/1.1 system-ui,sans-serif;letter-spacing:-.045em}
-</style>
-<h1>Ошибка 105</h1>
-</html>
+@font-face{font-family:Mil;src:url(mil-motion-v1/onest.ttf);font-weight:100 900;font-display:swap}@font-face{font-family:Title;src:url(mil-motion-v1/unbounded.ttf);font-weight:100 900;font-display:swap}*{box-sizing:border-box}html{background:#080c18;color:white;scroll-behavior:smooth}body{margin:0;font:560 16px Mil,Arial,sans-serif}a,button{color:inherit;text-decoration:none;font:inherit}a:hover{color:#acdfff}header,footer,nav,a,button,.styles,.line{display:flex;align-items:center;gap:10px}header,footer,.line{justify-content:space-between}header{padding:26px 5%;position:absolute;width:100%;z-index:3;font-size:14px}.brand{font-family:Title;font-weight:650;font-size:17px;letter-spacing:-1px}.brand img{width:48px;margin:-6px;mask:url(mil-motion-v1/logo.webp) center/contain luminance}nav{gap:36px}.tg,button,.go{border:1px solid #ffffff45;border-radius:16px;padding:13px 21px;background:#10193544;backdrop-filter:blur(18px)}.tg:hover,.go:hover{background:#ffffff24;color:white}
+main{position:relative;isolation:isolate;overflow:hidden;min-height:max(660px,100svh);display:flex;align-items:center;padding:100px 6% 130px;background:#090f2b}
+.scene{position:absolute;width:max(100%,146svh,960px);aspect-ratio:1672/941;top:50%;left:59%;transform:translate(-59%,-50%);z-index:-3}
+.sky,.scene:after{position:absolute;inset:0;content:''}.sky{background:url(mil-motion-v1/sky.webp) center/cover;transition:filter 1s}.scene:after{background:linear-gradient(#090f2b,transparent 12%,transparent 80%,#080c18)}
+main:after{position:absolute;inset:0;content:'';z-index:-1;background:linear-gradient(90deg,#050a21a8,transparent 61%),linear-gradient(#05092070,transparent 22%,transparent 62%,#080c18)}
+.player{width:12%;filter:drop-shadow(2px 6px 5px #02061970)}.scene .player{background:radial-gradient(ellipse 43% 4% at 50% 92%,#10091495,transparent);position:absolute;width:8.4%;transform:translate(-50%,-92%)}.scene .player:nth-of-type(1){left:59%;top:52.8%}.scene .player:nth-of-type(2){left:72%;top:51%;width:7.6%}.scene .player:nth-of-type(3){left:66.7%;top:53.5%;width:9.3%}
+h1,h2,h3,p{margin:0}h1{font-family:Title;font-weight:740;font-size:min(6.7vw,130px);letter-spacing:-.058em;line-height:1.18;margin:12px 0 18px}h1 span{color:#a6d9ff}small{font-size:11px;letter-spacing:2.1px;text-transform:uppercase;color:#b9dfff}p{font:430 17px/1.55 Mil;color:#c9d3e6}.intro p{max-width:390px;color:#edf2ff;text-shadow:0 2px 8px #101435}.actions{display:flex;gap:12px;margin-top:31px;font-size:15px}.actions button{background:#dcecff;color:#111c31;cursor:not-allowed;text-align:left}.actions b{display:block;font-size:11px;color:#485a76}.go{gap:22px}.line{position:absolute;bottom:5%;left:6%;right:6%;font-size:13px}.styles button{padding:0;width:64px;height:43px;cursor:pointer;border-radius:11px;overflow:hidden;transition:.3s}.styles button:before{content:'';width:100%;height:100%;background:url(mil-motion-v1/sky.webp) left center/220% auto;filter:var(--filter)}.styles button[aria-pressed=true]{outline:2px solid white;outline-offset:3px}.styles button:hover{transform:translateY(-4px)}.styles{gap:14px}.styles output{margin-right:10px}
+section,footer{width:min(1120px,88%);margin:auto;padding:80px 0}h2{font-family:Title;font-size:clamp(25px,3.5vw,54px);letter-spacing:-.05em;margin-bottom:34px}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}article{background:#111727;border:1px solid #ffffff12;padding:26px;border-radius:26px}h3{font-size:24px;margin:24px 0 10px}.demo{height:152px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:linear-gradient(#05092430,#05092460),url(mil-motion-v1/sky.webp) center/cover;gap:4px}.demo .player{width:17%;transition:.3s}.demo .player:hover{scale:1.2}.demo:first-child{overflow:hidden}details,footer{border-top:1px solid #ffffff25;padding:22px 0}summary{cursor:pointer;list-style:none;font-size:19px}summary:after{content:'+';float:right}details[open] summary:after{content:'−'}details p{margin-top:14px}footer{font-size:13px;color:#afbdd4}
+@media(max-width:950px){.cards{grid-template-columns:1fr}.demo .player{width:min(17%,75px)}nav{gap:15px}.intro p{max-width:315px}.actions>*{padding:12px}.go{gap:6px}}
+@media(max-width:760px){nav,.down{display:none}header{padding:17px 5%}.tg{padding:10px 14px}main{align-items:flex-start;min-height:max(100svh,calc(388px + 96vw));padding:90px 5% 0;text-align:center;justify-content:center}.scene{width:170vw;left:50%;top:calc(330px + 46vw);transform:translate(-65%,-50%)}main:after{background:linear-gradient(#090f2b 260px,transparent 380px,transparent 78%,#080c18 98%)}h1{font-size:13.5vw;margin:5px 0 9px}.intro p{font-size:15px;margin:auto}.actions{justify-content:center;font-size:13px;margin-top:16px}.line{bottom:24px;justify-content:center}.styles{flex-wrap:wrap;justify-content:center;gap:10px}.styles output{width:100%;margin:0 0 4px}.styles button{width:49px;height:34px}section{padding:42px 0}article{padding:18px}footer{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style><link rel="stylesheet" href="mil-motion-v1/motion.css">
+<header><a class="brand" href="#"><img src="mil-motion-v1/logo.webp" alt="">MilVisuals</a><nav><a href="#features">Возможности</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a></nav><a class="tg" id="signin" href="/connect/">Войти ↗</a></header>
+<main><div class="scene"><div class="sky"></div><img class="player" src="mil-motion-v1/alex-3d.webp" alt="alex"><img class="player" src="mil-motion-v1/kai-3d.webp" alt="kai"><img class="player" src="mil-motion-v1/steve-3d.webp" alt="steve"></div>
+<div class="intro"><small>✦　Minecraft Java Edition</small><h1>Mil<span>Visuals</span></h1><p>Выбирай небо, меняй погоду и добавляй эффекты движения в Minecraft.</p>
+<div class="actions"><button disabled><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg><span>Скачать<b>Пока недоступно</b></span></button><a class="go" href="#features">Возможности ↓</a></div></div>
+<div class="line"><a class="down" href="#features">↓　Листай вниз</a><div class="styles" role="group" aria-label="Выбери небо"><output></output></div></div></main>
+<section id="features"><h2>Возможности</h2><div class="cards">
+<article><div class="demo skyDemo" style="background-position:left bottom;background-size:190%"></div><h3>Небо и погода</h3><p>Подбери оттенок неба и плотность тумана. На острове вверху можно попробовать пять вариантов освещения.</p></article>
+<article><div class="demo"><img class="player" src="mil-motion-v1/sunny-3d.webp" alt="sunny"><img class="player" src="mil-motion-v1/alex-3d.webp" alt="alex"><img class="player" src="mil-motion-v1/steve-3d.webp" alt="steve"><img class="player" src="mil-motion-v1/efe-3d.webp" alt="efe"><img class="player" src="mil-motion-v1/kai-3d.webp" alt="kai"></div><h3>Друзья</h3><p>Добавляй друзей по нику и узнавай их по скинам в списке игроков.</p></article></div></section>
+<section id="faq"><h2>Вопросы</h2><details><summary>Когда откроется скачивание?</summary><p>Лаунчер ещё в разработке. О выходе сообщим в Telegram.</p></details><details><summary>Как сменить небо на сайте?</summary><p>Выбери миниатюру под островом. Настройка меняет только вид этой страницы.</p></details><details><summary>Для какой игры нужен MilVisuals?</summary><p>Клиент разрабатывается для Minecraft Java Edition на компьютере.</p></details></section>
+<footer id="contacts">
+<div class="wrap">
+<div class="links">
+<div><a class="brand" href="#"><img src="mil-motion-v1/logo.webp" alt="">MilVisuals</a>
+<a class="social" href="https://t.me/milvisuals"><svg width="19" height="19" fill="#9fddff" viewBox="0 0 24 24"><path d="M2 11 21 3q2-1 1 3l-3 14q-.3 2-3 0l-6-4q-1-1 1-2l7-7-10 7-6-1q-2-1 0-2"/></svg>Telegram ↗</a></div>
+<div><h4>Помощь</h4><a href="#faq">FAQ</a><button data-open="help">Поддержка</button><button data-open="terms">Условия</button></div>
+<div><h4><label for="locale">Язык</label></h4><select id="locale"><option value="ru">Русский</option><option value="en">English</option></select></div>
+</div>
+<button id="fox" aria-label="Погладить лису"><img src="mil-motion-v1/fox.webp" alt=""></button>
+<div class="base"><span>© MilVisuals</span><a href="#">Наверх ↑</a></div>
+</div></footer>
+<dialog id="help"><form method="dialog"><button aria-label="Закрыть">×</button></form><h3>Поддержка</h3><p>Не получается скачать лаунчер? Загрузка пока закрыта. О релизе мы сообщим в канале MilVisuals.</p><p>Если не меняется небо, обнови страницу и выбери другую миниатюру под островом.</p><a href="https://t.me/milvisuals">Telegram ↗</a></dialog>
+<dialog id="terms"><form method="dialog"><button aria-label="Закрыть">×</button></form><h3>Условия использования</h3>
+<h4>Правила серверов</h4><p>Пользователь самостоятельно соблюдает правила сервера и проверяет, разрешены ли функции MilVisuals.</p>
+<h4>Блокировки</h4><p>Решения о блокировке принимает администрация сервера. Команда MilVisuals не отвечает за такие решения в пределах, допустимых законом.</p>
+<h4>Premium и возврат</h4><p>После покупки Premium средства не возвращаются, кроме случаев, когда возврат обязателен по закону или предусмотрен условиями оплаты.</p>
+<h4>Права пользователя</h4><p>MilVisuals предоставляется «как есть». Обязательные права пользователя, установленные законом, сохраняются.</p></dialog>
+<script>
+for(let j=0;j<44;j++){let p=document.createElement("i");p.style.cssText="left:"+(40+60*Math.random())+"%;top:"+(16+60*Math.random())+"%;width:"+(1+4*Math.random())+"px;height:3px;animation-delay:-"+12*Math.random()+"s";document.querySelector(".scene").append(p)};const group=document.querySelector('.styles')
+for(const [name,f] of Object.entries({'Закат':'none','Сумерки':'hue-rotate(42deg) saturate(1.3)','Полярная ночь':'hue-rotate(-68deg) brightness(.67)','Рассвет':'sepia(.57) brightness(1.23)','Лунный свет':'grayscale(.82) brightness(.75)'})){
+let b=document.createElement('button');b.title=name;b.setAttribute('aria-label',name);b.style.setProperty('--filter',f)
+b.onclick=()=>{group.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.sky,.skyDemo,.scene .player').forEach(x=>x.style.filter=x.classList.contains("player")?"contrast(1.24) saturate(1.32) drop-shadow(1px 2px 2px #41213366) brightness("+(f.includes(".67")?.64:f.includes(".75")?.77:1)+")":f);group.firstElementChild.textContent=(document.documentElement.lang==="en"?"Sky · ":"Небо · ")+b.title}
+group.append(b)}
+group.querySelector('button').click()
+</script><script src="mil-motion-v1/bottom.js"></script><script src="mil-motion-v1/light.js"></script><script>function authLabel(){let signed=false;try{signed=!!localStorage.getItem("milvisuals_auth_token")}catch{}document.getElementById("signin").textContent=(pick.value==="en"?(signed?"Profile":"Sign in"):(signed?"Профиль":"Войти"))+" ↗"}pick.addEventListener("change",authLabel);addEventListener("pageshow",authLabel);authLabel()</script></html>
