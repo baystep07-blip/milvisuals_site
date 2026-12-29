@@ -22,14 +22,55 @@ const roleLabels = {player: "Игрок", premium: "Премиум", moderator: 
 const planLabels = {premium: "Premium", beta: "Beta", supporter: "Supporter"};
 const faceIds = ['mil-emblem', 'mil-monogram', 'mil-forest', 'mil-aurora', 'mil-circuit'];
 const groups=faceIds.map((id,index)=>({id,label:['Тень','Иней','Спираль','Луна','Лёд'][index],category:'all'}));
-const link=/^#launch=(\d{4,5})-([a-f0-9]{48})$/.exec(location.hash);
+const link=/^#(?:launch|approve)=(\d{4,5})-([a-f0-9]{48})(?:-(\d{4}))?$/.exec(location.hash);
 if(link)history.replaceState(null,'',location.pathname);
-let sending=false;
-async function sendToLauncher(user){
+let sending=false, finished=false;
+const opened=new Date();
+function requestApproval(user){
+ if(!link||finished||sending)return;
+ document.getElementById('approve')?.remove();
+ const panel=document.createElement('dialog');
+ panel.id='approve';
+ panel.setAttribute('aria-labelledby','promptTitle');
+ panel.innerHTML=`<style>
+ #approve{margin:auto;width:min(410px,92vw);box-sizing:border-box;padding:28px;border-radius:24px;border:1px solid #b9dcff42;color:#eef7ff;background:linear-gradient(145deg,#1b334a,#0b1421 70%);box-shadow:0 20px 90px #0009;font:15px/1.5 system-ui;animation:appear .24s ease-out}
+ #approve::backdrop{background:#05111dcc;backdrop-filter:blur(10px)}
+ @keyframes appear{from{opacity:0;transform:translateY(9px)}}
+ #approve h2{font:650 24px system-ui;margin:9px 0}
+ #approve p{color:#b5c8db;margin:10px 0 18px}
+ #approve b{color:#b1dbff;letter-spacing:2px;font-size:12px}
+ #approve div{display:flex;gap:10px;justify-content:space-between;margin:10px 0}
+ #approve button{font:600 14px system-ui;padding:13px 5px;border:0;border-radius:14px;background:#203244;color:white;flex:1;cursor:pointer;transition:filter .18s}
+ #approve button:hover{filter:brightness(1.18)}
+ #approve button:last-child{background:#b7ddff;color:#07131e}
+ </style><b>MILLAUNCHER</b><h2 id="promptTitle">Подтвердить вход?</h2><p>Лаунчер получит ник и аватарку для офлайн-профиля. Пароль и доступ к аккаунту останутся в браузере.</p><div>Профиль<strong></strong></div><div>Устройство<strong>Этот ПК · Windows</strong></div><div>Время запроса<strong></strong></div><div>Код в лаунчере<strong></strong></div><p>Если ты не открывал лаунчер или код отличается, отклони запрос.</p><div><button>Отклонить</button><button>Подтвердить</button></div>`;
+ const fields=panel.querySelectorAll('strong');
+ fields[0].textContent=user.name;
+ fields[2].textContent=opened.toLocaleString('ru-RU');
+ fields[3].textContent=link[3]||'Старая версия';
+ const decide=allow=>{
+   if(!panel.open)return;
+   panel.close();panel.remove();
+   if(session.user!==user)return;
+   if(!allow)finished=true;
+   sendToLauncher(user,allow);
+ };
+ panel.oncancel=e=>{e.preventDefault();decide(false)};
+ panel.querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>decide(i===1));
+ document.body.append(panel);panel.showModal();
+}
+
+async function sendToLauncher(user,allow){
  if(!link||sending||Number(link[1])<1024||Number(link[1])>65535)return;
  sending=true;
  const banner=document.getElementById('bridge');
- banner.hidden=false;banner.textContent='Передаём ник и аватарку в лаунчер…';
+ banner.hidden=false;
+ if(!allow){
+   banner.textContent='Вход отклонён. Профиль не передан.';
+   if(link[3])fetch('http://127.0.0.1:'+link[1]+'/'+link[2],{method:'POST',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',body:'DECLINE',signal:AbortSignal.timeout(5000)}).catch(()=>{});
+   return;
+ }
+ banner.textContent='Передаём ник и аватарку в лаунчер…';
  try{
  const idx=faceIds.indexOf(user.avatar);
  const res=await fetch('http://127.0.0.1:'+link[1]+'/'+link[2],{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(10000),body:user.name+'|'+(idx<0?4:idx)});
@@ -44,7 +85,7 @@ async function sendToLauncher(user){
    copy.textContent='Скопировать '+code;
    copy.onclick=async()=>{try{await navigator.clipboard.writeText(code);copy.textContent='Скопировано · '+code}catch{window.prompt('Скопируй код профиля',code)}};
    retry.textContent='Повторить';
-   retry.onclick=()=>sendToLauncher(user);
+   retry.onclick=()=>requestApproval(user);
    for(const button of [copy,retry]){
      button.type='button';
      button.style.cssText='padding:8px 12px;margin:4px;border-radius:10px;background:#dfedff;color:#12243a;cursor:pointer';
@@ -94,7 +135,7 @@ function fillSettings(user = session.user) {
 function show(user) {
   session.user = user;
  document.body.classList.toggle('signed',!!user);
-  if(user)sendToLauncher(user);else document.getElementById('bridge').hidden=true;
+  if(user)requestApproval(user);else{document.getElementById('approve')?.remove();document.getElementById('bridge').hidden=true;}
   $("#account").hidden = !user;
   $("#guest").hidden = Boolean(user) || !api;
   $("#account-name").textContent = user ? (user.displayName || `@${user.name}`) : "MilVisuals";
