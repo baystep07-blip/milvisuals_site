@@ -35,7 +35,22 @@ async function sendToLauncher(user){
  const res=await fetch('http://127.0.0.1:'+link[1]+'/'+link[2],{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(10000),body:user.name+'|'+(idx<0?4:idx)});
  if(!res.ok)throw Error();
  banner.textContent='Профиль передан. Можно вернуться в лаунчер.';
- }catch{sending=false;banner.textContent='Нет связи с лаунчером. Разреши доступ к локальной сети и повтори вход из приложения.'}
+ }catch{
+   sending=false;
+   if(session.user!==user)return;
+   banner.textContent='Нет связи с лаунчером. Вставь код в окно входа или повтори передачу. ';
+   const copy=document.createElement('button'),retry=document.createElement('button');
+   const code='MV-'+user.name+'-'+(faceIds.includes(user.avatar)?faceIds.indexOf(user.avatar)+1:5);
+   copy.textContent='Скопировать '+code;
+   copy.onclick=async()=>{try{await navigator.clipboard.writeText(code);copy.textContent='Скопировано · '+code}catch{window.prompt('Скопируй код профиля',code)}};
+   retry.textContent='Повторить';
+   retry.onclick=()=>sendToLauncher(user);
+   for(const button of [copy,retry]){
+     button.type='button';
+     button.style.cssText='padding:8px 12px;margin:4px;border-radius:10px;background:#dfedff;color:#12243a;cursor:pointer';
+     banner.append(button);
+   }
+ }
 }
 const statusLine = $("#profile-status");
 
@@ -79,7 +94,7 @@ function fillSettings(user = session.user) {
 function show(user) {
   session.user = user;
  document.body.classList.toggle('signed',!!user);
-  if(user)sendToLauncher(user);
+  if(user)sendToLauncher(user);else document.getElementById('bridge').hidden=true;
   $("#account").hidden = !user;
   $("#guest").hidden = Boolean(user) || !api;
   $("#account-name").textContent = user ? (user.displayName || `@${user.name}`) : "MilVisuals";
