@@ -17,7 +17,7 @@ add('.go','Features ↓')
 add('.down','↓　Scroll down')
 add('section h2','Features','Questions')
 add('article h3','Sky and weather','Friends')
-add('article p','Choose a sky color and adjust the fog. Try six lighting presets on the island above.','Add friends by username and recognize their skins in the player list.')
+add('article p','Choose a sky color and adjust the fog. Try both skies on this page — Mist and Sunset.','Add friends by username and recognize their skins in the player list.')
 add('summary','When can I download the launcher?','How do I change the sky on this page?','Which game is MilVisuals for?')
 add('details p','The launcher is in development. We’ll announce its release on Telegram.','Select a thumbnail below the island. This only changes the appearance of this page.','We’re building MilVisuals for Minecraft Java Edition on desktop.')
 add('.links h4:first-child','Help')
@@ -34,7 +34,7 @@ pick.onchange=()=>{
  document.documentElement.lang=pick.value
  document.title=en?'MilVisuals — Minecraft visuals':'MilVisuals — визуалы для Minecraft'
  messages.forEach(([node,ru,eng])=>node.textContent=en?eng:ru)
- skies.forEach((b,i)=>{b.title=en?['Mist','Sunset','Twilight','Polar night','Dawn','Moonlight'][i]:names[i];b.setAttribute('aria-label',b.title)})
+ skies.forEach((b,i)=>{b.title=en?['Mist','Sunset'][i]:names[i];b.setAttribute('aria-label',b.title)})
  group.setAttribute('aria-label',en?'Choose a sky':'Выбери небо')
  group.querySelector('[aria-pressed=true]').click()
  foxButton.setAttribute('aria-label',en?'Pet the fox':'Погладить лису')
