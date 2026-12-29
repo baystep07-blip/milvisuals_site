@@ -14,9 +14,9 @@
 <link rel="stylesheet" href="/profile-editor.css?v=5">
 <link rel="stylesheet" href="/main.css?v=3">
 <script src="/sunset26/lang.js" defer></script>
-<script src="/profile.js?v=11" defer></script>
-<link rel="stylesheet" href="/sunset26/profile.css?v=2"></head>
-<body class="profile">
+<script src="/profile.js?v=15" defer></script>
+<link rel="stylesheet" href="/sunset26/profile.css?v=2"><style>.avatar-categories,.avatar-search{display:none!important}#avatar-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}#avatar-grid img{aspect-ratio:1;object-fit:cover}</style></head>
+<body class="profile"><div hidden id="bridge" style="padding:18px;background:#15345a;color:white;text-align:center"></div>
 <header class="bar wrap"><a class="brand" href="/"><img src="/sunset26/assets/mark.svg" width="40" alt="">MilVisuals</a>
 <nav><a href="/">Главная</a><a href="/#gui">Интерфейс</a><a href="/#plans">Тарифы</a><a href="/#news">Новости</a><a href="/support/">Поддержка</a><a href="/profile.html" aria-current="page">Профили</a></nav></header>
 <main id="main" class="wrap subpage profile-page">
@@ -31,7 +31,7 @@
     </script>
     <div class="profile-card" id="profile-card">
       <header class="profile-heading">
-        <img class="profile-avatar" id="account-avatar" src="assets/avatars/mil.png" alt="Profile Avatar">
+        <img class="profile-avatar" id="account-avatar" src="/connect/face4.jpg" alt="Profile Avatar">
         <div><h1>Profile</h1><p id="account-name">MilVisuals</p></div>
       </header>
       <p id="profile-status" class="profile-status" role="status" aria-live="polite">Checking the connection of profiles...</p>
@@ -55,10 +55,10 @@
             <input id="settings-name" name="displayName" maxlength="32" aria-describedby="settings-name-hint">
             <p class="profile-hint" id="settings-name-hint">The login name remains the same. The display name can be changed without losing the Minecraft binding.</p>
             <fieldset class="avatar-picker"><legend>Profile Avatar</legend>
-              <div class="avatar-editor-row"><img id="profile-avatar-preview" class="profile-avatar large" src="assets/avatars/mil.png" alt="Avatar preview">
+              <div class="avatar-editor-row"><img id="profile-avatar-preview" class="profile-avatar large" src="/connect/face4.jpg" alt="Avatar preview">
                 <input type="hidden" name="avatar" value="mil">
                 <div class="avatar-editor-actions"><button class="button" type="button" id="choose-avatar">Select from collection</button>
-                  <label class="button upload-button" for="avatar-upload">Upload photo</label><input id="avatar-upload" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+                  
                   <small>60 illustrations and own photography</small></div></div>
             </fieldset>
             <div class="profile-personalization">
@@ -85,18 +85,13 @@
         </section>
       </section>
       <dialog class="avatar-dialog" id="avatar-dialog" aria-labelledby="avatar-dialog-title">
-        <header><div><h2 id="avatar-dialog-title">Choose an avatar</h2><p>Illustrations by category</p></div><button class="dialog-close" type="button" data-close-dialog="avatar-dialog" aria-label="Close">×</button></header>
+        <header><div><h2 id="avatar-dialog-title">Choose an avatar</h2><p>Пять аватарок MilVisuals</p></div><button class="dialog-close" type="button" data-close-dialog="avatar-dialog" aria-label="Close">×</button></header>
         <label class="avatar-search"><span class="sr-only">Avatar search</span><input id="avatar-search" type="search" placeholder="Find avatar"></label>
         <nav class="avatar-categories" aria-label="Avatar categories">
           <button type="button" data-avatar-category="all" aria-pressed="true">All</button><button type="button" data-avatar-category="animal">Animals</button><button type="button" data-avatar-category="minecraft">Minecraft</button><button type="button" data-avatar-category="space">Space</button><button type="button" data-avatar-category="minimal">Minimalism</button><button type="button" data-avatar-category="cyber">Cyberpunk</button><button type="button" data-avatar-category="mil">MilVisuals</button>
         </nav><div class="avatar-grid" id="avatar-grid" role="listbox" aria-label="Avatar collection"></div>
       </dialog>
-      <dialog class="crop-dialog" id="crop-dialog" aria-labelledby="crop-title">
-        <header><div><h2 id="crop-title">Avatar cropping</h2><p>Drag the photo and adjust the scale</p></div><button class="dialog-close" type="button" data-close-dialog="crop-dialog" aria-label="Close">×</button></header>
-        <canvas id="crop-canvas" width="320" height="320" aria-label="Crop preview"></canvas>
-        <label class="crop-zoom">Scale<input id="crop-zoom" type="range" min="1" max="3" step="0.01" value="1"></label>
-        <div class="profile-save"><button class="button primary" type="button" id="save-crop">Crop and load</button><button class="button" type="button" data-close-dialog="crop-dialog">Cancel</button></div>
-      </dialog>
+      
       <section id="guest" hidden aria-label="Login and registration">
         <div class="profile-modes" role="group" aria-label="Action with profile">
           <button type="button" data-mode="login" aria-pressed="true">Login</button>

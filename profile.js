@@ -20,15 +20,23 @@ const session = {token: loadSavedToken(), user: null, category: "all", filter: "
 const avatarCache = new Map();
 const roleLabels = {player: "Игрок", premium: "Премиум", moderator: "Модератор", admin: "Администратор", developer: "Разработчик", beta_tester: "Бета-тестер"};
 const planLabels = {premium: "Premium", beta: "Beta", supporter: "Supporter"};
-const library = {
-  animal: [["pug","Мопс"],["cat","Кошка"],["deer","Олень"],["fox","Лиса"],["wolf","Волк"],["panda","Панда"],["raccoon","Енот"],["tiger","Тигр"],["bear","Медведь"],["rabbit","Кролик"],["owl","Сова"]],
-  minecraft: [["creeper","Крипер"],["enderman","Эндермен"],["piglin","Пиглин"],["allay","Эллей"],["villager","Житель"],["skeleton","Скелет"],["blaze","Блейз"],["slime","Слизень"],["axolotl","Аксолотль"],["bee","Пчела"],["wolf","Волк Minecraft"],["dragon","Дракон"],],
-  space: [["saturn","Сатурн"],["mars","Марс"],["neptune","Нептун"],["earth","Земля"],["moon","Луна"],["comet","Комета"],["nebula","Туманность"],["spiral","Спиральная галактика"],["eclipse","Затмение"],["star","Звезда"]],
-  minimal: [["orbit","Орбита"],["cube","Куб"],["wave","Волна"],["prism","Призма"],["hex","Гексагон"],["arc","Дуга"],["dot","Точки"],["line","Линия"],["leaf","Лист"],["mark","Знак"]],
-  cyber: [["visor","Визор"],["android","Андроид"],["pilot","Пилот"],["mask","Маска"],["scout","Разведчик"],["neon","Неон"],["hacker","Хакер"],["drone","Дрон"],["synth","Синт"]],
-  mil: [["emblem","Эмблема"],["monogram","Монограмма M"],["forest","Лес"],["aurora","Сияние"],["circuit","Контур"],["crown","Корона"],["rune","Руна"],["guardian","Страж"]],
-};
-const groups = Object.entries(library).flatMap(([category, items]) => items.map(([id, label]) => ({id: `${category}-${id}`, category, label})));
+const faceIds = ['mil-emblem', 'mil-monogram', 'mil-forest', 'mil-aurora', 'mil-circuit'];
+const groups=faceIds.map((id,index)=>({id,label:['Тень','Иней','Спираль','Луна','Лёд'][index],category:'all'}));
+const link=/^#launch=(\d{4,5})-([a-f0-9]{48})$/.exec(location.hash);
+if(link)history.replaceState(null,'',location.pathname);
+let sending=false;
+async function sendToLauncher(user){
+ if(!link||sending||Number(link[1])<1024||Number(link[1])>65535)return;
+ sending=true;
+ const banner=document.getElementById('bridge');
+ banner.hidden=false;banner.textContent='Передаём ник и аватарку в лаунчер…';
+ try{
+ const idx=faceIds.indexOf(user.avatar);
+ const res=await fetch('http://127.0.0.1:'+link[1]+'/'+link[2],{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(10000),body:user.name+'|'+(idx<0?4:idx)});
+ if(!res.ok)throw Error();
+ banner.textContent='Профиль передан. Можно вернуться в лаунчер.';
+ }catch{sending=false;banner.textContent='Нет связи с лаунчером. Разреши доступ к локальной сети и повтори вход из приложения.'}
+}
 const statusLine = $("#profile-status");
 
 function status(message = "", error = false, target = statusLine) {
@@ -36,33 +44,8 @@ function status(message = "", error = false, target = statusLine) {
   target.dataset.error = String(error);
 }
 
-function avatarPath(id, version = "") {
-  if (id === "custom") return `${api}/api/profile/avatar?v=${encodeURIComponent(version || Date.now())}`;
-  if (["mil", "mil-emblem", "mil-monogram"].includes(id || "mil")) return "assets/mark.svg?v=2";
-  return `assets/avatars/${encodeURIComponent(id || "mil")}.png`;
-}
-
-function showAvatar(node, id, version = "") {
-  if (!node) return;
-  node.dataset.avatar = id || "mil";
-  if (id !== "custom") {
-    node.src = avatarPath(id, version);
-  } else {
-    const key = `custom:${version || "latest"}`;
-    if (avatarCache.has(key)) node.src = avatarCache.get(key);
-    else {
-      node.src = "assets/mark.svg?v=2";
-      request(`/api/profile/avatar?v=${encodeURIComponent(version || "latest")}`, undefined, {response: "blob"})
-        .then(blob => {
-          const objectUrl = URL.createObjectURL(blob);
-          avatarCache.set(key, objectUrl);
-          if (node.dataset.avatar === "custom") node.src = objectUrl;
-        }).catch(() => {});
-    }
-  }
-  node.onerror = () => { node.onerror = null; node.src = "assets/mark.svg?v=2"; };
-}
-
+function avatarPath(id) {return '/connect/face'+(faceIds.includes(id)?faceIds.indexOf(id):4)+'.jpg'}
+function showAvatar(node,id){node.dataset.avatar=id;node.src=avatarPath(id)}
 function paintPreview(user = session.user, draft = false) {
   const form = $("#settings-form");
   const avatar = draft ? form.elements.avatar.value : user?.avatar || "mil";
@@ -95,6 +78,7 @@ function fillSettings(user = session.user) {
 
 function show(user) {
   session.user = user;
+  if(user)sendToLauncher(user);
   $("#account").hidden = !user;
   $("#guest").hidden = Boolean(user) || !api;
   $("#account-name").textContent = user ? (user.displayName || `@${user.name}`) : "MilVisuals";
@@ -245,74 +229,6 @@ for (const input of $$("#settings-form input, #settings-form select, #settings-f
   status("", false, $("#settings-status"));
 });
 
-const upload = $("#avatar-upload"), crop = $("#crop-canvas"), cropContext = crop.getContext("2d", {alpha: false});
-function drawCrop() {
-  if (!session.cropImage) return;
-  const image = session.cropImage, zoom = Number($("#crop-zoom").value), base = Math.max(crop.width / image.width, crop.height / image.height), scale = base * zoom;
-  const width = image.width * scale, height = image.height * scale;
-  const minX = crop.width - width, minY = crop.height - height;
-  session.cropOffset.x = Math.min(0, Math.max(minX, session.cropOffset.x));
-  session.cropOffset.y = Math.min(0, Math.max(minY, session.cropOffset.y));
-  cropContext.fillStyle = "#10111a";
-  cropContext.fillRect(0, 0, crop.width, crop.height);
-  cropContext.drawImage(image, (crop.width - width) / 2 + session.cropOffset.x, (crop.height - height) / 2 + session.cropOffset.y, width, height);
-}
-upload.addEventListener("change", () => {
-  const file = upload.files?.[0];
-  upload.value = "";
-  if (!file) return;
-  if (!/^image\/(png|jpeg|webp)$/.test(file.type) || file.size > 12 * 1024 * 1024) {
-    status("Выбери PNG, JPG или WebP размером до 12 МБ.", true, $("#settings-status"));
-    return;
-  }
-  if (session.cropUrl) URL.revokeObjectURL(session.cropUrl);
-  session.cropUrl = URL.createObjectURL(file);
-  const image = new Image();
-  image.onload = () => {
-    if (image.naturalWidth > 4096 || image.naturalHeight > 4096) { status("Размер фото должен быть не больше 4096×4096.", true, $("#settings-status")); return; }
-    session.cropImage = image;
-    session.cropOffset = {x: 0, y: 0};
-    $("#crop-zoom").value = "1";
-    drawCrop();
-    $("#crop-dialog").showModal();
-  };
-  image.onerror = () => status("Не удалось прочитать изображение.", true, $("#settings-status"));
-  image.src = session.cropUrl;
-});
-$("#crop-zoom").addEventListener("input", drawCrop);
-crop.addEventListener("pointerdown", event => { session.dragging = true; session.lastPointer = {x: event.clientX, y: event.clientY}; crop.setPointerCapture(event.pointerId); });
-crop.addEventListener("pointermove", event => {
-  if (!session.dragging) return;
-  session.cropOffset.x += event.clientX - session.lastPointer.x;
-  session.cropOffset.y += event.clientY - session.lastPointer.y;
-  session.lastPointer = {x: event.clientX, y: event.clientY};
-  drawCrop();
-});
-crop.addEventListener("pointerup", () => { session.dragging = false; });
-crop.addEventListener("pointercancel", () => { session.dragging = false; });
-
-$("#save-crop").addEventListener("click", async () => {
-  if (!session.token || !session.cropImage) return;
-  const button = $("#save-crop");
-  button.disabled = true;
-  status("Загружаем аватар…", false, $("#settings-status"));
-  try {
-    const blob = await new Promise((resolve, reject) => crop.toBlob(value => value ? resolve(value) : reject(new Error("Не удалось обработать изображение.")), "image/webp", .9));
-    if (blob.size > 512_000) throw new Error("После обрезки файл всё ещё больше 500 КБ.");
-    await request("/api/profile/avatar", blob, {method: "PUT", raw: true, headers: {"Content-Type": blob.type}});
-    const result = await request("/api/me");
-    session.user = result.user;
-    $("#settings-form").elements.avatar.value = "custom";
-    const previewUrl = URL.createObjectURL(blob);
-    session.objectUrl && URL.revokeObjectURL(session.objectUrl);
-    session.objectUrl = previewUrl;
-    for (const image of [$("#account-avatar"), $("#profile-avatar-preview")]) image.src = previewUrl;
-    $("#crop-dialog").close();
-    status("Фото загружено. Сохрани настройки профиля.", false, $("#settings-status"));
-  } catch (error) { status(error.message || "Не удалось загрузить аватар.", true, $("#settings-status")); }
-  finally { button.disabled = false; }
-});
-
 $("#settings-form").addEventListener("reset", event => {
   event.preventDefault();
   fillSettings(session.user);
@@ -372,11 +288,9 @@ async function loadPublicProfiles() {
       avatar.loading = "lazy";
       avatar.onerror = () => {
         avatar.onerror = null;
-        avatar.src = "/assets/avatars/mil.png";
+        avatar.src = avatarPath();
       };
-      avatar.src = member.avatar === "custom"
-        ? api + "/api/profiles/public-avatar/" + encodeURIComponent(member.name)
-        : "/assets/avatars/" + encodeURIComponent(member.avatar || "mil") + ".png";
+      avatar.src = avatarPath(member.avatar);
       const name = document.createElement("strong");
       name.textContent = member.displayName || member.name;
       row.append(avatar, name);

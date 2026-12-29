@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta name="google" content="notranslate">
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#120a05">
+<title>Profile · MilVisuals</title>
+<link rel="icon" type="image/png" sizes="96x96" href="./assets/mark.svg">
+<link rel="apple-touch-icon" href="./assets/mark.svg">
+<link rel="preload" href="./assets/manrope.ttf" as="font" type="font/ttf" crossorigin>
+<meta name="milvisuals-api" content="https://milvisuals-support.baystep07.workers.dev">
+<link rel="stylesheet" href="./profile-editor.css?v=5">
+<link rel="stylesheet" href="./main.css?v=3">
+<script src="./lang.js" defer></script>
+<script src="./profile.js?v=15" defer></script>
+<link rel="stylesheet" href="./profile.css?v=2"><style>.avatar-categories,.avatar-search{display:none!important}#avatar-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}#avatar-grid img{aspect-ratio:1;object-fit:cover}</style></head>
+<body class="profile"><div hidden id="bridge" style="padding:18px;background:#15345a;color:white;text-align:center"></div>
+<header class="bar wrap"><a class="brand" href="/"><img src="./assets/mark.svg" width="40" alt="">MilVisuals</a>
+</header>
+<main id="main" class="wrap subpage profile-page">
+    <script>
+      if (new URLSearchParams(location.search).get('from') === 'millauncher') {
+        const back = document.createElement('a');
+        back.href = '/millauncher/app/';
+        back.className = 'button';
+        back.textContent = '← MilLauncher';
+        document.currentScript.before(back);
+      }
+    </script>
+    <div class="profile-card" id="profile-card">
+      <header class="profile-heading">
+        <img class="profile-avatar" id="account-avatar" src="/connect/face4.jpg" alt="Profile Avatar">
+        <div><h1>Profile</h1><p id="account-name">MilVisuals</p></div>
+      </header>
+      <p id="profile-status" class="profile-status" role="status" aria-live="polite">Checking the connection of profiles...</p>
+      <section id="account" hidden aria-label="Your profile">
+        <nav class="profile-modes" aria-label="Profile Sections">
+          <button type="button" data-account-panel="overview" aria-controls="overview" aria-pressed="true">Review</button>
+          <button type="button" data-account-panel="settings" aria-controls="settings" aria-pressed="false">Profile Settings</button>
+        </nav>
+        <section id="overview" class="profile-panel" aria-label="Profile overview">
+          <div class="profile-detail"><span>Username</span><strong id="overview-name"></strong></div>
+          <div class="profile-detail"><span>Account status</span><strong id="overview-status">—</strong></div>
+          <div class="profile-detail"><span>Role</span><strong id="overview-role">Not assigned</strong></div>
+          <div class="profile-detail"><span>Subscribe</span><strong id="overview-subscription">Not specified</strong></div>
+          <div class="profile-detail"><span>Icons</span><strong id="overview-badges">No icons</strong></div>
+          <div class="profile-detail"><span>About me</span><strong id="overview-bio">Not filled</strong></div>
+          <button class="button" id="logout" type="button">Log out</button>
+        </section>
+        <section id="settings" class="profile-panel" hidden aria-label="Profile Settings">
+          <form id="settings-form" method="post">
+            <label for="settings-name">Display name</label>
+            <input id="settings-name" name="displayName" maxlength="32" aria-describedby="settings-name-hint">
+            <p class="profile-hint" id="settings-name-hint">The login name remains the same. The display name can be changed without losing the Minecraft binding.</p>
+            <fieldset class="avatar-picker"><legend>Profile Avatar</legend>
+              <div class="avatar-editor-row"><img id="profile-avatar-preview" class="profile-avatar large" src="/connect/face4.jpg" alt="Avatar preview">
+                <input type="hidden" name="avatar" value="mil">
+                <div class="avatar-editor-actions"><button class="button" type="button" id="choose-avatar">Select from collection</button>
+                  
+                  <small>60 illustrations and own photography</small></div></div>
+            </fieldset>
+            <div class="profile-personalization">
+              <label>Design color<input type="color" name="profileColor" value="#c1baff" aria-label="Design color"></label>
+              <label>Avatar Frame<select name="frame"><option value="none">Without frame</option><option value="lime">Light green</option><option value="silver">Silver</option><option value="orbit">Orbit</option></select></label>
+              <label>Profile Banner<select name="banner"><option value="none">Without banner</option><option value="forest">Forest</option><option value="aurora">Radiance</option><option value="dusk">Twilight</option><option value="grid">Grid</option></select></label>
+            </div>
+            <label for="profile-bio">About me</label><textarea id="profile-bio" name="bio" maxlength="160" rows="3" placeholder="Briefly tell us about yourself"></textarea>
+            <label class="public-profile-option"><input type="checkbox" name="publicProfile"><span><strong>Show profile in site feed</strong><small>The name, avatar and role will be visible to visitors to the home page. Disabled by default.</small></span></label>
+            <fieldset class="avatar-picker">
+              <legend>Profile design</legend>
+              <div class="profile-themes">
+                <label><input type="radio" name="theme" value="forest" checked><span>Forest</span></label>
+                <label><input type="radio" name="theme" value="aurora"><span>Radiance</span></label>
+                <label><input type="radio" name="theme" value="dusk"><span>Twilight</span></label>
+              </div>
+            </fieldset>
+            <div class="profile-save">
+              <button class="button primary" type="submit">Save changes</button>
+              <button class="button" type="reset">Cancel</button>
+            </div>
+            <p id="settings-status" class="profile-status" role="status"></p>
+          </form>
+        </section>
+      </section>
+      <dialog class="avatar-dialog" id="avatar-dialog" aria-labelledby="avatar-dialog-title">
+        <header><div><h2 id="avatar-dialog-title">Choose an avatar</h2><p>Пять аватарок MilVisuals</p></div><button class="dialog-close" type="button" data-close-dialog="avatar-dialog" aria-label="Close">×</button></header>
+        <label class="avatar-search"><span class="sr-only">Avatar search</span><input id="avatar-search" type="search" placeholder="Find avatar"></label>
+        <nav class="avatar-categories" aria-label="Avatar categories">
+          <button type="button" data-avatar-category="all" aria-pressed="true">All</button><button type="button" data-avatar-category="animal">Animals</button><button type="button" data-avatar-category="minecraft">Minecraft</button><button type="button" data-avatar-category="space">Space</button><button type="button" data-avatar-category="minimal">Minimalism</button><button type="button" data-avatar-category="cyber">Cyberpunk</button><button type="button" data-avatar-category="mil">MilVisuals</button>
+        </nav><div class="avatar-grid" id="avatar-grid" role="listbox" aria-label="Avatar collection"></div>
+      </dialog>
+      
+      <section id="guest" hidden aria-label="Login and registration">
+        <div class="profile-modes" role="group" aria-label="Action with profile">
+          <button type="button" data-mode="login" aria-pressed="true">Login</button>
+          <button type="button" data-mode="register" aria-pressed="false">Registration</button>
+        </div>
+        <form id="profile-form" method="post">
+          <label for="username">Username</label>
+          <input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required minlength="3" maxlength="16" pattern="[a-zA-Z0-9_]{3,16}" aria-describedby="name-hint">
+          <p class="profile-hint" id="name-hint">3–16 characters, Latin letters, numbers and underscores.</p>
+          <label for="password">Password</label>
+          <div class="password-field">
+            <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="128" aria-describedby="password-hint">
+            <button class="button" id="show-password" type="button" aria-controls="password">Show</button>
+          </div>
+          <p class="profile-hint" id="password-hint" hidden>From 12 characters.</p>
+          <button class="button primary" id="profile-submit" type="submit">Login</button>
+        </form>
+      </section>
+      <noscript>JavaScript is required to log into your profile.</noscript>
+    </div>
+<aside class="people"><h2>Public profiles</h2><div id="people" aria-live="polite"></div></aside></main>
+<footer class="wrap"><span>© MilVisuals</span><a href="https://t.me/MilVisuals">Telegram</a></footer>
+<small class="wrap legal">MilVisuals is not affiliated with Mojang or Microsoft.</small>
+</body>
+</html>
