@@ -2,9 +2,9 @@
 *{box-sizing:border-box}body{background:#080c18;margin:0;font:500 15px Mil,sans-serif;color:white}
 [hidden],.avatar-search,.avatar-categories,body:not(.signed) .profile-heading,.profile-status:empty{display:none!important}
 .world,.dust{position:fixed;inset:-6%;pointer-events:none;z-index:-2}
-.world{background:url(/mil-motion-v1/sky.webp) 68% center/cover;transition:transform 1.6s cubic-bezier(.2,.74,.2,1),filter 1.3s;animation:arrival 1.2s ease-out}
+.world{background:url(/mil-motion-v1/mist.webp) 68% center/cover;transition:transform 1.6s cubic-bezier(.2,.74,.2,1),filter 1.3s;animation:arrival 1.2s ease-out}
 @keyframes arrival{from{scale:1.2;filter:blur(9px)}}
-[data-mode=register] .world{transform:scale(1.32) translate(-9%,5%);filter:hue-rotate(30deg) brightness(.84)}
+[data-mode=register] .world{transform:scale(1.32) translate(-9%,5%);filter:brightness(.88)}
 .signed .world{transform:scale(1.15) translate(-4%,-3%);filter:none}
 .dust{z-index:-1;background:linear-gradient(90deg,#04091ac9,transparent 80%),linear-gradient(#05081b77,transparent 44%,#05091b90)}
 .dust:after{content:'';position:absolute;inset:0;background:radial-gradient(circle,#fff9 1px,transparent 2px) 0 0/137px 151px,radial-gradient(circle,#ffdbc099 1px,transparent 2px) 20px 80px/213px 185px;animation:drift 12s ease-in-out infinite alternate}
@@ -53,3 +53,4 @@ dialog{color:white;width:min(440px,94vw)}dialog::backdrop{background:#030617aa;b
 @media(max-width:720px){main{align-items:center;padding:22px 5%}.bar{font-size:12px}.brand{font-size:15px}.world{background-position:74% center}.profile-card{border-radius:24px}.profile-save{font-size:13px}.profile-detail{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*,:after{animation:none!important;transition:none!important}}
 .profile-avatar[data-frame=lime]{outline:3px solid #aff39c}
+
