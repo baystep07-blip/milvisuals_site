@@ -27,7 +27,7 @@ function showApplication(){authForm.hidden=true;applicationForm.hidden=false}
 document.querySelector('#media-auth-toggle').addEventListener('click',()=>{authMode=authMode==='login'?'register':'login';authError.textContent='';document.querySelector('#media-auth-submit').textContent=authMode==='login'?'Войти':'Создать профиль';document.querySelector('#media-auth-toggle').textContent=authMode==='login'?'Создать профиль':'Уже есть профиль? Войти'});
 authForm.addEventListener('submit',async event=>{
   event.preventDefault();const button=document.querySelector('#media-auth-submit');button.disabled=true;authError.textContent='';
-  try{const data=Object.fromEntries(new FormData(authForm));const result=await call(`/api/auth/${authMode}`,{method:'POST',body:JSON.stringify(data)});token=result.token;sessionStorage.setItem('milvisuals_auth_token',token);showApplication()}
+  try{const data=Object.fromEntries(new FormData(authForm));const result=await (await import('/email-login.mjs')).emailLogin(data,body=>call(`/api/auth/${authMode}`,{method:'POST',body:JSON.stringify(body)}));token=result.token;sessionStorage.setItem('milvisuals_auth_token',token);showApplication()}
   catch(error){authError.textContent=error.message}
   finally{button.disabled=false}
 });

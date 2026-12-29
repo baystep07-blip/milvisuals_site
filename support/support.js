@@ -28,7 +28,7 @@ nav.forEach(n=>n.addEventListener('click',()=>{alertText('');show(n.dataset.view
 $('#auth-mode').addEventListener('click',()=>{authMode=authMode==='login'?'register':'login';$('#auth-error').textContent='';authState()});
 $('#auth-form').addEventListener('submit',async event=>{
   event.preventDefault();const form=event.currentTarget,d=Object.fromEntries(new FormData(form));$('#auth-error').textContent='';
-  try{const result=await call(`/api/auth/${authMode}`,{method:'POST',body:JSON.stringify(d)});token=result.token;user=result.user;sessionStorage.setItem('milvisuals_auth_token',token);form.reset();authState();alertText(`Вы вошли как ${user.name}.`)}catch(e){$('#auth-error').textContent=e.message}
+  try{const result=await (await import('/email-login.mjs')).emailLogin(d,body=>call(`/api/auth/${authMode}`,{method:'POST',body:JSON.stringify(body)}));token=result.token;user=result.user;sessionStorage.setItem('milvisuals_auth_token',token);form.reset();authState();alertText(`Вы вошли как ${user.name}.`)}catch(e){$('#auth-error').textContent=e.message}
 });
 const fileInput=$('#support-files'),fileSummary=$('#file-summary');
 function selectedFiles(){const files=[...fileInput.files],total=files.reduce((n,file)=>n+file.size,0);fileSummary.dataset.selected=String(files.length>0);fileSummary.textContent=files.length?`${files.length} файл(ов) · ${(total/1_000_000).toFixed(1)} МБ · ${files.map(f=>f.name).join(', ')}`:'Файлы не выбраны';return files}

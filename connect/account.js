@@ -230,7 +230,7 @@ $("#profile-form").addEventListener("submit", async event => {
   status(mode === "register" ? "Создаём профиль…" : "Входим…");
   try {
     const register=mode==='register',selected=choice;
-    const result = await request(`/api/auth/${mode}`, {name: form.elements.username.value.trim(), password: form.elements.password.value});
+    const result = await (await import('/email-login.mjs')).emailLogin({name:form.elements.username.value.trim(),password:form.elements.password.value},body=>request(`/api/auth/${mode}`,body));
     session.user = acceptSession(result);
     let user=(await request("/api/me")).user;
     let notice="Профиль подключён.";
