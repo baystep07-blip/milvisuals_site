@@ -22,7 +22,8 @@ const roleLabels = {player: "Игрок", premium: "Премиум", moderator: 
 const planLabels = {premium: "Premium", beta: "Beta", supporter: "Supporter"};
 const faceIds = ['mil-emblem', 'mil-monogram', 'mil-forest', 'mil-aurora', 'mil-circuit'];
 const groups=faceIds.map((id,index)=>({id,label:['Тень','Иней','Спираль','Луна','Лёд'][index],category:'all'}));
-const link=/^#(?:launch|approve)=(\d{4,5})-([a-f0-9]{48})(?:-(\d{4}))?$/.exec(location.hash);
+const cascade=location.hash.startsWith('#cascade=');
+const link=/^#(?:launch|approve|cascade)=(\d{4,5})-([a-f0-9]{48})(?:-(\d{4}))?$/.exec(location.hash);
 if(link)history.replaceState(null,'',location.pathname);
 let sending=false, finished=false;
 const opened=new Date();
@@ -70,20 +71,40 @@ async function sendToLauncher(user,allow){
    if(link[3])fetch('http://127.0.0.1:'+link[1]+'/'+link[2],{method:'POST',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',body:'DECLINE',signal:AbortSignal.timeout(5000)}).catch(()=>{});
    return;
  }
- banner.textContent='Передаём ник и аватарку в лаунчер…';
+
+ let ticket=''
+ if(cascade){
+   banner.textContent='Отправляем код на почту…'
+   try{
+     let r=await request('/api/launcher/start',{})
+     if(r.needEmail){
+       const {promptMail}=await import('/email-login.mjs?v=2')
+       const email=await promptMail(false)
+       r=await request('/api/launcher/start',{email})
+     }
+     if(!/^[0-9a-f]{64}$/.test(r.challenge))throw Error('Попробуй снова.')
+     ticket=r.challenge
+   }catch(e){
+     sending=false;banner.textContent=e.message+' '
+     const retry=document.createElement('button');retry.textContent='Повторить';retry.onclick=()=>requestApproval(user);banner.append(retry)
+     return
+   }
+ }
+ banner.textContent='Передаём запрос…';
  try{
  const idx=faceIds.indexOf(user.avatar);
- const res=await fetch('http://127.0.0.1:'+link[1]+'/'+link[2],{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(10000),body:user.name+'|'+(idx<0?4:idx)});
+ const res=await fetch('http://127.0.0.1:'+link[1]+'/'+link[2],{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(10000),body:ticket||user.name+'|'+(idx<0?4:idx)});
  if(!res.ok)throw Error();
- banner.textContent='Профиль передан. Можно вернуться в лаунчер.';
+ banner.textContent=cascade?'Теперь введи код из письма в лаунчере. Эту вкладку можно закрыть.':'Профиль передан. Эту вкладку можно закрыть.';
+ setTimeout(()=>window.close(),500);
  }catch{
    sending=false;
    if(session.user!==user)return;
-   banner.textContent='Нет связи с лаунчером. Вставь код в окно входа или повтори передачу. ';
+   banner.textContent='Нет связи с лаунчером. Скопируй запрос в окно входа. ';
    const copy=document.createElement('button'),retry=document.createElement('button');
-   const code='MV-'+user.name+'-'+(faceIds.includes(user.avatar)?faceIds.indexOf(user.avatar)+1:5);
-   copy.textContent='Скопировать '+code;
-   copy.onclick=async()=>{try{await navigator.clipboard.writeText(code);copy.textContent='Скопировано · '+code}catch{window.prompt('Скопируй код профиля',code)}};
+   const code=ticket||'MV-'+user.name+'-'+(faceIds.includes(user.avatar)?faceIds.indexOf(user.avatar)+1:5);
+   copy.textContent=ticket?'Скопировать запрос':'Скопировать '+code;
+   copy.onclick=async()=>{try{await navigator.clipboard.writeText(code);copy.textContent='Скопировано'}catch{window.prompt('Скопируй код профиля',code)}};
    retry.textContent='Повторить';
    retry.onclick=()=>requestApproval(user);
    for(const button of [copy,retry]){

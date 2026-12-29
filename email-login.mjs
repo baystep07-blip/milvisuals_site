@@ -14,7 +14,7 @@ export async function emailLogin(data,send){
  }
  throw Error('Запроси новый код.')
 }
-function promptMail(verify,error){
+export function promptMail(verify,error){
  return new Promise((resolve,reject)=>{
  const box=document.createElement('dialog')
  box.id='mailCheck'
