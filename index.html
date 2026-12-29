@@ -22,9 +22,29 @@ main.mist:after{background:linear-gradient(90deg,#050d1f55,transparent 52%),line
 body:has(.mist) .demo.skyDemo{background:url(/mil-motion-v1/mist.webp) center/cover!important}
 body:has(.mist) #contacts{background-image:linear-gradient(#080c18,transparent 68%,#080c18),url(/mil-motion-v1/mist.webp);background-size:cover;background-position:center 83%}
 @media(max-width:760px){.styles{gap:7px}.styles button{width:62px}main.mist:after{background:linear-gradient(#0b1623 260px,transparent 420px,transparent 77%,#080c18)}.mist .sky{top:270px;background-position:76% center}.mist .scene{top:0}.mist .intro{align-self:flex-start}}
+</style><style>
+.intro h1{width:min(44vw,760px);margin:20px 0 24px;line-height:0}
+.intro h1 svg{width:100%;filter:drop-shadow(0 5px 11px #08142355)}
+.brand{font-weight:800;letter-spacing:-.055em;text-transform:uppercase;font-size:15px}
+.actions .go,.actions button span{font-weight:750}
+@media(max-width:760px){.intro h1{width:87vw;margin:14px auto 17px}.brand{font-size:13px}}
 </style><header><a class="brand" href="#"><img src="mil-motion-v1/logo.webp" alt="">MilVisuals</a><nav><a href="#features">Возможности</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a></nav><a class="tg" id="signin" href="/connect/index.html?v=ac5e6cbb">Войти ↗</a></header>
 <main class="mist"><div class="scene"><div class="sky"></div><img class="player" src="mil-motion-v1/alex-3d.webp" alt="alex"><img class="player" src="mil-motion-v1/kai-3d.webp" alt="kai"><img class="player" src="mil-motion-v1/steve-3d.webp" alt="steve"></div>
-<div class="intro"><small>✦　Minecraft Java Edition</small><h1>Mil<span>Visuals</span></h1><p>Выбирай небо, меняй погоду и добавляй эффекты движения в Minecraft.</p>
+<div class="intro"><small>✦　Minecraft Java Edition</small><h1 aria-label="MilVisuals"><svg aria-hidden="true" viewBox="0 0 664 74" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="silver" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".47" stop-color="#e3ecf6"/><stop offset="1" stop-color="#a0afbe"/></linearGradient>
+<linearGradient id="ice" x2="1" y2=".4"><stop stop-color="#daedff" stop-opacity="0"/><stop offset="1" stop-color="#8fcfff" stop-opacity=".72"/></linearGradient>
+<g id="word" transform="translate(22 2) skewX(-16)" fill-rule="evenodd">
+<path d="M0 69V3H30L62 39 94 3H124V69H99V27L62 68 25 27V69Z"/>
+<path id="ii" d="M131 3H156L151 14H131ZM131 19H153V69H131Z"/>
+<path d="M160 3H183V69H160Z M186 3H216L251 48 287 3H316L263 69H238Z"/>
+<path d="M340 3H362L353 14H331ZM327 19H345V69H323V24Z" transform="translate(-19)"/>
+<path id="ss" d="M334 69L344 55H389Q394 55 394 51Q394 48 389 48H355Q336 48 336 35Q336 17 360 17H419L409 31H362Q357 31 357 34Q357 37 362 37H396Q416 37 416 50Q416 69 393 69Z" transform="translate(-5)"/>
+<path d="M416 17H438V45Q438 54 449 54H464Q475 54 475 44V17H497V47Q497 69 470 69H443Q416 69 416 47Z"/>
+<path d="M506 31L515 17H557Q582 17 582 37V69H522Q502 69 502 53Q502 36 523 36H560Q560 31 551 31ZM560 47H530Q524 47 524 52Q524 56 530 56H560Z"/>
+<path d="M588 0H610V69H588Z"/>
+<use href="#ss" x="284"/></g></defs>
+<g transform="scale(.925 1)"><use href="#word" fill="url(#silver)" stroke="#e8f5ff" stroke-width="1.1"/><use href="#word" fill="url(#ice)"/></g></svg></h1><p>Выбирай небо, меняй погоду и добавляй эффекты движения в Minecraft.</p>
 <div class="actions"><button disabled><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg><span>Скачать<b>Пока недоступно</b></span></button><a class="go" href="#features">Возможности ↓</a></div></div>
 <div class="line"><a class="down" href="#features">↓　Листай вниз</a><div class="styles" role="group" aria-label="Выбери небо"><output></output></div></div></main>
 <section id="features"><h2>Возможности</h2><div class="cards">
