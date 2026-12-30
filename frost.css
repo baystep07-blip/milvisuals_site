@@ -1,0 +1,17 @@
+
+body{background:#0d1017}
+body>header{position:absolute;top:18px;width:min(1120px,94%);left:50%;transform:translateX(-50%);background:#0b101cbd;border:1px solid #ffffff19;backdrop-filter:blur(18px);border-radius:50px;padding:10px 20px}
+#signin,.go{border-radius:32px}
+.go.primary{background:#ade0ff;color:#091626;border:none;box-shadow:0 8px 36px #429aff29;width:fit-content}
+.go.primary:hover{background:#d8efff;color:#0a1926}
+#features h2,#faq h2{text-align:center;margin-bottom:36px}
+#features .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(295px,100%),1fr));gap:16px}
+#features article{border:1px solid #ffffff0f;border-radius:22px;background:linear-gradient(#151b27,#10131b);padding:22px;transition:transform .25s}
+#features article:hover{transform:translateY(-4px)}
+#features .demo,.sample{height:150px;border-radius:16px;overflow:hidden}
+.sample{display:grid;align-content:center;justify-content:center;gap:7px;background:radial-gradient(ellipse,#23446a,transparent 75%)}
+.sample b{background:#080e1bed;border:1px solid #96cef32b;border-radius:12px;padding:10px 16px;color:#b4e2ff;font-size:14px}
+.join{display:flex;gap:6vw;align-items:center;justify-content:center;background:radial-gradient(ellipse at 25% 60%,#163257,transparent 54%)}
+.join img{width:24%;max-height:250px;object-fit:contain}
+.join h2{font-size:clamp(20px,3vw,38px)}
+@media(max-width:760px){body>header{top:9px;padding:6px 12px}.actions .go{padding:12px;font-size:12px}}

@@ -54,3 +54,27 @@ dialog{color:white;width:min(440px,94vw)}dialog::backdrop{background:#030617aa;b
 @media(prefers-reduced-motion:reduce){*,:after{animation:none!important;transition:none!important}}
 .profile-avatar[data-frame=lime]{outline:3px solid #aff39c}
 
+
+body.profile{background:#10131a}
+.profile .world{inset:0 50% 0 0;background-position:70% center;transform:none!important}
+.profile .dust{background:linear-gradient(90deg,#07122030,transparent 35%,#10131a 51%)}
+.profile .bar{position:relative;z-index:1}
+body:not(.signed) main.profile-page{width:50%;margin-left:auto;margin-right:0;padding:3vw;align-items:center}
+.profile #profile-card{background:none;box-shadow:none;border:0;backdrop-filter:none;padding:12px;width:min(455px,100%)}
+.profile #heading{font:700 clamp(27px,3vw,42px) Mil;letter-spacing:-1.5px}
+.profile #profile-form input{background:#191e28;border:1px solid #ffffff24;border-radius:13px}
+.profile #profile-submit{background:#a6dcff;color:#091727;border-radius:13px}
+.signed .world,.signed .dust{display:none}
+.signed main.profile-page{max-width:1160px;margin:auto;padding:50px 5%;justify-content:start}
+.signed #profile-card{width:100%}
+.signed #account{display:grid;grid-template-columns:215px 1fr;gap:40px;margin-top:30px}
+.signed #account nav{flex-direction:column;align-self:start;gap:8px}
+.signed #account nav button{width:100%;text-align:left;padding:14px}
+.signed #overview .profile-detail{background:#151a23;border-radius:12px;padding:16px;margin-bottom:9px;border:1px solid #ffffff0e}
+.signed #overview a{display:inline-block;color:#ade0ff;margin:15px 14px 16px 0}
+body #approve{width:min(486px,94vw);font-family:Mil;background:#121720}
+body #approve strong{overflow-wrap:anywhere;text-align:right}
+body #approve .caution{background:#86c8ff10;color:#b1dcff;border:1px solid #84ccff35;padding:14px;border-radius:12px;font-size:14px}
+body #approve button:disabled{opacity:.55}
+@media(max-width:760px){.profile .world{inset:0 0 55%}.profile .dust{background:linear-gradient(transparent,#10131a 42%)}body:not(.signed) main.profile-page{width:100%;padding:16vh 6vw 32px}.profile #profile-card{background:#10131af2;padding:20px}.signed #account{grid-template-columns:1fr;gap:12px}.signed #account nav{flex-direction:row}}
+.profile .dust:after{display:none}.profile .bar img{mask:url(/mil-motion-v1/logo.webp) center/contain luminance}

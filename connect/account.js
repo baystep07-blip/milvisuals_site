@@ -23,10 +23,13 @@ const planLabels = {premium: "Premium", beta: "Beta", supporter: "Supporter"};
 const faceIds = ['mil-emblem', 'mil-monogram', 'mil-forest', 'mil-aurora', 'mil-circuit'];
 const groups=faceIds.map((id,index)=>({id,label:['Тень','Иней','Спираль','Луна','Лёд'][index],category:'all'}));
 const cascade=location.hash.startsWith('#cascade=');
+const params=new URLSearchParams(location.search);
 const link=/^#(?:launch|approve|cascade)=(\d{4,5})-([a-f0-9]{48})(?:-(\d{4}))?$/.exec(location.hash);
 if(link)history.replaceState(null,'',location.pathname);
 let sending=false, finished=false;
-const opened=new Date();
+const start=Number(params.get('ts'))*1000
+const opened=new Date(start>0&&start<=Date.now()+30000?start:Date.now())
+const expires=new Date(opened.getTime()+300000)
 function requestApproval(user){
  if(!link||finished||sending)return;
  document.getElementById('approve')?.remove();
@@ -44,12 +47,26 @@ function requestApproval(user){
  #approve button{font:600 14px system-ui;padding:13px 5px;border:0;border-radius:14px;background:#203244;color:white;flex:1;cursor:pointer;transition:filter .18s}
  #approve button:hover{filter:brightness(1.18)}
  #approve button:last-child{background:#b7ddff;color:#07131e}
- </style><b>MILLAUNCHER</b><h2 id="promptTitle">Подтвердить вход?</h2><p>Лаунчер получит ник и аватарку для офлайн-профиля. Пароль и доступ к аккаунту останутся в браузере.</p><div>Профиль<strong></strong></div><div>Устройство<strong>Этот ПК · Windows</strong></div><div>Время запроса<strong></strong></div><div>Код в лаунчере<strong></strong></div><p>Если ты не открывал лаунчер или код отличается, отклони запрос.</p><div><button>Отклонить</button><button>Подтвердить</button></div>`;
+ </style><b>MILLAUNCHER</b><h2 id="promptTitle">Подтвердить вход?</h2><p>Лаунчер получит ник и аватарку для офлайн-профиля. Пароль и доступ к аккаунту останутся в браузере.</p><div>Профиль<strong></strong></div><div>Устройство<strong>Этот ПК · Windows</strong></div><div>Время запроса<strong></strong></div><div>Код в лаунчере<strong></strong></div><div>IP браузера<strong>…</strong></div><div>Действует до<strong></strong></div><p class="caution">Если ты не открывал лаунчер или код отличается, отклони запрос.</p><div><button>Отклонить</button><button>Подтвердить</button></div>`;
  const fields=panel.querySelectorAll('strong');
  fields[0].textContent=user.name;
  fields[2].textContent=opened.toLocaleString('ru-RU');
  fields[3].textContent=link[3]||'Старая версия';
+ fields[5].textContent=expires.toLocaleString('ru-RU')
+ request('/api/launcher/context').then(data=>fields[4].textContent=data.ip||'—').catch(()=>fields[4].textContent='—')
+ const checkExpiry=()=>{
+   if(Date.now()<expires.getTime())return
+   const confirm=panel.querySelector('button:last-child')
+   confirm.disabled=true
+   confirm.textContent='Срок истёк'
+   panel.querySelector('.caution').textContent='Открой вход ещё раз в лаунчере.'
+ }
+ checkExpiry()
+ const expiryTimer=setInterval(checkExpiry,1000)
+ panel.onclose=()=>clearInterval(expiryTimer)
  const decide=allow=>{
+   if(allow&&Date.now()>=expires.getTime()){checkExpiry();return}
+   clearInterval(expiryTimer)
    if(!panel.open)return;
    panel.close();panel.remove();
    if(session.user!==user)return;
@@ -219,11 +236,11 @@ function panel(name) {
   if (name === "settings") history.replaceState(null, "", "#settings");
 }
 
-let mode = new URLSearchParams(location.search).get("register") === "1" ? "register" : "login";
+let mode = params.get("register") === "1" ? "register" : "login";
 function setMode(next) {
   mode = next;
  document.body.dataset.mode=mode;
- $('#heading').textContent=mode==='register'?'Новый профиль':'С возвращением';
+ $('#heading').textContent=mode==='register'?'Новый профиль':'Войти в аккаунт';
  $('#pick').hidden=mode!=='register';
   for (const tab of $$('[data-mode]')) tab.setAttribute("aria-pressed", String(tab.dataset.mode === mode));
   const password = $("#password"), submit = $("#profile-submit");
