@@ -83,3 +83,11 @@ body #approve button:disabled{opacity:.55}
 body #approve{border-radius:14px;background:#11151c}
 body #approve button{border-radius:8px}
 .profile .bar .brand img{mask:none;background:transparent}
+body.profile{background:#101216}
+.profile .profile-modes button,.profile #profile-submit,.profile #profile-form input,.profile #account .profile-detail{border-radius:5px;font-weight:460;box-shadow:none}
+.profile #heading,.profile .profile-heading h1{font:500 31px Mil;letter-spacing:-1px}
+.profile #profile-submit{background:#bddbf3}
+.profile .world{filter:saturate(.55) brightness(.75)!important}
+body #approve{border-radius:10px;background:#14171d;border:1px solid #303640}
+body #approve button,body #approve .caution{border-radius:5px}
+body #approve strong{font-weight:500}

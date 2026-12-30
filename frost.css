@@ -26,3 +26,23 @@ main .scene{filter:saturate(.68) brightness(.83)}
 #features article p,details p{font-weight:420}
 @media(max-width:760px){main .intro h1{font-size:14vw}}
 body .brand img{mask:none!important;background:transparent!important}
+@media(min-width:761px){
+body>header{top:0;width:min(1120px,90%);height:84px;padding:0;background:none;border:0;border-radius:0;border-bottom:1px solid #ffffff24;backdrop-filter:none;font-size:14px;font-weight:430}
+body>header .brand{font:540 18px Mil;text-transform:none;letter-spacing:-.6px}
+body>header .brand img{width:37px;margin:0}
+body>header #signin{background:none;border:0;padding-right:0;backdrop-filter:none}
+body main{padding-left:max(5%,calc(50% - 560px));align-items:center}
+body main:after{background:linear-gradient(90deg,#0c1015 0%,#0c1015de 23%,transparent 67%),linear-gradient(#090e16ab,transparent 24%,transparent 65%,#0d1017 100%)}
+body main .scene{filter:saturate(.6) brightness(.84)}
+body main .intro h1{font:500 clamp(50px,5.4vw,84px)/1.04 Mil;letter-spacing:-.055em}
+body main .intro p{font-size:17px;line-height:1.55;max-width:365px;color:#b5bdc8}
+body main .line{left:max(5%,calc(50% - 560px));right:max(5%,calc(50% - 560px))}
+}
+body main .intro small{font:450 12px Mil;letter-spacing:.14em;color:#a2b4c9}
+body main .actions .go,.join .go{box-shadow:none;border-radius:5px;font-weight:500;font-size:14px;padding:14px 20px}
+body main .actions .go.primary,.join .go.primary{background:#c4def4}
+body main .styles{background:transparent;backdrop-filter:none;border:none;box-shadow:none}
+body main .styles button{box-shadow:none;border-radius:4px}
+body #features article{border:none;border-radius:0;background:none;border-top:1px solid #ffffff22}
+body section h2{font:530 clamp(28px,3vw,40px) Mil;letter-spacing:-.04em}
+body section h3{font:520 22px Mil}
