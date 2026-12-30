@@ -15,3 +15,14 @@ body>header{position:absolute;top:18px;width:min(1120px,94%);left:50%;transform:
 .join img{width:24%;max-height:250px;object-fit:contain}
 .join h2{font-size:clamp(20px,3vw,38px)}
 @media(max-width:760px){body>header{top:9px;padding:6px 12px}.actions .go{padding:12px;font-size:12px}}
+body>header{background:#0c1016db;border-radius:12px;box-shadow:none}
+body>header .brand{font:650 18px Mil;letter-spacing:-.5px}
+#signin,.go,.actions .go{border-radius:8px;box-shadow:none;font-weight:550}
+main .intro h1 svg{display:none}
+main .intro h1{font:620 clamp(54px,7.2vw,112px)/1.08 Mil;letter-spacing:-.065em;color:white;-webkit-text-fill-color:white;background:none;filter:none;text-shadow:none;width:auto;height:auto;margin:12px 0 18px}
+main .intro p{font-weight:420;color:#ccd6df}
+main .scene{filter:saturate(.68) brightness(.83)}
+#features article,.sample b{border-radius:10px;background:#11161d}
+#features article p,details p{font-weight:420}
+@media(max-width:760px){main .intro h1{font-size:14vw}}
+body .brand img{mask:none!important;background:transparent!important}

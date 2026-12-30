@@ -78,3 +78,8 @@ body #approve .caution{background:#86c8ff10;color:#b1dcff;border:1px solid #84cc
 body #approve button:disabled{opacity:.55}
 @media(max-width:760px){.profile .world{inset:0 0 55%}.profile .dust{background:linear-gradient(transparent,#10131a 42%)}body:not(.signed) main.profile-page{width:100%;padding:16vh 6vw 32px}.profile #profile-card{background:#10131af2;padding:20px}.signed #account{grid-template-columns:1fr;gap:12px}.signed #account nav{flex-direction:row}}
 .profile .dust:after{display:none}.profile .bar img{mask:url(/mil-motion-v1/logo.webp) center/contain luminance}
+.profile .profile-modes,.profile .profile-modes button,.profile #profile-submit,.profile #profile-form input{border-radius:8px;box-shadow:none}
+.profile #heading{font-weight:570;font-size:34px}
+body #approve{border-radius:14px;background:#11151c}
+body #approve button{border-radius:8px}
+.profile .bar .brand img{mask:none;background:transparent}

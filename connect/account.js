@@ -47,13 +47,13 @@ function requestApproval(user){
  #approve button{font:600 14px system-ui;padding:13px 5px;border:0;border-radius:14px;background:#203244;color:white;flex:1;cursor:pointer;transition:filter .18s}
  #approve button:hover{filter:brightness(1.18)}
  #approve button:last-child{background:#b7ddff;color:#07131e}
- </style><b>MILLAUNCHER</b><h2 id="promptTitle">Подтвердить вход?</h2><p>Лаунчер получит ник и аватарку для офлайн-профиля. Пароль и доступ к аккаунту останутся в браузере.</p><div>Профиль<strong></strong></div><div>Устройство<strong>Этот ПК · Windows</strong></div><div>Время запроса<strong></strong></div><div>Код в лаунчере<strong></strong></div><div>IP браузера<strong>…</strong></div><div>Действует до<strong></strong></div><p class="caution">Если ты не открывал лаунчер или код отличается, отклони запрос.</p><div><button>Отклонить</button><button>Подтвердить</button></div>`;
+ </style><b>MILLAUNCHER</b><h2 id="promptTitle">Подтвердить вход?</h2><p>Лаунчер получит ник и аватарку для офлайн-профиля. Пароль и доступ к аккаунту останутся в браузере.</p><div>Профиль<strong></strong></div><div>Устройство<strong>Этот ПК · Windows</strong></div><div>Время запроса<strong></strong></div><div>Код в лаунчере<strong></strong></div><div>Язык браузера<strong>…</strong></div><div>Действует до<strong></strong></div><p class="caution">Если ты не открывал лаунчер или код отличается, отклони запрос.</p><div><button>Отклонить</button><button>Подтвердить</button></div>`;
  const fields=panel.querySelectorAll('strong');
  fields[0].textContent=user.name;
  fields[2].textContent=opened.toLocaleString('ru-RU');
  fields[3].textContent=link[3]||'Старая версия';
  fields[5].textContent=expires.toLocaleString('ru-RU')
- request('/api/launcher/context').then(data=>fields[4].textContent=data.ip||'—').catch(()=>fields[4].textContent='—')
+ fields[4].textContent=navigator.language
  const checkExpiry=()=>{
    if(Date.now()<expires.getTime())return
    const confirm=panel.querySelector('button:last-child')
