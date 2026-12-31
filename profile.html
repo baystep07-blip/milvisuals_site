@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Профиль · MilVisuals</title><link rel="stylesheet" href="/connect/sky.css"><script defer src="/connect/account.js"></script></head><body class="profile"><div hidden id="bridge" style="padding:18px;background:#15345a;color:white;text-align:center"></div>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Профиль · MilVisuals</title><link rel="stylesheet" href="/connect/sky.css"><link rel="stylesheet" href="/connect/cabinet.css"><script defer src="/connect/account.js?v=cabinet"></script></head><body class="profile"><div hidden id="bridge" style="padding:18px;background:#15345a;color:white;text-align:center"></div>
 <header class="bar wrap"><a class="brand" href="/"><img src="/mil-motion-v1/logo.webp" width="40" alt="">MilVisuals</a><a href="/">На главную ↗</a>
 </header>
 <div class="world"></div><div class="dust"></div><main id="main" class="wrap subpage profile-page">
@@ -19,10 +19,12 @@
       <p id="profile-status" class="profile-status" role="status" aria-live="polite">Проверяем сессию…</p>
       <section id="account" hidden aria-label="Your profile">
         <nav class="profile-modes" aria-label="Profile Sections">
-          <button type="button" data-account-panel="overview" aria-controls="overview" aria-pressed="true">Обзор</button>
-          <button type="button" data-account-panel="settings" aria-controls="settings" aria-pressed="false">Настройки</button>
+          <button type="button" data-account-panel="overview" aria-controls="overview" aria-pressed="true">Личные данные</button>
+          <button type="button" data-account-panel="settings" aria-controls="settings" aria-pressed="false">Настройки профиля</button>
+<button type="button" data-account-panel="downloads" aria-controls="downloads" aria-pressed="false">Скачать лаунчер</button>
+<a class="cab-support" href="https://t.me/MilVisualsSupportBot">Поддержка ↗</a>
         </nav>
-        <section id="overview" class="profile-panel" aria-label="Profile overview">
+        <section id="overview" class="profile-panel" aria-label="Profile overview"><h2>Личные данные</h2><p class="cab-muted">Информация об аккаунте MilVisuals</p>
           <div class="profile-detail"><span>Никнейм</span><strong id="overview-name"></strong></div>
           <div class="profile-detail"><span>Статус</span><strong id="overview-status">—</strong></div>
           <div class="profile-detail"><span>Роль</span><strong id="overview-role">Not assigned</strong></div>
@@ -31,7 +33,7 @@
           <div class="profile-detail"><span>О себе</span><strong id="overview-bio">Not filled</strong></div>
           <button class="button" id="logout" type="button">Выйти</button>
         </section>
-        <section id="settings" class="profile-panel" hidden aria-label="Profile Settings">
+        <section id="settings" class="profile-panel" hidden aria-label="Profile Settings"><h2>Настройки профиля</h2><p class="cab-muted">Имя, аватар и оформление</p>
           <form id="settings-form" method="post">
             <label for="settings-name">Отображаемое имя</label>
             <input id="settings-name" name="displayName" maxlength="32" aria-describedby="settings-name-hint">
@@ -64,6 +66,14 @@
             </div>
             <p id="settings-status" class="profile-status" role="status"></p>
           </form>
+        </section>
+        <section id="downloads" class="profile-panel" hidden aria-label="Скачать лаунчер">
+          <div class="cab-download-head"><div><h2>Скачать MilLauncher</h2><p class="cab-muted">Minecraft Java Edition · Windows</p></div><a class="cab-download" href="https://github.com/baystep07-blip/milvisuals_site/releases/download/space-22/MilLauncherSpace.exe">Скачать для Windows ↓</a></div>
+          <div class="cab-preview"><div><small>MILVISUALS CLIENT</small><h3>Твой Minecraft</h3><p>Настрой визуальные эффекты и игровой HUD.</p></div></div>
+          <div class="cab-platform"><a href="/millauncher/?platform=android">Android ↗</a><a href="/millauncher/?platform=ios">iPhone ↗</a><a href="https://github.com/baystep07-blip/milvisuals_site/releases">Все версии ↗</a></div>
+          <h2 class="cab-faq-title">Частые вопросы</h2>
+          <div class="cab-faq"><details><summary>Как установить лаунчер?</summary><p>Скачай EXE для Windows, открой его и выбери версию игры.</p></details><details><summary>Ошибка при запуске</summary><p>Проверь подключение к интернету, свободное место и настройки памяти. Отправь текст ошибки в поддержку.</p></details><details><summary>Клиент не запускается</summary><p>Перезапусти лаунчер и проверь выбранную версию Minecraft.</p></details><details><summary>Не скачивается клиент</summary><p>Открой страницу всех версий и повтори загрузку.</p></details></div>
+          <a class="cab-help" href="https://t.me/MilVisualsSupportBot">Обратиться в поддержку →</a>
         </section>
       </section>
       <dialog class="avatar-dialog" id="avatar-dialog" aria-labelledby="avatar-dialog-title">

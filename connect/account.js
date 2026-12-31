@@ -233,7 +233,7 @@ function panel(name) {
     document.getElementById(tab.dataset.accountPanel).hidden = !selected;
   }
   paintPreview(session.user, name === "settings");
-  if (name === "settings") history.replaceState(null, "", "#settings");
+  history.replaceState(null, "", name === "overview" ? location.pathname + location.search : "#" + name);
 }
 
 let mode = params.get("register") === "1" ? "register" : "login";
